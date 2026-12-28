@@ -9,7 +9,8 @@ export default defineConfig({
     domains: ["finlandspends.com", "www.finlandspends.com"],
     workersDev: false,
     previewUrls: false,
-    observability: { enabled: true },
+    cache: { enabled: true },
+    observability: { enabled: true, traces: { enabled: true } },
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

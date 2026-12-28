@@ -78,7 +78,8 @@ export default {
     if (canonicalRedirect) {
       const headers = new Headers({
         Location: canonicalRedirect,
-        "Cache-Control": "public, max-age=3600",
+        // Workers Cache ignores the host, so storing this would loop the apex.
+        "Cache-Control": "no-store",
       });
       applySecurityHeaders(headers, {
         allowFrameEmbed: false,
@@ -232,6 +233,12 @@ export default {
           ? "public, max-age=0, must-revalidate"
           : "no-store",
     });
+    if (meta.status === 200) {
+      htmlHeaders.set(
+        "Cloudflare-CDN-Cache-Control",
+        "public, max-age=3600, stale-while-revalidate=86400",
+      );
+    }
     applySecurityHeaders(htmlHeaders, {
       allowFrameEmbed: meta.isEmbed,
       upgradeInsecure,
@@ -249,7 +256,7 @@ export default {
     if (!indexResponse.ok) {
       return new Response("Application shell unavailable", {
         status: 500,
-        headers: htmlHeaders,
+        headers: { "Cache-Control": "no-store" },
       });
     }
 

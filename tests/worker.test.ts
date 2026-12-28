@@ -112,6 +112,7 @@ describe("FinlandSpends Worker — redirects, host hygiene & locale negotiation"
     expect(wwwRes.headers.get("Location")).toBe(
       "https://finlandspends.com/fi/budget/pirkanmaa",
     );
+    expect(wwwRes.headers.get("Cache-Control")).toBe("no-store");
     expectBaseSecurityHeaders(wwwRes, "'none'");
 
     const httpWwwRes = await worker.fetch(
@@ -478,6 +479,9 @@ describe("FinlandSpends Worker — SSR metadata, embed CSP, true 404, SEO & OG P
     expect(enRes.headers.get("Cache-Control")).toBe(
       "public, max-age=0, must-revalidate",
     );
+    expect(enRes.headers.get("Cloudflare-CDN-Cache-Control")).toBe(
+      "public, max-age=3600, stale-while-revalidate=86400",
+    );
     expectBaseSecurityHeaders(enRes, "'none'");
     const enHtml = await enRes.text();
     expect(enHtml).toContain('<html lang="en">');
@@ -782,6 +786,7 @@ describe("FinlandSpends Worker — SSR metadata, embed CSP, true 404, SEO & OG P
     expect(head404.status).toBe(404);
     expect(await head404.text()).toBe("");
     expect(head404.headers.get("Cache-Control")).toBe("no-store");
+    expect(head404.headers.get("Cloudflare-CDN-Cache-Control")).toBeNull();
 
     const postPage = await worker.fetch(
       new Request("https://finlandspends.com/en", { method: "POST" }),
