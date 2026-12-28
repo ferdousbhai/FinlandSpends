@@ -272,7 +272,7 @@ export function BudgetDetailPage({
       </div>
 
       {/* Primary KPI Grid */}
-      <dl className="fs-kpi-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="fs-kpi-grid lg:grid-cols-4">
         <div className="fs-kpi">
           <dt className="flex items-center justify-between gap-2 text-xs font-medium text-muted">
             <span>{t(locale, "kpiSpending")}</span>
@@ -342,9 +342,9 @@ export function BudgetDetailPage({
       {/* Secondary Debt / Margin / Interest KPI strip when present */}
       {extraKpis.length > 0 && (
         <dl
-          className={`fs-kpi-grid grid-cols-1 ${
+          className={`fs-kpi-grid ${
             extraKpis.length === 1
-              ? "sm:max-w-sm"
+              ? "sm:max-w-sm sm:grid-cols-1"
               : extraKpis.length === 2
                 ? "sm:grid-cols-2"
                 : "sm:grid-cols-3"

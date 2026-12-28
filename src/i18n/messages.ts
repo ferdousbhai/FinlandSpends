@@ -23,7 +23,7 @@ export const MESSAGES_EN = {
   // Home KPI strip
   homeTitle: "Finland's public spending",
   homeDataBadge: "2025 official data",
-  homePopulationSub: "End of 2025 · Statistics Finland",
+  hundredHeading: "What €100 of public money pays for",
   fyPrefix: "FY",
   kpiGeneralGov: "Total public sector",
   kpiCentralState: "Central state",
@@ -45,8 +45,6 @@ export const MESSAGES_EN = {
   // Home Key Fiscal Findings strip
   findingsHeading: "Key fiscal findings",
   findingsViewAll: "All outliers",
-  findingsOpenOutlier: "Inspect finding",
-  findingsComparePeers: "Compare peers",
   findingsVsPeerMedian: "vs tier median",
 
   // State year selector & Sankey
@@ -214,8 +212,6 @@ export const MESSAGES_EN = {
   searchNoMatches: "No spending records match this query.",
   searchReset: "Reset search",
   searchTryExamples: "Try:",
-  searchOpenItem: "Open",
-  searchComparePeers: "Compare",
 
   // Compare page
   compareTitle: "Peer comparison",
@@ -369,7 +365,7 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   // Home KPI strip
   homeTitle: "Suomen julkiset menot",
   homeDataBadge: "Vuoden 2025 toteuma",
-  homePopulationSub: "31.12.2025 · Tilastokeskus",
+  hundredHeading: "Mihin 100 euroa julkista rahaa menee",
   fyPrefix: "Vuosi",
   kpiGeneralGov: "Julkinen talous",
   kpiCentralState: "Valtio",
@@ -391,8 +387,6 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   // Home Key Fiscal Findings strip
   findingsHeading: "Keskeiset havainnot",
   findingsViewAll: "Kaikki poikkeamat",
-  findingsOpenOutlier: "Tutki havaintoa",
-  findingsComparePeers: "Vertaa verrokkeihin",
   findingsVsPeerMedian: "verrokkimediaani",
 
   // State year selector & Sankey
@@ -561,8 +555,6 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   searchNoMatches: "Hakusanalla ei löytynyt tuloksia.",
   searchReset: "Tyhjennä haku",
   searchTryExamples: "Kokeile:",
-  searchOpenItem: "Avaa",
-  searchComparePeers: "Vertaile",
 
   // Compare page
   compareTitle: "Vertaile julkisia budjetteja",

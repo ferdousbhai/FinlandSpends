@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ExternalLink, RotateCcw, Rss } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, RotateCcw, Rss } from "lucide-react";
 import {
   TIER_ORDER,
   formatPerCapita,
@@ -31,8 +31,6 @@ import { ExportButtons } from "@/components/DownloadButton";
 import {
   OutlierMetricBar,
   formatOutlierHeadlineFigure,
-  formatOutlierSubcaption,
-  getOutlierBorderClass,
 } from "@/components/OutlierMetricBar";
 import { AppLink, useRouter } from "@/components/RouterContext";
 import { ShareToolkit } from "@/components/ShareToolkit";
@@ -42,19 +40,6 @@ const TIER_LABEL_KEY: Record<TierId, MessageKey> = {
   county: "tierCounty",
   municipality: "tierMunicipality",
   social_security: "tierSocialSecurity",
-};
-
-const TIER_PILL_CLASS: Record<TierId, string> = {
-  state: "fs-pill fs-pill-blue",
-  county: "fs-pill fs-pill-deficit",
-  municipality: "fs-pill fs-pill-amber",
-  social_security: "fs-pill fs-pill-surplus",
-};
-
-const SEVERITY_PILL_CLASS: Record<OutlierSeverity, string> = {
-  high: "fs-pill fs-pill-deficit",
-  medium: "fs-pill fs-pill-amber",
-  low: "fs-pill",
 };
 
 const SEVERITY_LABEL_KEY: Record<OutlierSeverity, MessageKey> = {
@@ -410,7 +395,7 @@ export function LeadsPage({ locale }: LeadsPageProps) {
           </button>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="fs-card overflow-hidden">
           {filteredOutliers.map((outlier) => (
             <OutlierCard
               key={outlier.id}
@@ -438,7 +423,6 @@ function OutlierCard({
     outlier,
     locale,
   );
-  const subcaption = formatOutlierSubcaption(outlier, headlineFigure, locale);
   const canCompare = outlier.compareIds.length > 1;
   const resolvedSources = outlier.sourceIds
     .map((id) => getSourceById(id))
@@ -447,117 +431,104 @@ function OutlierCard({
   const summaryText = `${getText(outlier.title, locale)} — ${getText(outlier.summary, locale)}`;
 
   return (
-    <article
+    <details
       id={outlier.id}
-      className={`fs-finding-card ${getOutlierBorderClass(outlier)} scroll-mt-24 space-y-3.5 ${
-        isHighlighted
-          ? "ring-2 ring-finnish-blue bg-finnish-blue-light/20"
-          : ""
-      }`}
+      open={isHighlighted}
+      className="group scroll-mt-24 border-b border-border last:border-b-0"
     >
-      {/* Top badges */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className={TIER_PILL_CLASS[outlier.tier]}>
-            {t(locale, TIER_LABEL_KEY[outlier.tier])}
-          </span>
-          <span className="fs-pill text-muted">
-            {getText(OUTLIER_KIND_LABELS[outlier.kind], locale)}
-          </span>
-          <span className={SEVERITY_PILL_CLASS[outlier.severity]}>
-            {t(locale, SEVERITY_LABEL_KEY[outlier.severity])}
-          </span>
-        </div>
-
-        <span className="fs-mono-code text-subtle">
-          {t(locale, "fyPrefix")} {outlier.fiscalYear}
+      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1rem] items-center gap-x-4 gap-y-1 px-4 py-3.5 transition-colors hover:bg-paper-subtle sm:px-5 md:grid-cols-[12rem_minmax(0,1fr)_1rem] [&::-webkit-details-marker]:hidden">
+        <span
+          className={`fs-display-figure text-xl whitespace-nowrap sm:text-2xl ${toneClass}`}
+        >
+          {headlineFigure}
         </span>
-      </div>
-
-      {/* Main figure + editorial title & summary */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-[204px_minmax(0,1fr)] md:items-start md:gap-5">
-        <div className="space-y-1">
-          <div className={`fs-display-figure whitespace-nowrap text-2xl sm:text-[1.7rem] ${toneClass}`}>
-            {headlineFigure}
-          </div>
-          <div className="figures text-xs text-muted">{subcaption}</div>
-        </div>
-
-        <div className="min-w-0 space-y-2">
-          <h2 className="fs-display text-lg leading-snug text-ink sm:text-xl">
+        <span className="min-w-0 max-md:order-last max-md:col-span-2">
+          <h2 className="text-sm leading-snug font-semibold text-ink sm:text-[15px]">
             {getText(outlier.title, locale)}
           </h2>
-          <p className="text-sm leading-6 text-ink/90">
-            {getText(outlier.summary, locale)}
-          </p>
-        </div>
-      </div>
-
-      {/* Peer-median comparison bar */}
-      <div className="pt-0.5">
-        <OutlierMetricBar outlier={outlier} locale={locale} />
-      </div>
-
-      {/* Caveat + official source citations */}
-      <div className="fs-callout space-y-1.5 overflow-hidden">
-        <p>{getText(outlier.caveat, locale)}</p>
-        {resolvedSources.length > 0 && (
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-0.5 text-[11px]">
-            <span className="font-medium text-ink">
-              {t(locale, "leadsSources")}:
-            </span>
-            {resolvedSources.map((src) => (
-                <a
-                  key={src.id}
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-0 break-words text-finnish-blue hover:underline"
-                >
-                  <span>{getText(src.agency, locale)}</span>{" "}
-                  <span className="text-muted">
-                    ({getText(src.title, locale)})
-                  </span>
-                  <ExternalLink
-                    className="ml-0.5 inline size-2.5 align-text-top"
-                    aria-hidden="true"
-                  />
-                </a>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Actions: Compare peers, View budget, Share/Embed toolkit */}
-      <div className="flex flex-wrap items-start justify-between gap-3 border-t border-border pt-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {canCompare && (
-            <AppLink
-              to={buildComparePath(locale, outlier.tier, outlier.compareIds)}
-              className="fs-btn-primary px-2.5 py-1 text-xs"
-            >
-              <span>{t(locale, "leadsComparePeers")}</span>
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </AppLink>
-          )}
-          <AppLink
-            to={buildBudgetPath(locale, outlier.jurisdictionSlug)}
-            className="fs-btn-secondary px-2.5 py-1 text-xs"
-          >
-            <span>{t(locale, "leadsViewBudget")}</span>
-          </AppLink>
-        </div>
-
-        <ShareToolkit
-          locale={locale}
-          sharePath={buildLeadsPath(locale, outlier.id)}
-          embedPath={buildEmbedOutlierPath(locale, outlier.id)}
-          embedTitle={getText(outlier.title, locale)}
-          embedHeight={360}
-          summaryText={summaryText}
-          compact
+          <span className="mt-0.5 block text-xs text-muted">
+            {t(locale, TIER_LABEL_KEY[outlier.tier])} ·{" "}
+            {getText(OUTLIER_KIND_LABELS[outlier.kind], locale)} ·{" "}
+            {t(locale, SEVERITY_LABEL_KEY[outlier.severity])}
+          </span>
+        </span>
+        <ChevronDown
+          className="size-4 text-subtle transition-transform group-open:rotate-180"
+          aria-hidden="true"
         />
+      </summary>
+
+      <div className="space-y-3.5 px-4 pt-1 pb-5 sm:px-5 md:pl-[calc(12rem+2.25rem)]">
+        <p className="text-sm leading-6 text-ink/90">
+          {getText(outlier.summary, locale)}
+        </p>
+
+        {/* Peer-median comparison bar */}
+        <div className="pt-0.5">
+          <OutlierMetricBar outlier={outlier} locale={locale} />
+        </div>
+
+        {/* Caveat + official source citations */}
+        <div className="fs-callout space-y-1.5 overflow-hidden">
+          <p>{getText(outlier.caveat, locale)}</p>
+          {resolvedSources.length > 0 && (
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-0.5 text-[11px]">
+              <span className="font-medium text-ink">
+                {t(locale, "leadsSources")}:
+              </span>
+              {resolvedSources.map((src) => (
+                  <a
+                    key={src.id}
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-w-0 break-words text-finnish-blue hover:underline"
+                  >
+                    <span>{getText(src.agency, locale)}</span>{" "}
+                    <span className="text-muted">
+                      ({getText(src.title, locale)})
+                    </span>
+                    <ExternalLink
+                      className="ml-0.5 inline size-2.5 align-text-top"
+                      aria-hidden="true"
+                    />
+                  </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Actions: Compare peers, View budget, Share/Embed toolkit */}
+        <div className="flex flex-wrap items-start justify-between gap-3 border-t border-border pt-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {canCompare && (
+              <AppLink
+                to={buildComparePath(locale, outlier.tier, outlier.compareIds)}
+                className="fs-btn-primary px-2.5 py-1 text-xs"
+              >
+                <span>{t(locale, "leadsComparePeers")}</span>
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </AppLink>
+            )}
+            <AppLink
+              to={buildBudgetPath(locale, outlier.jurisdictionSlug)}
+              className="fs-btn-secondary px-2.5 py-1 text-xs"
+            >
+              <span>{t(locale, "leadsViewBudget")}</span>
+            </AppLink>
+          </div>
+
+          <ShareToolkit
+            locale={locale}
+            sharePath={buildLeadsPath(locale, outlier.id)}
+            embedPath={buildEmbedOutlierPath(locale, outlier.id)}
+            embedTitle={getText(outlier.title, locale)}
+            embedHeight={360}
+            summaryText={summaryText}
+            compact
+          />
+        </div>
       </div>
-    </article>
+    </details>
   );
 }

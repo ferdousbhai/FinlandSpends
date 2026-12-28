@@ -16,11 +16,7 @@ import {
   type FiscalOutlier,
 } from "@/data/outliers";
 import { t, type MessageKey } from "@/i18n/messages";
-import {
-  buildBudgetPath,
-  buildComparePath,
-  buildLeadsPath,
-} from "@/lib/router";
+import { buildLeadsPath } from "@/lib/router";
 import {
   formatOutlierHeadlineFigure,
   getOutlierBorderClass,
@@ -122,18 +118,11 @@ export function HomeFindings({ locale }: HomeFindingsProps) {
             locale,
           );
           const borderClass = getOutlierBorderClass(outlier);
-          const canCompare = outlier.compareIds.length > 1;
-          const secondaryHref = canCompare
-            ? buildComparePath(locale, outlier.tier, outlier.compareIds)
-            : buildBudgetPath(locale, outlier.jurisdictionSlug);
-          const secondaryLabel = canCompare
-            ? t(locale, "findingsComparePeers")
-            : t(locale, "leadsViewBudget");
 
           return (
             <article
               key={outlier.id}
-              className={`fs-finding-card ${borderClass} flex flex-col justify-between gap-3`}
+              className={`fs-finding-card ${borderClass} relative`}
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -164,28 +153,13 @@ export function HomeFindings({ locale }: HomeFindingsProps) {
                 <h3 className="text-sm leading-5 font-semibold text-ink sm:text-[15px]">
                   <AppLink
                     to={buildLeadsPath(locale, outlier.id)}
-                    className="hover:text-finnish-blue hover:underline"
+                    className="hover:text-finnish-blue after:absolute after:inset-0"
                   >
                     {getText(outlier.title, locale)}
                   </AppLink>
                 </h3>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
-                <AppLink
-                  to={buildLeadsPath(locale, outlier.id)}
-                  className="inline-flex items-center gap-1 font-medium text-finnish-blue hover:underline"
-                >
-                  <span>{t(locale, "findingsOpenOutlier")}</span>
-                  <ArrowRight className="size-3" aria-hidden="true" />
-                </AppLink>
-                <AppLink
-                  to={secondaryHref}
-                  className="font-medium text-muted hover:text-ink hover:underline"
-                >
-                  {secondaryLabel}
-                </AppLink>
-              </div>
             </article>
           );
         })}

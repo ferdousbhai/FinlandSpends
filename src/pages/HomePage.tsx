@@ -3,13 +3,13 @@ import {
   formatEur,
   formatPct,
   formatPerCapita,
-  formatPopulation,
   overview,
   type Locale,
 } from "@/data";
 import { t } from "@/i18n/messages";
 import { BudgetAtlas } from "@/components/BudgetAtlas";
 import { HistoricalChart } from "@/components/HistoricalChart";
+import { HundredEuros } from "@/components/HundredEuros";
 import { HomeFindings } from "@/components/HomeFindings";
 import { StateSankey, type StateYearKey } from "@/components/StateSankey";
 
@@ -34,7 +34,7 @@ export function HomePage({ locale }: HomePageProps) {
 
   return (
     <div className="fs-shell space-y-8 py-6 sm:py-8">
-      {/* National Overview Header + Compact 4-KPI Strip */}
+      {/* National Overview Header + KPI strip */}
       <section aria-labelledby="home-title">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
           <h1 id="home-title" className="fs-display text-2xl sm:text-3xl">
@@ -45,7 +45,7 @@ export function HomePage({ locale }: HomePageProps) {
           </span>
         </div>
 
-        <dl className="fs-kpi-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="fs-kpi-grid sm:grid-cols-3">
           <div className="fs-kpi">
             <dt className="fs-kpi-label">{t(locale, "kpiGeneralGov")}</dt>
             <dd className="fs-kpi-value">
@@ -55,7 +55,9 @@ export function HomePage({ locale }: HomePageProps) {
               <span>
                 {formatPerCapita(overview.generalGovPerCapitaEur, locale)}
               </span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="max-sm:hidden">
+                ·
+              </span>
               <span className={`font-semibold ${genGovBalanceTone}`}>
                 {formatPct(overview.generalGovBalancePctGdp, locale, {
                   signed: true,
@@ -74,7 +76,9 @@ export function HomePage({ locale }: HomePageProps) {
             </dd>
             <dd className="fs-kpi-sub flex flex-wrap items-center gap-x-2">
               <span>{t(locale, "kpiOnBudget")}</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="max-sm:hidden">
+                ·
+              </span>
               <span className={`font-semibold ${stateBalanceTone}`}>
                 {formatEur(activeStateSummary.fiscalBalanceEur, locale, {
                   signed: true,
@@ -90,20 +94,16 @@ export function HomePage({ locale }: HomePageProps) {
             </dd>
             <dd className="fs-kpi-sub flex flex-wrap items-center gap-x-2">
               <span>{t(locale, "kpiOfGdp")}</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="max-sm:hidden">
+                ·
+              </span>
               <span>{formatEur(overview.generalGovEdpDebtEur, locale)}</span>
             </dd>
           </div>
-
-          <div className="fs-kpi">
-            <dt className="fs-kpi-label">{t(locale, "kpiPopulation")}</dt>
-            <dd className="fs-kpi-value">
-              {formatPopulation(overview.population, locale)}
-            </dd>
-            <dd className="fs-kpi-sub">{t(locale, "homePopulationSub")}</dd>
-          </div>
         </dl>
       </section>
+
+      <HundredEuros locale={locale} />
 
       {/* Interactive Revenue -> Spending State Sankey */}
       <StateSankey

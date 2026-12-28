@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, RotateCcw, Search, X } from "lucide-react";
+import { RotateCcw, Search, X } from "lucide-react";
 import {
   TIER_ORDER,
   formatEur,
   formatPct,
   formatPerCapita,
-  getJurisdictionBySlug,
   getText,
   type Locale,
   type TierId,
@@ -18,7 +17,6 @@ import {
 } from "@/data/search";
 import { t, type MessageKey } from "@/i18n/messages";
 import {
-  buildCompareWithPeersPath,
   buildLeadsPath,
   buildSearchPath,
   parseSearchParams,
@@ -30,13 +28,6 @@ const TIER_LABEL_KEY: Record<TierId, MessageKey> = {
   county: "tierCounty",
   municipality: "tierMunicipality",
   social_security: "tierSocialSecurity",
-};
-
-const TIER_PILL_CLASS: Record<TierId, string> = {
-  state: "fs-pill fs-pill-blue",
-  county: "fs-pill fs-pill-deficit",
-  municipality: "fs-pill fs-pill-amber",
-  social_security: "fs-pill fs-pill-surplus",
 };
 
 const KIND_OPTIONS: readonly {
@@ -153,12 +144,14 @@ export function SearchPage({ locale }: SearchPageProps) {
         <h1 className="fs-display text-2xl sm:text-3xl">
           {t(locale, "searchTitle")}
         </h1>
-        <span className="fs-mono-code text-muted">
-          {results.length}{" "}
-          {results.length === 1
-            ? t(locale, "searchResultSingular")
-            : t(locale, "searchResultsLabel")}
-        </span>
+        {isFiltered && (
+          <span className="fs-mono-code text-muted">
+            {results.length}{" "}
+            {results.length === 1
+              ? t(locale, "searchResultSingular")
+              : t(locale, "searchResultsLabel")}
+          </span>
+        )}
       </div>
 
       {/* Search bar + Kind pills + Tier tabs */}
@@ -222,13 +215,15 @@ export function SearchPage({ locale }: SearchPageProps) {
                 }`}
               >
                 <span>{t(locale, opt.labelKey)}</span>
-                <span
-                  className={`figures text-[11px] ${
-                    active ? "text-white/85" : "text-muted"
-                  }`}
-                >
-                  {opt.count}
-                </span>
+                {opt.id !== "all" && (
+                  <span
+                    className={`figures text-[11px] ${
+                      active ? "text-white/85" : "text-muted"
+                    }`}
+                  >
+                    {opt.count}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -265,111 +260,63 @@ export function SearchPage({ locale }: SearchPageProps) {
       </section>
 
       {/* Results list */}
-      {results.length === 0 ? (
+      {!isFiltered ? null : results.length === 0 ? (
         <div className="fs-card flex flex-wrap items-center justify-between gap-3 p-6">
           <p className="text-sm text-muted">{t(locale, "searchNoMatches")}</p>
-          {isFiltered && (
-            <button
-              type="button"
-              onClick={resetSearch}
-              className="fs-btn-secondary text-xs"
-            >
-              <RotateCcw className="size-3.5" aria-hidden="true" />
-              <span>{t(locale, "searchReset")}</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={resetSearch}
+            className="fs-btn-secondary text-xs"
+          >
+            <RotateCcw className="size-3.5" aria-hidden="true" />
+            <span>{t(locale, "searchReset")}</span>
+          </button>
         </div>
       ) : (
-        <ul className="space-y-2.5">
-          {results.map((item) => {
-            const href = resolveResultHref(item, locale);
-            const jurisdiction =
-              item.kind === "jurisdiction"
-                ? getJurisdictionBySlug(item.tier, item.slug)
-                : undefined;
-
-            return (
-              <li key={item.id} className="fs-card fs-card-hover p-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className={TIER_PILL_CLASS[item.tier]}>
-                        {t(locale, TIER_LABEL_KEY[item.tier])}
-                      </span>
-                      <span className="fs-pill text-muted">
-                        {t(locale, KIND_BADGE_KEY[item.kind])}
-                      </span>
+        <ul className="fs-card divide-y divide-border">
+          {results.map((item) => (
+            <li
+              key={item.id}
+              className="relative flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-paper-subtle"
+            >
+              <div className="min-w-0">
+                <AppLink
+                  to={resolveResultHref(item, locale)}
+                  className="text-sm font-semibold text-ink after:absolute after:inset-0 hover:text-finnish-blue sm:text-[15px]"
+                >
+                  {getText(item.title, locale)}
+                </AppLink>
+                <p className="mt-0.5 text-xs text-muted">
+                  {t(locale, KIND_BADGE_KEY[item.kind])} ·{" "}
+                  {getText(item.subtitle, locale)}
+                </p>
+              </div>
+              <div className="figures shrink-0 text-right">
+                {item.perCapitaEur !== undefined ? (
+                  <>
+                    <div className="text-sm font-semibold text-ink">
+                      {formatEur(item.amountEur ?? 0, locale)}
                     </div>
-
-                    <div className="text-sm font-semibold text-ink sm:text-base">
-                      <AppLink
-                        to={href}
-                        className="hover:text-finnish-blue hover:underline"
-                      >
-                        {getText(item.title, locale)}
-                      </AppLink>
+                    <div className="text-xs text-muted">
+                      {formatPerCapita(item.perCapitaEur, locale)}
                     </div>
-
-                    <p className="text-xs text-muted">
-                      {getText(item.subtitle, locale)}
-                    </p>
+                  </>
+                ) : item.deltaPct !== undefined ? (
+                  <div
+                    className={`text-sm font-semibold ${
+                      item.deltaPct < 0 ? "text-deficit" : "text-finnish-blue"
+                    }`}
+                  >
+                    {formatPct(item.deltaPct, locale, { signed: true })}
                   </div>
-
-                  <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 sm:flex-col sm:items-end">
-                    <div className="figures text-left sm:text-right">
-                      {item.perCapitaEur !== undefined ? (
-                        <>
-                          <div className="text-sm font-semibold text-ink">
-                            {formatEur(item.amountEur ?? 0, locale)}
-                          </div>
-                          <div className="text-xs text-muted">
-                            {formatPerCapita(item.perCapitaEur, locale)}
-                          </div>
-                        </>
-                      ) : item.deltaPct !== undefined ? (
-                        <div
-                          className={`text-sm font-semibold ${
-                            item.deltaPct < 0
-                              ? "text-deficit"
-                              : "text-finnish-blue"
-                          }`}
-                        >
-                          {formatPct(item.deltaPct, locale, { signed: true })}
-                        </div>
-                      ) : item.amountEur !== undefined ? (
-                        <div className="text-sm font-semibold text-ink">
-                          {formatEur(item.amountEur, locale)}
-                        </div>
-                      ) : null}
-                    </div>
-
-                    <div className="flex items-center gap-2 text-xs">
-                      <AppLink
-                        to={href}
-                        className="inline-flex items-center gap-1 font-medium text-finnish-blue hover:underline"
-                      >
-                        <span>{t(locale, "searchOpenItem")}</span>
-                        <ArrowRight className="size-3" aria-hidden="true" />
-                      </AppLink>
-                      {jurisdiction && jurisdiction.tier !== "state" && (
-                        <>
-                          <span className="text-border-strong" aria-hidden="true">
-                            ·
-                          </span>
-                          <AppLink
-                            to={buildCompareWithPeersPath(locale, jurisdiction)}
-                            className="font-medium text-muted hover:text-ink hover:underline"
-                          >
-                            {t(locale, "searchComparePeers")}
-                          </AppLink>
-                        </>
-                      )}
-                    </div>
+                ) : item.amountEur !== undefined ? (
+                  <div className="text-sm font-semibold text-ink">
+                    {formatEur(item.amountEur, locale)}
                   </div>
-                </div>
-              </li>
-            );
-          })}
+                ) : null}
+              </div>
+            </li>
+          ))}
         </ul>
       )}
     </div>

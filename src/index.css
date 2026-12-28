@@ -219,6 +219,7 @@ body {
   /* Hairline-divided KPI strip */
   .fs-kpi-grid {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     background-color: var(--color-border);
     border: 1px solid var(--color-border);
@@ -230,6 +231,21 @@ body {
   .fs-kpi {
     background-color: var(--color-surface);
     padding: 1rem 1.125rem;
+  }
+
+  /* On phones an odd last figure takes the full row instead of leaving a gap. */
+  @media (max-width: 639px) {
+    .fs-kpi {
+      padding: 0.75rem 0.875rem;
+    }
+
+    .fs-kpi:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .fs-kpi .fs-kpi-value {
+      font-size: 1.25rem;
+    }
   }
 
   .fs-kpi-label {
