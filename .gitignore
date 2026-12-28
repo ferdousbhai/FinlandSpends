@@ -6,3 +6,6 @@ dist/
 .env.*
 *.tsbuildinfo
 .DS_Store
+DECISIONS.md
+PLAN.md
+docs/internal/
