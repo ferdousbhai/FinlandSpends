@@ -4,6 +4,7 @@ import {
   TIER_ORDER,
   formatEur,
   formatPct,
+  formatPeerRank,
   formatPerCapita,
   formatPopulation,
   getJurisdictionBySlug,
@@ -17,7 +18,7 @@ import {
   type TierId,
 } from "@/data";
 import { t, type MessageKey } from "@/i18n/messages";
-import { buildCompareCsv } from "@/lib/csv";
+import { buildCompareCsv, buildStateYearsCompareCsv } from "@/lib/csv";
 import { COMPARE_PRESETS, DEFAULT_COMPARE_SLUGS } from "@/lib/presets";
 import {
   MAX_COMPARE_PEERS,
@@ -118,7 +119,7 @@ export function ComparePage({ locale }: ComparePageProps) {
   const shareSummary =
     tier === "state"
       ? locale === "fi"
-        ? `Valtion budjettitalous: 2025 toteuma ${formatEur(overview.stateActuals2025.totalSpendingEur, "fi")} (${formatEur(overview.stateActuals2025.fiscalBalanceEur, "fi", { signed: true })}) vs. 2026 talousarvio ${formatEur(overview.stateBudget2026.totalSpendingEur, "fi")}.`
+        ? `Valtion budjettitalous: vuoden 2025 toteuma ${formatEur(overview.stateActuals2025.totalSpendingEur, "fi")} (${formatEur(overview.stateActuals2025.fiscalBalanceEur, "fi", { signed: true })}), vuoden 2026 talousarvio ${formatEur(overview.stateBudget2026.totalSpendingEur, "fi")}.`
         : `Finland central state budget: 2025 actuals ${formatEur(overview.stateActuals2025.totalSpendingEur, "en")} (${formatEur(overview.stateActuals2025.fiscalBalanceEur, "en", { signed: true })}) vs 2026 budget ${formatEur(overview.stateBudget2026.totalSpendingEur, "en")}.`
       : `${getText(tierSummary.name, locale)} (${tierSummary.fiscalYear}): ${selectedJurisdictions
           .map(
@@ -127,8 +128,9 @@ export function ComparePage({ locale }: ComparePageProps) {
           )
           .join(" · ")}.`;
 
+  const hasMeaningfulMedian = tierPeers.length > 2;
   const maxPerCapita = Math.max(
-    tierSummary.medianPerCapitaEur,
+    hasMeaningfulMedian ? tierSummary.medianPerCapitaEur : 0,
     ...selectedJurisdictions.map((j) => j.perCapitaEur),
     0,
   );
@@ -203,18 +205,26 @@ export function ComparePage({ locale }: ComparePageProps) {
           embedHeight={460}
           summaryText={shareSummary}
           csvExport={{
-            filename: `finlandspends-compare-${tier}.csv`,
-            getContent: () => buildCompareCsv(tier, selectedJurisdictions, locale),
+            filename:
+              tier === "state"
+                ? "finlandspends-compare-state-2024-2026.csv"
+                : `finlandspends-compare-${tier}.csv`,
+            getContent: () =>
+              tier === "state"
+                ? buildStateYearsCompareCsv(stateYears, locale)
+                : buildCompareCsv(tier, selectedJurisdictions, locale),
           }}
           jsonExport={{
             filename: `finlandspends-compare-${tier}.json`,
             getContent: () =>
               `${JSON.stringify(
-                {
-                  tier,
-                  tierSummary,
-                  jurisdictions: selectedJurisdictions,
-                },
+                tier === "state"
+                  ? { tier, tierSummary, stateYears }
+                  : {
+                      tier,
+                      tierSummary,
+                      jurisdictions: selectedJurisdictions,
+                    },
                 null,
                 2,
               )}\n`,
@@ -343,7 +353,7 @@ export function ComparePage({ locale }: ComparePageProps) {
                   <option value="">{t(locale, "compareAddPeer")}...</option>
                   {availableToAdd.map((peer) => (
                     <option key={peer.id} value={peer.slug}>
-                      {getText(peer.shortName, locale)} ({peer.officialCode})
+                      {getText(peer.shortName, locale)}
                     </option>
                   ))}
                 </select>
@@ -374,8 +384,11 @@ export function ComparePage({ locale }: ComparePageProps) {
               <table className="w-full min-w-[540px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-ink/25 text-xs font-medium text-muted">
-                    <th scope="col" className="py-2 pr-3 text-left font-medium">
-                      {t(locale, "colJurisdiction")}
+                    <th
+                      scope="col"
+                      className="sticky left-0 z-10 bg-surface py-2 pr-3 text-left font-medium"
+                    >
+                      {t(locale, "compareFiscalYearCol")}
                     </th>
                     <th scope="col" className="py-2 px-3 text-right font-medium">
                       {t(locale, "kpiSpending")}
@@ -394,8 +407,8 @@ export function ComparePage({ locale }: ComparePageProps) {
                 <tbody className="divide-y divide-border">
                   {stateYears.map((sy) => (
                     <tr key={sy.fiscalYear}>
-                      <td className="py-2.5 pr-3 font-medium text-ink">
-                        {sy.fiscalYear}{" "}
+                      <td className="sticky left-0 z-10 bg-surface py-2.5 pr-3 font-medium whitespace-nowrap text-ink">
+                        {sy.fiscalYear} ·{" "}
                         <span className="text-xs font-normal text-muted">
                           {sy.kind === "budget"
                             ? t(locale, "kindBudget")
@@ -448,7 +461,10 @@ export function ComparePage({ locale }: ComparePageProps) {
               <table className="w-full min-w-[540px] border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-ink/25 text-xs font-medium text-muted">
-                    <th scope="col" className="py-2 pr-3 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="sticky left-0 z-10 bg-surface py-2 pr-3 text-left font-medium"
+                    >
                       {t(locale, "compareCategoryCol")}
                     </th>
                     {stateYears.map((sy) => (
@@ -465,10 +481,7 @@ export function ComparePage({ locale }: ComparePageProps) {
                 <tbody className="divide-y divide-border">
                   {overview.stateActuals2025.ministries.map((m) => (
                     <tr key={m.code}>
-                      <td className="py-2 pr-3 text-ink">
-                        <span className="figures mr-2 text-xs text-muted">
-                          {m.code}
-                        </span>
+                      <td className="sticky left-0 z-10 max-w-[190px] bg-surface py-2 pr-3 text-ink sm:max-w-none">
                         {getText(m.name, locale)}
                       </td>
                       {stateYears.map((sy) => {
@@ -512,12 +525,14 @@ export function ComparePage({ locale }: ComparePageProps) {
                 <h2 className="fs-display text-lg text-ink">
                   {t(locale, "comparePerCapitaHeading")}
                 </h2>
-                <span className="fs-pill fs-pill-blue">
-                  <span>{t(locale, "tierMedianLabel")}:</span>
-                  <strong className="figures">
-                    {formatPerCapita(tierSummary.medianPerCapitaEur, locale)}
-                  </strong>
-                </span>
+                {hasMeaningfulMedian && (
+                  <span className="fs-pill fs-pill-blue">
+                    <span>{t(locale, "tierMedianLabel")}:</span>
+                    <strong className="figures">
+                      {formatPerCapita(tierSummary.medianPerCapitaEur, locale)}
+                    </strong>
+                  </span>
+                )}
               </div>
 
               <div className="mt-4 space-y-3.5">
@@ -537,7 +552,11 @@ export function ComparePage({ locale }: ComparePageProps) {
                     <PositiveBar
                       value={j.perCapitaEur}
                       maxValue={maxPerCapita}
-                      medianValue={tierSummary.medianPerCapitaEur}
+                      medianValue={
+                        hasMeaningfulMedian
+                          ? tierSummary.medianPerCapitaEur
+                          : undefined
+                      }
                       heightClass="h-3"
                     />
                   </div>
@@ -616,11 +635,15 @@ export function ComparePage({ locale }: ComparePageProps) {
               {t(locale, "compareKpiTableHeading")}
             </h2>
 
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[600px] border-collapse text-xs sm:text-sm">
+            <div className="relative mt-4">
+              <div className="overflow-x-auto pr-5 sm:pr-0">
+                <table className="w-full min-w-[600px] border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-ink/25 text-xs font-medium text-muted">
-                    <th scope="col" className="py-2 pr-3 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="sticky left-0 z-10 bg-surface py-2 pr-3 text-left font-medium shadow-[1px_0_0_var(--color-border)] sm:shadow-none"
+                    >
                       {t(locale, "colJurisdiction")}
                     </th>
                     <th scope="col" className="py-2 px-2.5 text-right font-medium">
@@ -654,9 +677,11 @@ export function ComparePage({ locale }: ComparePageProps) {
                     <th scope="col" className="py-2 px-2.5 text-right font-medium">
                       {t(locale, "colPopulation")}
                     </th>
-                    <th scope="col" className="py-2 pl-2.5 text-right font-medium">
-                      {t(locale, "compareRankCol")}
-                    </th>
+                    {hasMeaningfulMedian && (
+                      <th scope="col" className="py-2 pl-2.5 text-right font-medium">
+                        {t(locale, "compareRankCol")}
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -670,7 +695,7 @@ export function ComparePage({ locale }: ComparePageProps) {
                           : "text-muted";
                     return (
                       <tr key={j.id}>
-                        <td className="py-2.5 pr-3 font-medium">
+                        <td className="sticky left-0 z-10 bg-surface py-2.5 pr-3 font-medium whitespace-nowrap shadow-[1px_0_0_var(--color-border)] sm:shadow-none">
                           <AppLink
                             to={buildBudgetPath(locale, j.slug)}
                             className="text-ink hover:text-finnish-blue hover:underline"
@@ -692,7 +717,9 @@ export function ComparePage({ locale }: ComparePageProps) {
                           })}
                         </td>
                         <td className="figures py-2.5 px-2.5 text-right font-semibold whitespace-nowrap">
-                          {formatPerCapita(j.perCapitaEur, locale)}
+                          {formatPerCapita(j.perCapitaEur, locale, {
+                            includeUnit: false,
+                          })}
                         </td>
                         {hasMargin && (
                           <td className="figures py-2.5 px-2.5 text-right text-muted whitespace-nowrap">
@@ -713,14 +740,21 @@ export function ComparePage({ locale }: ComparePageProps) {
                         <td className="figures py-2.5 px-2.5 text-right text-muted whitespace-nowrap">
                           {formatPopulation(j.population, locale)}
                         </td>
-                        <td className="figures py-2.5 pl-2.5 text-right text-xs text-muted whitespace-nowrap">
-                          #{rank.rank} {t(locale, "detailRankOf")} {rank.total}
-                        </td>
+                        {hasMeaningfulMedian && (
+                          <td className="figures py-2.5 pl-2.5 text-right text-xs text-muted whitespace-nowrap">
+                            {formatPeerRank(rank.rank, rank.total, locale)}
+                          </td>
+                        )}
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-surface to-transparent sm:hidden"
+              />
             </div>
           </section>
 
@@ -741,11 +775,15 @@ export function ComparePage({ locale }: ComparePageProps) {
               </p>
             )}
 
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-xs sm:text-sm">
+            <div className="relative mt-4">
+              <div className="overflow-x-auto pr-5 sm:pr-0">
+                <table className="w-full min-w-[560px] border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-ink/25 text-xs font-medium text-muted">
-                    <th scope="col" className="py-2 pr-3 text-left font-medium">
+                    <th
+                      scope="col"
+                      className="sticky left-0 z-10 bg-surface py-2 pr-3 text-left font-medium shadow-[1px_0_0_var(--color-border)] sm:shadow-none"
+                    >
                       {t(locale, "compareCategoryCol")}
                     </th>
                     {selectedJurisdictions.map((j) => (
@@ -762,10 +800,7 @@ export function ComparePage({ locale }: ComparePageProps) {
                 <tbody className="divide-y divide-border">
                   {comparisonCategories.map((cat) => (
                     <tr key={cat.code}>
-                      <td className="py-2 pr-3 text-ink">
-                        <span className="figures mr-2 text-xs text-muted">
-                          {cat.code}
-                        </span>
+                      <td className="sticky left-0 z-10 max-w-[170px] bg-surface py-2 pr-3 text-ink shadow-[1px_0_0_var(--color-border)] sm:max-w-none sm:shadow-none">
                         {getText(cat.name, locale)}
                       </td>
                       {selectedJurisdictions.map((j) => {
@@ -796,6 +831,11 @@ export function ComparePage({ locale }: ComparePageProps) {
                   ))}
                 </tbody>
               </table>
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-surface to-transparent sm:hidden"
+              />
             </div>
           </section>
         </>

@@ -71,11 +71,9 @@ const SERIES: readonly SeriesConfig[] = [
 
 const VIEW_W = 720;
 const VIEW_H = 314;
-const PAD_LEFT = 70;
 const PAD_RIGHT = 28;
 const PAD_TOP = 42;
 const PAD_BOTTOM = 40;
-const PLOT_W = VIEW_W - PAD_LEFT - PAD_RIGHT;
 const PLOT_H = VIEW_H - PAD_TOP - PAD_BOTTOM;
 
 export function HistoricalChart({ locale, history }: HistoricalChartProps) {
@@ -83,6 +81,8 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
   const defaultYear = history[history.length - 1]?.year ?? 2025;
   const [selectedYear, setSelectedYear] = useState<number>(defaultYear);
   const [hoveredSeriesId, setHoveredSeriesId] = useState<string | null>(null);
+  const padLeft = locale === "fi" ? 84 : 70;
+  const plotW = VIEW_W - padLeft - PAD_RIGHT;
 
   const maxY = useMemo(() => {
     const rawMax = Math.max(
@@ -94,8 +94,8 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
   }, [history]);
 
   const xForIndex = (index: number) => {
-    if (history.length <= 1) return PAD_LEFT;
-    return PAD_LEFT + (index / (history.length - 1)) * PLOT_W;
+    if (history.length <= 1) return padLeft;
+    return padLeft + (index / (history.length - 1)) * plotW;
   };
 
   const yForEur = (eur: number) => {
@@ -109,7 +109,7 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
   const sotePillX =
     soteX !== null
       ? Math.max(
-          PAD_LEFT,
+          padLeft,
           Math.min(VIEW_W - PAD_RIGHT - sotePillWidth, soteX - sotePillWidth / 2),
         )
       : 0;
@@ -134,14 +134,9 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
       aria-labelledby="history-heading"
       className="fs-card p-4 sm:p-6"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="history-heading" className="fs-display text-xl sm:text-2xl">
-          {t(locale, "historyHeading")}
-        </h2>
-        <span className="fs-pill figures text-muted">
-          {t(locale, "historyZeroAnchoredNote")}
-        </span>
-      </div>
+      <h2 id="history-heading" className="fs-display text-xl sm:text-2xl">
+        {t(locale, "historyHeading")}
+      </h2>
 
       <p className="mt-2 max-w-3xl text-xs leading-5 text-muted sm:text-sm sm:leading-6">
         {t(locale, "historySoteExplanation")}
@@ -227,12 +222,12 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
                   ? "0 €"
                   : "€0"
                 : locale === "fi"
-                  ? `${Math.round(val / 1e9)} mrd.`
+                  ? `${Math.round(val / 1e9)} mrd. €`
                   : `€${Math.round(val / 1e9)}B`;
             return (
               <g key={val}>
                 <line
-                  x1={PAD_LEFT}
+                  x1={padLeft}
                   x2={VIEW_W - PAD_RIGHT}
                   y1={y}
                   y2={y}
@@ -240,7 +235,7 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
                   strokeWidth={val === 0 ? 1.25 : 1}
                 />
                 <text
-                  x={PAD_LEFT - 10}
+                  x={padLeft - 10}
                   y={y + 4}
                   textAnchor="end"
                   fill="#475569"
@@ -398,7 +393,7 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
           {history.map((h, idx) => {
             const x = xForIndex(idx);
             const isSel = h.year === selectedYear;
-            const colW = PLOT_W / Math.max(history.length - 1, 1);
+            const colW = plotW / Math.max(history.length - 1, 1);
             return (
               <g
                 key={h.year}

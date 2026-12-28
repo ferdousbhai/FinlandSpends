@@ -1397,7 +1397,7 @@ describe("FinlandSpends Worker v2 — Anomalies, Briefing, Search, Tax, OpenAPI,
       {
         path: "/fi/tax",
         lang: "fi",
-        titlePart: "Suomalaisen veronmaksajan kuitti",
+        titlePart: "Verokuitti 2025",
         canonical: "https://finlandspends.com/fi/tax",
         ogImage: "https://finlandspends.com/og/tax-fi.png",
       },

@@ -4,6 +4,7 @@ import {
   formatEur,
   formatPct,
   formatPerCapita,
+  getJurisdictionsByTier,
   getText,
   type Locale,
   type TierId,
@@ -68,7 +69,9 @@ function pickFourTierFindings(): FiscalOutlier[] {
 }
 
 function formatPeerContext(outlier: FiscalOutlier, locale: Locale): string {
+  const hasMeaningfulMedian = getJurisdictionsByTier(outlier.tier).length > 2;
   if (
+    hasMeaningfulMedian &&
     outlier.metricUnit === "eur_per_capita" &&
     outlier.peerMedianEur !== undefined
   ) {
@@ -76,10 +79,10 @@ function formatPeerContext(outlier: FiscalOutlier, locale: Locale): string {
       outlier.kind === "deficit_pressure" || outlier.kind === "surplus_leader";
     return `${t(locale, "findingsVsPeerMedian")}: ${formatPerCapita(outlier.peerMedianEur, locale, { signed })}`;
   }
-  if (outlier.peerMedianPct !== undefined) {
+  if (hasMeaningfulMedian && outlier.peerMedianPct !== undefined) {
     return `${t(locale, "findingsVsPeerMedian")}: ${formatPct(outlier.peerMedianPct, locale)}`;
   }
-  if (outlier.peerMedianEur !== undefined) {
+  if (hasMeaningfulMedian && outlier.peerMedianEur !== undefined) {
     return `${t(locale, "findingsVsPeerMedian")}: ${formatEur(outlier.peerMedianEur, locale, { signed: true })}`;
   }
   if (outlier.deltaPct !== undefined) {

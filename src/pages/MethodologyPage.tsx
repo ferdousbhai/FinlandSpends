@@ -146,12 +146,14 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
                       {formatEur(tier.esaTotalSpendingEur, locale)}
                     </strong>
                   </span>
-                  <span>
-                    {t(locale, "tierMedianLabel")}:{" "}
-                    <strong className="figures font-medium text-ink">
-                      {formatPerCapita(tier.medianPerCapitaEur, locale)}
-                    </strong>
-                  </span>
+                  {tier.entityCount > 2 && (
+                    <span>
+                      {t(locale, "tierMedianLabel")}:{" "}
+                      <strong className="figures font-medium text-ink">
+                        {formatPerCapita(tier.medianPerCapitaEur, locale)}
+                      </strong>
+                    </span>
+                  )}
                 </div>
 
                 <p className="text-sm leading-6 text-ink">
@@ -210,19 +212,31 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
         </h2>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="fs-table min-w-[680px] text-xs sm:text-sm">
+          <table className="fs-table w-full min-w-[640px] table-fixed text-xs sm:text-sm">
             <thead>
               <tr>
-                <th scope="col" className="py-2 pr-3 text-left font-medium">
+                <th
+                  scope="col"
+                  className="w-[18%] py-2 pr-3 text-left font-medium"
+                >
                   {t(locale, "colAgency")}
                 </th>
-                <th scope="col" className="py-2 px-3 text-left font-medium">
+                <th
+                  scope="col"
+                  className="w-[37%] py-2 px-3 text-left font-medium"
+                >
                   {t(locale, "colDataset")}
                 </th>
-                <th scope="col" className="py-2 px-3 text-left font-medium">
+                <th
+                  scope="col"
+                  className="w-[11%] py-2 px-3 text-left font-medium"
+                >
                   {t(locale, "colYears")}
                 </th>
-                <th scope="col" className="py-2 pl-3 text-left font-medium">
+                <th
+                  scope="col"
+                  className="w-[34%] py-2 pl-3 text-left font-medium"
+                >
                   {t(locale, "colBasis")}
                 </th>
               </tr>
@@ -230,23 +244,23 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
             <tbody>
               {sources.map((src) => (
                 <tr key={src.id} className="align-top">
-                  <td className="py-2.5 pr-3 font-medium whitespace-nowrap text-ink">
+                  <td className="py-2.5 pr-3 font-medium whitespace-normal break-words text-ink">
                     {getText(src.agency, locale)}
                   </td>
-                  <td className="py-2.5 px-3">
+                  <td className="py-2.5 px-3 break-words">
                     <a
                       href={src.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-finnish-blue hover:underline"
+                      className="font-medium text-finnish-blue hover:underline"
                     >
                       <span>{getText(src.title, locale)}</span>
                       <ExternalLink
-                        className="size-3 shrink-0"
+                        className="ml-1 inline size-3 align-text-top"
                         aria-hidden="true"
                       />
                     </a>
-                    <div className="fs-mono-code mt-0.5 text-muted">
+                    <div className="fs-mono-code mt-0.5 break-all text-muted">
                       {src.tableOrEndpoint}
                     </div>
                   </td>
@@ -255,7 +269,7 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
                       ? `${src.fiscalYears[0]}–${src.fiscalYears[src.fiscalYears.length - 1]}`
                       : src.fiscalYears.join(", ")}
                   </td>
-                  <td className="py-2.5 pl-3 text-muted">
+                  <td className="py-2.5 pl-3 break-words text-muted">
                     {getText(src.accountingBasis, locale)}
                   </td>
                 </tr>
@@ -267,8 +281,9 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
 
       {/* Public JSON API, RSS & Remote MCP summary */}
       <section
+        id="api"
         aria-labelledby="meth-api-heading"
-        className="fs-card p-4 sm:p-6"
+        className="fs-card scroll-mt-20 p-4 sm:p-6"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="meth-api-heading" className="fs-display text-xl">

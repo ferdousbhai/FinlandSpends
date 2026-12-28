@@ -157,12 +157,12 @@ export function Layout({ locale, route, children }: LayoutProps) {
           <div className="md:hidden">{localeSwitch}</div>
         </div>
 
-        {/* Mobile scrollable single-rail nav (zero page overflow at 390px) */}
+        {/* Mobile wrapped nav (all 6 links fully visible with zero clipping at 390px) */}
         <nav
           aria-label={t(locale, "navMainLabel")}
           className="border-t border-border/80 md:hidden"
         >
-          <div className="fs-shell flex items-center gap-3.5 overflow-x-auto py-2 text-[12.5px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="fs-shell flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2 text-xs">
             {navItems.map((item) => (
               <AppLink
                 key={item.key}
@@ -170,7 +170,7 @@ export function Layout({ locale, route, children }: LayoutProps) {
                 aria-current={item.active ? "page" : undefined}
                 className={
                   item.active
-                    ? "shrink-0 font-semibold text-finnish-blue underline decoration-2 underline-offset-6"
+                    ? "shrink-0 font-semibold text-finnish-blue underline decoration-2 underline-offset-4"
                     : "shrink-0 text-muted transition-colors hover:text-ink"
                 }
               >
@@ -195,12 +195,12 @@ export function Layout({ locale, route, children }: LayoutProps) {
             >
               {t(locale, "footerRss")}
             </a>
-            <a
-              href="/api/v1/openapi.json"
+            <AppLink
+              to={`${buildMethodologyPath(locale)}#api`}
               className="hover:text-finnish-blue hover:underline"
             >
               {t(locale, "footerOpenApi")}
-            </a>
+            </AppLink>
             <a
               href="/api/mcp"
               className="hover:text-finnish-blue hover:underline"

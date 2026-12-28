@@ -416,7 +416,7 @@ function buildTaxDataSources(): DataSource[] {
       retrievedAt: RETRIEVED_AT,
       accountingBasis: {
         en: "Statutory earned-income deductions and tax credit phase-out thresholds for tax year 2025",
-        fi: "Verovuoden 2025 lakisääteiset ansiotulon vähennykset ja poistumarajat",
+        fi: "Verovuoden 2025 lakisääteiset ansiotulon vähennykset ja tulorajat",
       },
     },
     {
@@ -435,7 +435,7 @@ function buildTaxDataSources(): DataSource[] {
       retrievedAt: RETRIEVED_AT,
       accountingBasis: {
         en: "Statutory Kela medical care (1.06%) and daily allowance (0.84% >= €16,862) contributions",
-        fi: "Lakisääteinen sairausvakuutuksen sairaanhoitomaksu (1,06 %) ja päivärahamaksu (0,84 % >= 16 862 €)",
+        fi: "Lakisääteinen sairausvakuutuksen sairaanhoitomaksu (1,06 %) ja päivärahamaksu (0,84 %, vähintään 16 862 € palkkatulosta)",
       },
     },
     {
@@ -473,7 +473,7 @@ function buildTaxDataSources(): DataSource[] {
       retrievedAt: RETRIEVED_AT,
       accountingBasis: {
         en: "Individual public broadcasting tax (2.5% above €15,150, capped at €160/yr)",
-        fi: "Henkilön yleisradiovero (2,5 % yli 15 150 € tuloista, enintään 160 €/v)",
+        fi: "Henkilön yleisradiovero (2,5 % yli 15 150 euron tuloista, enintään 160 €/v)",
       },
     },
     {
@@ -616,7 +616,7 @@ async function main() {
       weightedConsumptionVatSharePct: 12.63,
       methodologyNote: {
         en: "Estimated consumption VAT applies Finland's 2025 VAT rates (25.5% standard, 14% food/restaurants/books/medicine/transit, 10% press; housing rent VAT-exempt) yielding ~12.63% tax-inclusive VAT on household consumption, scaled by an income-adjusted consumption propensity (94% at low incomes tapering to 68% at high incomes).",
-        fi: "Arvioitu kulutuksen arvonlisävero perustuu Suomen vuoden 2025 ALV-kantoihin (yleinen 25,5 %, alennettu 14 % elintarvikkeet/ravintolat/kirjat/lääkkeet/joukkoliikenne, 10 % lehdet; asumisvuokra ALV-vapaa), mikä vastaa noin 12,63 % verosisältöä kulutusmenoista tulojen mukaan loivasti alenevalla kulutusalttiudella (94 % matalilla tuloilla, 68 % korkeilla).",
+        fi: "Arvioitu kulutuksen arvonlisävero perustuu vuoden 2025 arvonlisäverokantoihin (yleinen 25,5 %, alennettu 14 % elintarvikkeille, ravintoloille, kirjoille, lääkkeille ja joukkoliikenteelle sekä 10 % lehdille; asunnon vuokra on arvonlisäveroton). Tämä vastaa noin 12,63 %:n verosisältöä kulutusmenoista, kun kulutusalttius laskee tulojen kasvaessa (94 % matalilla ja 68 % korkeilla tuloilla).",
       },
     },
     municipalStats: {

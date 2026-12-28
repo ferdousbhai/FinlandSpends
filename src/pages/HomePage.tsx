@@ -40,9 +40,8 @@ export function HomePage({ locale }: HomePageProps) {
           <h1 id="home-title" className="fs-display text-2xl sm:text-3xl">
             {t(locale, "homeTitle")}
           </h1>
-          <span className="fs-pill fs-mono-code text-muted">
-            {t(locale, "fyPrefix")} {overview.latestActualYear} ·{" "}
-            {t(locale, "esaStandard")}
+          <span className="fs-pill text-muted">
+            {t(locale, "homeDataBadge")}
           </span>
         </div>
 
@@ -101,9 +100,7 @@ export function HomePage({ locale }: HomePageProps) {
             <dd className="fs-kpi-value">
               {formatPopulation(overview.population, locale)}
             </dd>
-            <dd className="fs-kpi-sub">
-              31.12.{overview.latestActualYear} · StatFin
-            </dd>
+            <dd className="fs-kpi-sub">{t(locale, "homePopulationSub")}</dd>
           </div>
         </dl>
       </section>

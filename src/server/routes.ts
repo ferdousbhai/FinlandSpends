@@ -178,10 +178,10 @@ export function buildPageMeta(
       status: 200,
       isEmbed: false,
       title: isFi
-        ? "Finland Spends — Suomen julkisen talouden menot"
-        : "Finland Spends — Official Finnish Public Spending Explorer",
+        ? "Suomen julkiset menot · Finland Spends"
+        : "Finland Spends · Official Finnish Public Spending Explorer",
       description: isFi
-        ? `Tutki Suomen ${ggSpend} julkisia menoja neljällä erillisellä tasolla: valtio (${stateSpend}), 23 hyvinvointialuetta, 35 kuntaa ja sosiaaliturvarahastot. Velka ${debtPct} BKT:sta (2025).`
+        ? `Tutki Suomen julkisia menoja (${ggSpend}) neljällä erillisellä hallintotasolla: valtio (${stateSpend}), 23 hyvinvointialuetta, 35 kuntaa ja sosiaaliturvarahastot. Julkinen velka ${debtPct} BKT:sta (2025).`
         : `Explore Finland's ${ggSpend} public spending across 4 separate tiers: central state (${stateSpend}), 23 wellbeing counties, 35 municipalities, and social security funds. Public debt ${debtPct} of GDP (FY 2025).`,
       robots: "index, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
@@ -192,8 +192,8 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Suomen julkisen talouden menot 2025"
-        : "Finland Spends — Official Finnish Public Spending FY 2025",
+        ? "Finland Spends · Suomen julkiset menot 2025"
+        : "Finland Spends · Official Finnish Public Spending FY 2025",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -227,10 +227,10 @@ export function buildPageMeta(
       status: 200,
       isEmbed: false,
       title: isFi
-        ? "Julkisen talouden poikkeamat — Finland Spends"
-        : "Finnish Fiscal Outliers & Leads — Finland Spends",
+        ? "Julkisen talouden poikkeamat · Finland Spends"
+        : "Finnish Fiscal Outliers & Leads · Finland Spends",
       description: isFi
-        ? `${count} lähteistettyä budjettipoikkeamaa neljällä erillisellä hallintotasolla: alijäämät, velka- ja korkopaineet sekä asukaskohtaiset erot vuoden 2025 virallisesta datasta.`
+        ? `${count} lähteistettyä julkisen talouden poikkeamaa neljällä erillisellä hallintotasolla: alijäämät, velka- ja korkopaineet sekä asukaskohtaiset erot vuoden 2025 virallisista tilinpäätöksistä.`
         : `${count} source-cited fiscal outliers computed strictly within Finland's 4 separate government tiers: audited deficits, debt pressures, per-capita gaps, and service-mix shifts (FY 2025).`,
       robots: "index, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
@@ -241,8 +241,8 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/leads-${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Julkisen talouden poikkeamat 2025"
-        : "Finland Spends — Official Fiscal Outliers FY 2025",
+        ? "Finland Spends · Julkisen talouden poikkeamat 2025"
+        : "Finland Spends · Official Fiscal Outliers FY 2025",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -266,10 +266,10 @@ export function buildPageMeta(
       status: 200,
       isEmbed: false,
       title: isFi
-        ? "Suomalaisen veronmaksajan kuitti (2025) — Finland Spends"
-        : "Finnish Taxpayer Receipt (2025) — Finland Spends",
+        ? "Verokuitti 2025 · Finland Spends"
+        : "Finnish Taxpayer Receipt (2025) · Finland Spends",
       description: isFi
-        ? `Laske vuoden 2025 virallinen verokuitti Finlex-säädösten ja ${muniCount} kunnan veroprosenttien perusteella: katso mihin eurosi menevät valtiossa, kunnassa, hyvinvointialueella ja sosiaaliturvassa.`
+        ? `Laske vuoden 2025 verokuitti Finlex-säädösten ja ${muniCount} kunnan tuloveroprosenttien perusteella: katso, mihin veroeurosi menevät valtiossa, kunnassa, hyvinvointialueella ja sosiaaliturvassa.`
         : `Calculate your official 2025 Finnish taxpayer receipt using Finlex statutes and ${muniCount} municipal tax rates to see where your euros go across State ministries, your city, state-funded county care, and social security.`,
       robots: "index, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
@@ -278,14 +278,12 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/tax-${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Suomalaisen veronmaksajan kuitti 2025"
-        : "Finland Spends — 2025 Finnish Taxpayer Receipt",
+        ? "Finland Spends · Verokuitti 2025"
+        : "Finland Spends · 2025 Finnish Taxpayer Receipt",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        name: isFi
-          ? "Suomalaisen veronmaksajan kuitti 2025"
-          : "Finnish Taxpayer Receipt 2025",
+        name: isFi ? "Verokuitti 2025" : "Finnish Taxpayer Receipt 2025",
         url: isFi ? fiUrl : enUrl,
         inLanguage: locale,
         applicationCategory: "FinanceApplication",
@@ -303,11 +301,11 @@ export function buildPageMeta(
       status: 200,
       isEmbed: false,
       title: isFi
-        ? "Hae julkisia menoja — Finland Spends"
-        : "Search Finnish Public Spending — Finland Spends",
+        ? "Hae julkisia menoja · Finland Spends"
+        : "Search Finnish Public Spending · Finland Spends",
       description: isFi
-        ? `Kaksikielinen haku ${SEARCH_INDEX_STATS.total} kohteesta: 61 julkisyhteisöä, 15 ministeriötä, 10 COFOG-tehtäväluokkaa, palveluluokat ja 37 budjettipoikkeamaa.`
-        : `Bilingual EN/FI search across ${SEARCH_INDEX_STATS.total} indexed items: 61 jurisdictions, 15 State ministries, 10 COFOG functions, service categories, and 37 fiscal outliers.`,
+        ? `Kaksikielinen haku ${SEARCH_INDEX_STATS.total} kohteesta: 61 julkisyhteisöä, 15 hallinnonalaa, 10 tehtäväluokkaa (COFOG), palveluluokat ja 37 poikkeamaa.`
+        : `Bilingual EN/FI search across ${SEARCH_INDEX_STATS.total} indexed items: 61 jurisdictions, 15 State ministries, 10 public functions (COFOG), service categories, and 37 fiscal outliers.`,
       robots: "index, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
       alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
@@ -315,13 +313,13 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Julkisen talouden haku"
-        : "Finland Spends — Public Spending Search",
+        ? "Finland Spends · Julkisen talouden haku"
+        : "Finland Spends · Public Spending Search",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "SearchResultsPage",
         name: isFi
-          ? "Hae Suomen julkisia menoja"
+          ? "Hae julkisia menoja"
           : "Search Finnish Public Spending",
         url: isFi ? fiUrl : enUrl,
         inLanguage: locale,
@@ -337,8 +335,8 @@ export function buildPageMeta(
       status: 200,
       isEmbed: false,
       title: isFi
-        ? "Vertaile julkisia budjetteja — Finland Spends"
-        : "Compare Finnish Public Budgets — Finland Spends",
+        ? "Vertaile julkisia budjetteja · Finland Spends"
+        : "Compare Finnish Public Budgets · Finland Spends",
       description: isFi
         ? "Vertaile hyvinvointialueita, kuntia ja sosiaaliturvarahastoja rinnakkain samalla hallintotasolla ilman tasojen sekoittamista."
         : "Compare wellbeing services counties, municipalities, and social security funds side by side within strictly separated government tiers.",
@@ -349,8 +347,8 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/compare-${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Budjettivertailu"
-        : "Finland Spends — Side-by-Side Budget Comparison",
+        ? "Finland Spends · Budjettivertailu"
+        : "Finland Spends · Side-by-Side Budget Comparison",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -371,10 +369,10 @@ export function buildPageMeta(
       status: 200,
       isEmbed: true,
       title: isFi
-        ? "Upotettava budjettivertailu — Finland Spends"
-        : "Embedded Budget Comparison — Finland Spends",
+        ? "Upotettava budjettivertailu · Finland Spends"
+        : "Embedded Budget Comparison · Finland Spends",
       description: isFi
-        ? "Upotettava Finland Spends -budjettivertailu virallisesta vuoden 2025 tilinpäätösdatasta."
+        ? "Upotettava Finland Spends -budjettivertailu vuoden 2025 virallisista tilinpäätöstiedoista."
         : "Embeddable Finland Spends peer budget comparison from official FY 2025 public accounts.",
       robots: "noindex, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
@@ -383,8 +381,8 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/compare-${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Budjettivertailu"
-        : "Finland Spends — Budget Comparison",
+        ? "Finland Spends · Budjettivertailu"
+        : "Finland Spends · Budget Comparison",
     };
   }
 
@@ -398,14 +396,14 @@ export function buildPageMeta(
       status: 200,
       isEmbed: true,
       title: outlier
-        ? `${outlier.title[locale]} — Finland Spends`
+        ? `${outlier.title[locale]} · Finland Spends`
         : isFi
-          ? "Upotettava budjettipoikkeama — Finland Spends"
-          : "Embedded Fiscal Outlier — Finland Spends",
+          ? "Julkisen talouden poikkeama (upotus) · Finland Spends"
+          : "Embedded Fiscal Outlier · Finland Spends",
       description: outlier
         ? outlier.summary[locale]
         : isFi
-          ? "Upotettava Finland Spends -poikkeamakortti virallisesta vuoden 2025 tilinpäätösdatasta."
+          ? "Upotettava Finland Spends -poikkeamakortti vuoden 2025 virallisista tilinpäätöstiedoista."
           : "Embeddable Finland Spends fiscal outlier card from official FY 2025 public accounts.",
       robots: "noindex, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
@@ -414,8 +412,8 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/leads-${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Julkisen talouden poikkeama"
-        : "Finland Spends — Fiscal Outlier Card",
+        ? "Finland Spends · Julkisen talouden poikkeama"
+        : "Finland Spends · Fiscal Outlier Card",
     };
   }
 
@@ -439,17 +437,17 @@ export function buildPageMeta(
       isEmbed: true,
       title: jurisdiction
         ? isFi
-          ? `${jurisdiction.name.fi} (${jurisdiction.fiscalYear}) — Upotus — Finland Spends`
-          : `${jurisdiction.name.en} Budget (${jurisdiction.fiscalYear}) — Embed — Finland Spends`
+          ? `${jurisdiction.name.fi} (${jurisdiction.fiscalYear}) · Upotus · Finland Spends`
+          : `${jurisdiction.name.en} Budget (${jurisdiction.fiscalYear}) · Embed · Finland Spends`
         : isFi
-          ? "Upotettava budjettikortti — Finland Spends"
-          : "Embedded Budget Summary — Finland Spends",
+          ? "Budjettiyhteenveto (upotus) · Finland Spends"
+          : "Embedded Budget Summary · Finland Spends",
       description: jurisdiction
         ? isFi
-          ? `${jurisdiction.name.fi}: menot ${formatEur(jurisdiction.totalSpendingEur, "fi")} (${formatPerCapita(jurisdiction.perCapitaEur, "fi")}), tulos ${formatEur(jurisdiction.fiscalBalanceEur, "fi", { signed: true })}.`
-          : `${jurisdiction.name.en}: ${formatEur(jurisdiction.totalSpendingEur, "en")} spending (${formatPerCapita(jurisdiction.perCapitaEur, "en")}/person), ${formatEur(jurisdiction.fiscalBalanceEur, "en", { signed: true })} balance.`
+          ? `${jurisdiction.name.fi}: menot ${formatEur(jurisdiction.totalSpendingEur, "fi")} (${formatPerCapita(jurisdiction.perCapitaEur, "fi")}), yli-/alijäämä ${formatEur(jurisdiction.fiscalBalanceEur, "fi", { signed: true })}.`
+          : `${jurisdiction.name.en}: ${formatEur(jurisdiction.totalSpendingEur, "en")} spending (${formatPerCapita(jurisdiction.perCapitaEur, "en")}), ${formatEur(jurisdiction.fiscalBalanceEur, "en", { signed: true })} balance.`
         : isFi
-          ? "Upotettava Finland Spends -budjettikortti virallisesta vuoden 2025 tilinpäätösdatasta."
+          ? "Upotettava Finland Spends -budjettikortti vuoden 2025 virallisista tilinpäätöstiedoista."
           : "Embeddable Finland Spends budget summary card from official FY 2025 public accounts.",
       robots: "noindex, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
@@ -473,8 +471,8 @@ export function buildPageMeta(
       status: 200,
       isEmbed: false,
       title: isFi
-        ? "Menetelmät ja viralliset lähteet — Finland Spends"
-        : "Methodology & Official Sources — Finland Spends",
+        ? "Menetelmät ja viralliset lähteet · Finland Spends"
+        : "Methodology & Official Sources · Finland Spends",
       description: isFi
         ? "Neljän hallintotason erottelu, vuoden 2023 sote-uudistuksen katkos, viralliset Tilastokeskuksen, Valtiokonttorin ja Finlexin lähteet sekä julkinen API, RSS ja MCP."
         : "Four-tier accounting methodology, 2023 sote reform discontinuity notes, official Statistics Finland, State Treasury, and Finlex sources, plus REST API, RSS, and MCP.",
@@ -485,14 +483,14 @@ export function buildPageMeta(
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/${locale}.png`,
       ogImageAlt: isFi
-        ? "Finland Spends — Menetelmät ja lähteet"
-        : "Finland Spends — Methodology & Official Sources",
+        ? "Finland Spends · Menetelmät ja lähteet"
+        : "Finland Spends · Methodology & Official Sources",
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "Dataset",
         name: isFi
-          ? "Finland Spends — Suomen julkisen talouden aineisto (2025)"
-          : "Finland Spends — Official Finnish Public Spending Dataset (FY 2025)",
+          ? "Finland Spends · Suomen julkisen talouden aineisto (2025)"
+          : "Finland Spends · Official Finnish Public Spending Dataset (FY 2025)",
         url: isFi ? fiUrl : enUrl,
         inLanguage: ["en", "fi"],
         creator: {
@@ -525,11 +523,11 @@ export function buildPageMeta(
       status: 200,
       isEmbed: false,
       title: isFi
-        ? `${name} (${j.fiscalYear}) — Finland Spends`
-        : `${name} Budget (${j.fiscalYear}) — Finland Spends`,
+        ? `${name} (${j.fiscalYear}) · Finland Spends`
+        : `${name} Budget (${j.fiscalYear}) · Finland Spends`,
       description: isFi
-        ? `${name} (${j.fiscalYear}): menot ${spend} (${perCapita}), tulos ${balance}. Taso: ${tierSummary.shortName.fi} (${tierSummary.esaSectorCode}).`
-        : `${name} FY ${j.fiscalYear} budget: ${spend} spending (${perCapita}/person), ${balance} fiscal balance. Tier: ${tierSummary.shortName.en} (${tierSummary.esaSectorCode}).`,
+        ? `${name} (${j.fiscalYear}): menot ${spend} (${perCapita}), yli-/alijäämä ${balance}. Taso: ${tierSummary.shortName.fi} (${tierSummary.esaSectorCode}).`
+        : `${name} FY ${j.fiscalYear} budget: ${spend} spending (${perCapita}), ${balance} fiscal balance. Tier: ${tierSummary.shortName.en} (${tierSummary.esaSectorCode}).`,
       robots: "index, follow",
       canonicalUrl: currentUrl,
       alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
@@ -537,17 +535,17 @@ export function buildPageMeta(
       ogUrl: currentUrl,
       ogImageUrl: ogImageForJurisdiction(j, locale),
       ogImageAlt: isFi
-        ? `${name} — julkinen talous ${j.fiscalYear}`
-        : `${name} — FY ${j.fiscalYear} Public Budget`,
+        ? `${name} · julkinen talous ${j.fiscalYear}`
+        : `${name} · FY ${j.fiscalYear} Public Budget`,
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "Dataset",
         name: isFi
-          ? `${name} — julkiset menot ${j.fiscalYear}`
-          : `${name} — FY ${j.fiscalYear} Public Spending`,
+          ? `${name} · julkiset menot ${j.fiscalYear}`
+          : `${name} · FY ${j.fiscalYear} Public Spending`,
         description: isFi
-          ? `Viralliset menot ${spend} (${perCapita}), tulos ${balance}.`
-          : `Official spending ${spend} (${perCapita}/person), fiscal balance ${balance}.`,
+          ? `Viralliset menot ${spend} (${perCapita}), yli-/alijäämä ${balance}.`
+          : `Official spending ${spend} (${perCapita}), fiscal balance ${balance}.`,
         url: currentUrl,
         inLanguage: locale,
         temporalCoverage: String(j.fiscalYear),
@@ -565,10 +563,10 @@ export function buildPageMeta(
     status: 404,
     isEmbed: false,
     title: isFi
-      ? "Sivua ei löytynyt (404) — Finland Spends"
-      : "Page Not Found (404) — Finland Spends",
+      ? "Sivua ei löytynyt (404) · Finland Spends"
+      : "Page Not Found (404) · Finland Spends",
     description: isFi
-      ? "Haettua sivua tai hallintoyksikköä ei löytynyt Finland Spends -palvelusta."
+      ? "Haettua sivua tai julkisyhteisöä ei löytynyt Finland Spends -palvelusta."
       : "The requested page or Finnish public jurisdiction could not be found on Finland Spends.",
     robots: "noindex, follow",
     ogType: "website",

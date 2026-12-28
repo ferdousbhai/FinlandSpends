@@ -54,11 +54,11 @@ function AllocationRows({
     <ul className="divide-y divide-border">
       {items.map((item) => (
         <li key={`${item.code}-${item.slug}`} className="py-2.5 first:pt-0.5 last:pb-0">
-          <div className="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
-            <span className="min-w-0 truncate text-ink" title={getText(item.name, locale)}>
+          <div className="flex items-baseline justify-between gap-3 text-xs sm:text-sm">
+            <span className="min-w-0 leading-snug text-ink">
               {getText(item.name, locale)}
             </span>
-            <span className="figures shrink-0 whitespace-nowrap">
+            <span className="figures shrink-0 whitespace-nowrap text-right">
               <strong className="font-semibold text-ink">
                 {formatEur(item.amountEur, locale, { compact: false })}
               </strong>{" "}
@@ -249,7 +249,7 @@ export function TaxPage({ locale }: TaxPageProps) {
 
   const summaryText =
     locale === "fi"
-      ? `Vuosituloilla ${formatEur(receipt.grossIncomeEur, "fi", { compact: false })} (${getText(receipt.municipalityName, "fi")}, ${formatPct(receipt.municipalTaxRatePct, "fi", { decimals: 2 })}): välittömät verot ja maksut ${formatEur(receipt.summary.totalDirectTaxesAndContributionsEur, "fi", { compact: false })} (${formatPct(receipt.effectiveDirectTaxRatePct, "fi")}), marginaalivero ${formatPct(receipt.marginalTaxRatePct, "fi")}.`
+      ? `Vuosituloilla ${formatEur(receipt.grossIncomeEur, "fi", { compact: false })} (${getText(receipt.municipalityName, "fi")}, kunnallisvero ${formatPct(receipt.municipalTaxRatePct, "fi", { decimals: 2 })}): välittömät verot ja maksut ${formatEur(receipt.summary.totalDirectTaxesAndContributionsEur, "fi", { compact: false })} (${formatPct(receipt.effectiveDirectTaxRatePct, "fi")}), marginaalivero ${formatPct(receipt.marginalTaxRatePct, "fi")}.`
       : `On ${formatEur(receipt.grossIncomeEur, "en", { compact: false })} in ${getText(receipt.municipalityName, "en")} (${formatPct(receipt.municipalTaxRatePct, "en", { decimals: 2 })} municipal rate): 2025 direct taxes & contributions are ${formatEur(receipt.summary.totalDirectTaxesAndContributionsEur, "en", { compact: false })} (${formatPct(receipt.effectiveDirectTaxRatePct, "en")} effective, ${formatPct(receipt.marginalTaxRatePct, "en")} marginal).`;
 
   return (
@@ -260,8 +260,8 @@ export function TaxPage({ locale }: TaxPageProps) {
           <h1 className="fs-display text-2xl sm:text-3xl">
             {t(locale, "taxTitle")}
           </h1>
-          <span className="fs-pill fs-mono-code text-muted">
-            Finlex {receipt.fiscalYear}
+          <span className="fs-pill text-muted">
+            {t(locale, "taxLawBadge")}
           </span>
         </div>
 
@@ -294,7 +294,11 @@ export function TaxPage({ locale }: TaxPageProps) {
                 {t(locale, "taxGrossIncome")}
               </label>
               <div className="relative flex items-center">
-                <span className="pointer-events-none absolute left-2.5 text-sm font-medium text-muted">
+                <span
+                  className={`pointer-events-none absolute text-sm font-medium text-muted ${
+                    locale === "fi" ? "right-2.5" : "left-2.5"
+                  }`}
+                >
                   €
                 </span>
                 <input
@@ -305,7 +309,9 @@ export function TaxPage({ locale }: TaxPageProps) {
                   step={500}
                   value={incomeEur}
                   onChange={(e) => updateIncome(Number(e.target.value))}
-                  className="fs-input figures w-32 py-1 pr-2.5 pl-6 text-right text-sm font-semibold"
+                  className={`fs-input figures w-32 py-1 text-right text-sm font-semibold ${
+                    locale === "fi" ? "pr-7 pl-2.5" : "pr-2.5 pl-6"
+                  }`}
                 />
               </div>
             </div>
@@ -607,10 +613,24 @@ export function TaxPage({ locale }: TaxPageProps) {
                     compact: false,
                   })}
                 </strong>{" "}
-                ({formatPct(socialMixPct, locale)}) · TyEL{" "}
+                ({formatPct(socialMixPct, locale)}) ·{" "}
+                {t(locale, "taxSocialPensionShort")}{" "}
                 {formatEur(receipt.summary.pensionContributionEur, locale, {
                   compact: false,
                 })}
+                , {t(locale, "taxSocialHealthShort")}{" "}
+                {formatEur(
+                  receipt.summary.healthInsuranceMedicalEur +
+                    receipt.summary.healthInsuranceDailyEur,
+                  locale,
+                  { compact: false },
+                )}
+                , {t(locale, "taxSocialUnempShort")}{" "}
+                {formatEur(
+                  receipt.summary.unemploymentContributionEur,
+                  locale,
+                  { compact: false },
+                )}
               </dd>
             </div>
           </div>
@@ -656,8 +676,8 @@ export function TaxPage({ locale }: TaxPageProps) {
           <div className="space-y-5">
             {/* 2. Wellbeing Services County (Explicitly State-funded — zero double counting!) */}
             <div className="fs-card p-4 sm:p-5 space-y-3.5">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
-                <div className="space-y-1">
+              <div className="flex flex-nowrap items-start justify-between gap-3 border-b border-border pb-3">
+                <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="fs-display text-lg text-ink">
                       {getText(receipt.countyName, locale)}
@@ -674,7 +694,7 @@ export function TaxPage({ locale }: TaxPageProps) {
                     <ArrowRight className="size-3" aria-hidden="true" />
                   </AppLink>
                 </div>
-                <span className="figures text-lg font-semibold text-amber-accent">
+                <span className="figures shrink-0 whitespace-nowrap text-lg font-semibold text-amber-accent">
                   {formatEur(
                     receipt.countyServices.totalCountyAllocationEur,
                     locale,
@@ -798,10 +818,10 @@ export function TaxPage({ locale }: TaxPageProps) {
           </p>
         )}
 
-        <div className="border-t border-border pt-3.5">
-          <h3 className="text-xs font-semibold text-muted">
-            {t(locale, "taxSourcesHeading")}
-          </h3>
+        <details className="border-t border-border pt-3.5">
+          <summary className="cursor-pointer text-xs font-semibold text-muted hover:text-finnish-blue">
+            {t(locale, "taxSourcesHeading")} ({taxSources.length})
+          </summary>
           <ul className="mt-2.5 grid grid-cols-1 gap-x-6 gap-y-2 text-xs md:grid-cols-2">
             {taxSources.map((src) => (
               <li key={src.id} className="min-w-0">
@@ -817,13 +837,13 @@ export function TaxPage({ locale }: TaxPageProps) {
                     aria-hidden="true"
                   />
                 </a>
-                <div className="fs-mono-code mt-0.5 break-all text-muted">
-                  {src.tableOrEndpoint}
+                <div className="mt-0.5 text-[11px] text-muted">
+                  {getText(src.agency, locale)}
                 </div>
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       </section>
     </div>
   );

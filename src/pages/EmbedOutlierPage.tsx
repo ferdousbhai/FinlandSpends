@@ -118,7 +118,7 @@ export function EmbedOutlierPage({ locale }: EmbedOutlierPageProps) {
         <OutlierMetricBar outlier={outlier} locale={locale} />
 
         <div className="flex items-center justify-between gap-2 border-t border-border pt-2.5 text-[11px] text-muted">
-          <span>StatFin · Valtiokonttori</span>
+          <span>{t(locale, "embedSourcesShort")}</span>
           <a
             href={fullUrl}
             target="_blank"

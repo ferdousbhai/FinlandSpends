@@ -16,6 +16,7 @@ import {
   buildCsv,
   buildOutliersCsv,
   buildSankeyCsv,
+  buildStateYearsCompareCsv,
   buildTaxReceiptCsv,
   escapeCsvCell,
 } from "@/lib/csv";
@@ -371,6 +372,24 @@ describe("CSV formula-injection neutralization and data serializers", () => {
     expect(taxCsv).toContain("county_state_funded");
     expect(taxCsv).toContain("municipality");
     expect(taxCsv).toContain("social_security");
+    expect(taxCsv).toContain("included");
+
+    const taxCsvFi = buildTaxReceiptCsv(receipt, "fi");
+    expect(taxCsvFi).toContain("sisältyy");
+    expect(taxCsvFi).toContain("7,60 %");
+    expect(taxCsvFi).not.toContain("included");
+
+    const stateYearsCsv = buildStateYearsCompareCsv(
+      [
+        overview.stateActuals2024,
+        overview.stateActuals2025,
+        overview.stateBudget2026,
+      ],
+      "en",
+    );
+    expect(stateYearsCsv).toContain("2024,actual,summary,SPENDING");
+    expect(stateYearsCsv).toContain("2025,actual,summary,SPENDING");
+    expect(stateYearsCsv).toContain("2026,budget,summary,SPENDING");
   });
 });
 

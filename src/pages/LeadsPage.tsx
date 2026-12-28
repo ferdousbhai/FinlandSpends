@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, RotateCcw, Rss } from "lucide-react";
 import {
   TIER_ORDER,
   formatPerCapita,
+  formatPopulation,
   getSourceById,
   getText,
   type Locale,
@@ -127,6 +128,13 @@ export function LeadsPage({ locale }: LeadsPageProps) {
     }
     return { high, medium, low };
   }, [kindScoped]);
+
+  // If switching tier or category drops the active severity to 0, reset cleanly.
+  useEffect(() => {
+    if (severityFilter !== "all" && severityCounts[severityFilter] === 0) {
+      setSeverityFilter("all");
+    }
+  }, [severityFilter, severityCounts]);
 
   const filteredOutliers = useMemo(
     () =>
@@ -254,26 +262,43 @@ export function LeadsPage({ locale }: LeadsPageProps) {
           })}
         </div>
 
-        {/* Strictly same-tier per-capita quartile strip (only when a peer tier is active) */}
+        {/* Plain-language same-tier per-capita distribution strip */}
         {tierDistribution && (
           <div className="rounded-[2px] border border-border bg-paper-subtle px-3.5 py-2.5">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs">
               <span className="font-medium text-ink">
-                {t(locale, "leadsPeerDistribution")} (
-                {t(locale, TIER_LABEL_KEY[tierDistribution.tier])},{" "}
-                <span className="figures">n={tierDistribution.count}</span>)
+                <span className="figures">{tierDistribution.count}</span>{" "}
+                {tierDistribution.tier === "county"
+                  ? locale === "fi"
+                    ? "hyvinvointialuetta"
+                    : "counties"
+                  : locale === "fi"
+                    ? "kuntaa"
+                    : "municipalities"}
               </span>
               <dl className="figures flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
                 <div>
-                  <dt className="inline">{t(locale, "leadsDistMin")}: </dt>
+                  <dt className="inline">{t(locale, "leadsDistRange")}: </dt>
                   <dd className="inline font-medium text-ink">
-                    {formatPerCapita(tierDistribution.min, locale)}
+                    {locale === "fi"
+                      ? formatPopulation(tierDistribution.min, locale)
+                      : formatPerCapita(tierDistribution.min, locale, {
+                          includeUnit: false,
+                        })}
+                    –{formatPerCapita(tierDistribution.max, locale)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="inline">{t(locale, "leadsDistQ1")}: </dt>
+                  <dt className="inline">
+                    {t(locale, "leadsDistMiddleHalf")}:{" "}
+                  </dt>
                   <dd className="inline font-medium text-ink">
-                    {formatPerCapita(tierDistribution.q1, locale)}
+                    {locale === "fi"
+                      ? formatPopulation(tierDistribution.q1, locale)
+                      : formatPerCapita(tierDistribution.q1, locale, {
+                          includeUnit: false,
+                        })}
+                    –{formatPerCapita(tierDistribution.q3, locale)}
                   </dd>
                 </div>
                 <div>
@@ -282,24 +307,6 @@ export function LeadsPage({ locale }: LeadsPageProps) {
                   </dt>
                   <dd className="inline font-semibold text-finnish-blue">
                     {formatPerCapita(tierDistribution.median, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="inline">{t(locale, "leadsDistQ3")}: </dt>
-                  <dd className="inline font-medium text-ink">
-                    {formatPerCapita(tierDistribution.q3, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="inline">{t(locale, "leadsDistMax")}: </dt>
-                  <dd className="inline font-medium text-ink">
-                    {formatPerCapita(tierDistribution.max, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="inline">{t(locale, "leadsDistIqr")}: </dt>
-                  <dd className="inline font-medium text-ink">
-                    {formatPerCapita(tierDistribution.iqr, locale)}
                   </dd>
                 </div>
               </dl>
@@ -317,31 +324,42 @@ export function LeadsPage({ locale }: LeadsPageProps) {
             >
               {(
                 [
-                  { id: "all", label: t(locale, "leadsSeverityAll") },
+                  {
+                    id: "all",
+                    label: t(locale, "leadsSeverityAll"),
+                    count: kindScoped.length,
+                  },
                   {
                     id: "high",
                     label: `${t(locale, "leadsSeverityHigh")} (${severityCounts.high})`,
+                    count: severityCounts.high,
                   },
                   {
                     id: "medium",
                     label: `${t(locale, "leadsSeverityMedium")} (${severityCounts.medium})`,
+                    count: severityCounts.medium,
                   },
                   {
                     id: "low",
                     label: `${t(locale, "leadsSeverityLow")} (${severityCounts.low})`,
+                    count: severityCounts.low,
                   },
                 ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={severityFilter === opt.id}
-                  onClick={() => setSeverityFilter(opt.id)}
-                  className="fs-segmented-btn figures"
-                >
-                  {opt.label}
-                </button>
-              ))}
+              ).map((opt) => {
+                const isDisabled = opt.id !== "all" && opt.count === 0;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={isDisabled}
+                    aria-pressed={severityFilter === opt.id}
+                    onClick={() => setSeverityFilter(opt.id)}
+                    className="fs-segmented-btn figures disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
 
             <select
@@ -489,22 +507,22 @@ function OutlierCard({
               {t(locale, "leadsSources")}:
             </span>
             {resolvedSources.map((src) => (
-              <a
-                key={src.id}
-                href={src.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-w-0 break-words text-finnish-blue hover:underline"
-              >
-                <span>{getText(src.agency, locale)}</span>{" "}
-                <span className="break-all text-muted">
-                  ({src.tableOrEndpoint})
-                </span>
-                <ExternalLink
-                  className="ml-0.5 inline size-2.5 align-text-top"
-                  aria-hidden="true"
-                />
-              </a>
+                <a
+                  key={src.id}
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-w-0 break-words text-finnish-blue hover:underline"
+                >
+                  <span>{getText(src.agency, locale)}</span>{" "}
+                  <span className="text-muted">
+                    ({getText(src.title, locale)})
+                  </span>
+                  <ExternalLink
+                    className="ml-0.5 inline size-2.5 align-text-top"
+                    aria-hidden="true"
+                  />
+                </a>
             ))}
           </div>
         )}

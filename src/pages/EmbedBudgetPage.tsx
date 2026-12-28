@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import {
   formatEur,
   formatPct,
+  formatPeerRank,
   formatPerCapita,
   formatPopulation,
   getPeerRank,
@@ -72,6 +73,7 @@ export function EmbedBudgetPage({ locale }: EmbedBudgetPageProps) {
 
   const tierSummary = getTierSummary(jurisdiction.tier);
   const perCapitaRank = getPeerRank(jurisdiction, "perCapitaEur");
+  const showPeerStats = perCapitaRank.total > 2;
   const topCategories = jurisdiction.spendingBreakdown.slice(0, 4);
   const maxCatEur = Math.max(...topCategories.map((c) => c.amountEur), 0);
   const fullUrl = buildAbsoluteUrl(buildBudgetPath(locale, jurisdiction.slug));
@@ -91,16 +93,15 @@ export function EmbedBudgetPage({ locale }: EmbedBudgetPageProps) {
             <h1 className="fs-display text-base text-ink sm:text-lg">
               {getText(jurisdiction.name, locale)}
             </h1>
-            <p className="fs-mono-code mt-0.5 text-muted">
-              {getText(tierSummary.shortName, locale)} ({tierSummary.esaSectorCode}) ·{" "}
-              {jurisdiction.officialCode} · {t(locale, "fyPrefix")}{" "}
+            <p className="figures mt-0.5 text-xs text-muted">
+              {getText(tierSummary.shortName, locale)} · {t(locale, "fyPrefix")}{" "}
               {jurisdiction.fiscalYear}
             </p>
           </div>
-          {perCapitaRank.total > 1 && (
+          {showPeerStats && (
             <span className="fs-pill fs-pill-blue figures">
-              {t(locale, "embedPeerRank")}: #{perCapitaRank.rank}{" "}
-              {t(locale, "detailRankOf")} {perCapitaRank.total}
+              {t(locale, "embedPeerRank")}:{" "}
+              {formatPeerRank(perCapitaRank.rank, perCapitaRank.total, locale)}
             </span>
           )}
         </div>
@@ -114,7 +115,7 @@ export function EmbedBudgetPage({ locale }: EmbedBudgetPageProps) {
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] text-muted">{t(locale, "colPerPerson")}</dt>
+            <dt className="text-[11px] text-muted">{t(locale, "kpiPerPerson")}</dt>
             <dd className="figures mt-0.5 text-base font-semibold text-finnish-blue">
               {formatPerCapita(jurisdiction.perCapitaEur, locale)}
             </dd>
@@ -127,12 +128,12 @@ export function EmbedBudgetPage({ locale }: EmbedBudgetPageProps) {
           </div>
           <div>
             <dt className="text-[11px] text-muted">
-              {perCapitaRank.total > 1
+              {showPeerStats
                 ? t(locale, "tierMedianLabel")
                 : t(locale, "kpiPopulation")}
             </dt>
             <dd className="figures mt-0.5 text-base font-semibold text-ink">
-              {perCapitaRank.total > 1
+              {showPeerStats
                 ? formatPerCapita(perCapitaRank.peerMedian, locale)
                 : formatPopulation(jurisdiction.population, locale)}
             </dd>
@@ -170,7 +171,7 @@ export function EmbedBudgetPage({ locale }: EmbedBudgetPageProps) {
         </div>
 
         <div className="flex items-center justify-between gap-2 border-t border-border pt-2.5 text-[11px] text-muted">
-          <span>StatFin · Valtiokonttori</span>
+          <span>{t(locale, "embedSourcesShort")}</span>
           <a
             href={fullUrl}
             target="_blank"

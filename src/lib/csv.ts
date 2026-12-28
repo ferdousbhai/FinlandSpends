@@ -1,4 +1,5 @@
 import {
+  formatPct,
   getText,
   getTierSummary,
   type JurisdictionBudget,
@@ -202,6 +203,81 @@ export function buildCompareCsv(
   return buildAtlasCsv(tier, jurisdictions, locale);
 }
 
+export function buildStateYearsCompareCsv(
+  years: readonly StateBudgetSummary[],
+  locale: Locale,
+): string {
+  const headers = [
+    "Fiscal Year",
+    "Kind",
+    "Section",
+    "Code",
+    "Name",
+    "Amount (EUR)",
+    "Share (%)",
+    "Per Capita (EUR)",
+  ];
+  const rows: unknown[][] = [];
+  for (const sy of years) {
+    const pop = sy.sankey.population || 1;
+    rows.push([
+      sy.fiscalYear,
+      sy.kind,
+      "summary",
+      "SPENDING",
+      locale === "fi" ? "Budjettimenot yhteensä" : "Total on-budget spending",
+      sy.totalSpendingEur,
+      100,
+      Math.round(sy.totalSpendingEur / pop),
+    ]);
+    rows.push([
+      sy.fiscalYear,
+      sy.kind,
+      "summary",
+      "REVENUE",
+      locale === "fi"
+        ? "Tulot ilman lainanottoa"
+        : "Revenue excluding borrowing",
+      sy.totalRevenueExclBorrowingEur,
+      "",
+      Math.round(sy.totalRevenueExclBorrowingEur / pop),
+    ]);
+    rows.push([
+      sy.fiscalYear,
+      sy.kind,
+      "summary",
+      "BALANCE",
+      locale === "fi" ? "Yli-/alijäämä" : "Fiscal balance",
+      sy.fiscalBalanceEur,
+      "",
+      Math.round(sy.fiscalBalanceEur / pop),
+    ]);
+    rows.push([
+      sy.fiscalYear,
+      sy.kind,
+      "summary",
+      "DEBT_INTEREST",
+      locale === "fi" ? "Valtionvelan korkomenot" : "Debt interest",
+      sy.debtInterestEur,
+      "",
+      Math.round(sy.debtInterestEur / pop),
+    ]);
+    for (const m of sy.ministries) {
+      rows.push([
+        sy.fiscalYear,
+        sy.kind,
+        "ministry",
+        m.code,
+        getText(m.name, locale),
+        m.amountEur,
+        m.sharePct,
+        m.perCapitaEur,
+      ]);
+    }
+  }
+  return buildCsv(headers, rows);
+}
+
 export function buildOutliersCsv(
   outliers: readonly FiscalOutlier[],
   locale: Locale,
@@ -262,7 +338,7 @@ export function buildTaxReceiptCsv(
       locale === "fi" ? "Bruttotulot" : "Gross annual income",
       receipt.grossIncomeEur,
       100,
-      `${getText(receipt.municipalityName, locale)} (${receipt.municipalTaxRatePct.toFixed(2)}%)`,
+      `${getText(receipt.municipalityName, locale)} (${formatPct(receipt.municipalTaxRatePct, locale, { decimals: 2 })})`,
     ],
     [
       "summary",
@@ -280,7 +356,13 @@ export function buildTaxReceiptCsv(
       locale === "fi" ? "Arvioitu ALV" : "Estimated consumption VAT",
       receipt.summary.estimatedVatEur,
       "",
-      receipt.includeEstimatedVat ? "included" : "excluded",
+      receipt.includeEstimatedVat
+        ? locale === "fi"
+          ? "sisältyy"
+          : "included"
+        : locale === "fi"
+          ? "ei sisälly"
+          : "excluded",
     ],
     [
       "summary",

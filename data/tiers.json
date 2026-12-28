@@ -155,15 +155,15 @@
     },
     "description": {
       "en": "All 21 mainland wellbeing services counties, plus Helsinki's social, health, and rescue division and autonomous Åland, delivering primary care, hospitals, social services, and fire/rescue.",
-      "fi": "Kaikki 21 hyvinvointialuetta sekä Helsingin sotepe-toimiala ja Ahvenanmaa, jotka vastaavat terveydenhuollosta, sosiaalipalveluista ja pelastustoimesta."
+      "fi": "Kaikki 21 hyvinvointialuetta sekä Helsingin sote- ja pelastustoimiala ja Ahvenanmaa, jotka vastaavat terveydenhuollosta, sosiaalipalveluista ja pelastustoimesta."
     },
     "accountingNote": {
       "en": "County rows show State Treasury HTTPA operating expenditure and audited annual surplus/deficit; counties have no independent taxation power and rely on central government formula funding.",
-      "fi": "Aluerivit kuvaavat Valtiokonttorin HTTPA-toimintakuluja ja tilikauden yli-/alijäämää; hyvinvointialueilla ei ole verotusoikeutta ja rahoitus tulee valtiolta."
+      "fi": "Aluerivit kuvaavat Valtiokonttorin HTTPA-toimintakuluja ja tilikauden yli-/alijäämää; hyvinvointialueilla ei ole verotusoikeutta, vaan ne rahoitetaan valtion budjetista."
     },
     "discontinuityNote": {
       "en": "2023 Sote Reform Discontinuity: Wellbeing services counties began operations on 1 January 2023, taking over ~€25B+/yr of healthcare, social care, and rescue services previously run by municipalities and hospital districts. Pre-2023 county totals are zero.",
-      "fi": "Vuoden 2023 sote-uudistuksen aikasarjakatkos: Hyvinvointialueet aloittivat 1.1.2023 ottaen kunnilta ja sairaanhoitopiireiltä yli 25 mrd. €/v sosiaali-, terveys- ja pelastusmenot. Ennen vuotta 2023 hyvinvointialuetasoa ei ollut."
+      "fi": "Vuoden 2023 sote-uudistuksen aikasarjakatkos: Hyvinvointialueet aloittivat 1.1.2023 ja ottivat kunnilta sekä sairaanhoitopiireiltä vastuun yli 25 mrd. euron vuotuisista sosiaali-, terveys- ja pelastusmenoista. Ennen vuotta 2023 hyvinvointialuetasoa ei ollut."
     },
     "fiscalYear": 2025,
     "entityCount": 23,
@@ -255,7 +255,7 @@
     },
     "discontinuityNote": {
       "en": "2023 Sote & 2025 TE Reform Discontinuities: Municipal budgets roughly halved on 1 January 2023 when healthcare, social care, and rescue moved to wellbeing services counties (outside Helsinki), and expanded slightly on 1 January 2025 when public employment (TE) services transferred from the State to municipalities.",
-      "fi": "Vuosien 2023 sote- ja 2025 TE-uudistusten aikasarjakatkokset: Kuntien menot puolittuivat 1.1.2023 sote- ja pelastuspalvelujen siirryttyä hyvinvointialueille (pl. Helsinki), ja 1.1.2025 julkiset TE-työllisyyspalvelut siirtyivät valtiolta kunnille."
+      "fi": "Vuoden 2023 sote-uudistuksen ja vuoden 2025 TE-uudistuksen aikasarjakatkokset: Kuntien menot puolittuivat 1.1.2023 sote- ja pelastuspalvelujen siirryttyä hyvinvointialueille (pl. Helsinki), ja julkiset työvoimapalvelut siirtyivät valtiolta kunnille 1.1.2025."
     },
     "fiscalYear": 2025,
     "entityCount": 35,

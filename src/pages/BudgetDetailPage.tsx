@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import {
   formatEur,
   formatPct,
+  formatPeerRank,
   formatPerCapita,
   formatPopulation,
   getPeerRank,
@@ -45,23 +46,18 @@ function BreakdownList({
     <ul className="divide-y divide-border">
       {items.map((item) => (
         <li key={item.code} className="py-3 first:pt-1 last:pb-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-            <div className="flex min-w-0 items-baseline gap-2">
-              <span className="fs-mono-code shrink-0 text-subtle">
-                {item.code}
-              </span>
-              <span className="font-medium text-ink">
-                {getText(item.name, locale)}
-              </span>
-            </div>
-            <div className="figures flex shrink-0 items-baseline gap-3 text-xs sm:text-sm">
+          <div className="flex items-baseline justify-between gap-3 text-sm">
+            <span className="min-w-0 font-medium leading-snug text-ink">
+              {getText(item.name, locale)}
+            </span>
+            <div className="figures flex shrink-0 items-baseline gap-2.5 whitespace-nowrap text-right text-xs sm:text-sm">
               <strong className="font-semibold text-ink">
                 {formatEur(item.amountEur, locale)}
               </strong>
               <span className="text-muted">
                 {formatPct(item.sharePct, locale)}
               </span>
-              <span className="text-muted">
+              <span className="hidden text-muted sm:inline">
                 {formatPerCapita(item.perCapitaEur, locale)}
               </span>
             </div>
@@ -94,7 +90,7 @@ export function BudgetDetailPage({
   const balanceRank = getPeerRank(j, "fiscalBalanceEur");
   const jurisdictionSources = getSourcesForJurisdiction(j);
 
-  const showRank = spendRank.total > 1;
+  const showPeerStats = spendRank.total > 2;
   const balanceTone =
     j.fiscalBalanceEur > 0
       ? "text-surplus"
@@ -139,36 +135,12 @@ export function BudgetDetailPage({
         value: sub.soteTotalOperatingEur,
       });
     }
-    if (sub.auditedSurplusDeficitEur !== undefined) {
-      submetricRows.push({
-        key: "subAuditedResult",
-        value: sub.auditedSurplusDeficitEur,
-        signed: true,
-      });
-    }
+    // Avoid duplicating headline Balance KPI or Revenue breakdown rows shown directly above.
     if (sub.accumulatedSurplusDeficitEur !== undefined) {
       submetricRows.push({
         key: "subAccumulatedResult",
         value: sub.accumulatedSurplusDeficitEur,
         signed: true,
-      });
-    }
-    if (sub.taxRevenueEur !== undefined) {
-      submetricRows.push({
-        key: "subTaxRevenue",
-        value: sub.taxRevenueEur,
-      });
-    }
-    if (sub.centralGovernmentTransfersEur !== undefined) {
-      submetricRows.push({
-        key: "subStateTransfers",
-        value: sub.centralGovernmentTransfersEur,
-      });
-    }
-    if (sub.operatingIncomeEur !== undefined) {
-      submetricRows.push({
-        key: "subOperatingIncome",
-        value: sub.operatingIncomeEur,
       });
     }
     if (sub.depreciationsEur !== undefined) {
@@ -225,8 +197,15 @@ export function BudgetDetailPage({
 
   const shareSummary =
     locale === "fi"
-      ? `${getText(j.name, "fi")} (${j.fiscalYear}): menot ${formatEur(j.totalSpendingEur, "fi")} (${formatPerCapita(j.perCapitaEur, "fi")}), tulos ${formatEur(j.fiscalBalanceEur, "fi", { signed: true })}.`
-      : `${getText(j.name, "en")} (FY ${j.fiscalYear}): ${formatEur(j.totalSpendingEur, "en")} spending (${formatPerCapita(j.perCapitaEur, "en")}/person), ${formatEur(j.fiscalBalanceEur, "en", { signed: true })} balance.`;
+      ? `${getText(j.name, "fi")} (${j.fiscalYear}): menot ${formatEur(j.totalSpendingEur, "fi")} (${formatPerCapita(j.perCapitaEur, "fi")}), yli-/alijäämä ${formatEur(j.fiscalBalanceEur, "fi", { signed: true })}.`
+      : `${getText(j.name, "en")} (FY ${j.fiscalYear}): ${formatEur(j.totalSpendingEur, "en")} spending (${formatPerCapita(j.perCapitaEur, "en")}), ${formatEur(j.fiscalBalanceEur, "en", { signed: true })} balance.`;
+
+  const dataKindLabel =
+    j.dataKind === "budget"
+      ? t(locale, "kindBudget")
+      : j.dataKind === "estimate"
+        ? t(locale, "kindEstimate")
+        : t(locale, "kindActual");
 
   return (
     <div className="fs-shell space-y-6 py-6 sm:py-8">
@@ -247,15 +226,10 @@ export function BudgetDetailPage({
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="fs-pill text-ink">
-              {getText(tierSummary.shortName, locale)} ({tierSummary.esaSectorCode})
+              {getText(tierSummary.shortName, locale)}
             </span>
-            <span className="fs-mono-code text-muted">
-              {j.officialCode} · {t(locale, "fyPrefix")} {j.fiscalYear}{" "}
-              {j.dataKind === "budget"
-                ? t(locale, "kindBudget")
-                : j.dataKind === "estimate"
-                  ? t(locale, "kindEstimate")
-                  : t(locale, "kindActual")}
+            <span className="figures text-muted">
+              {t(locale, "fyPrefix")} {j.fiscalYear} · {dataKindLabel}
             </span>
           </div>
         </div>
@@ -269,7 +243,11 @@ export function BudgetDetailPage({
             to={buildCompareWithPeersPath(locale, j)}
             className="fs-btn-primary"
           >
-            <span>{t(locale, "detailComparePeers")}</span>
+            <span>
+              {j.tier === "state"
+                ? t(locale, "detailCompareYears")
+                : t(locale, "detailComparePeers")}
+            </span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </AppLink>
         </div>
@@ -298,9 +276,9 @@ export function BudgetDetailPage({
         <div className="fs-kpi">
           <dt className="flex items-center justify-between gap-2 text-xs font-medium text-muted">
             <span>{t(locale, "kpiSpending")}</span>
-            {showRank && (
+            {showPeerStats && (
               <span className="fs-pill fs-mono-code">
-                #{spendRank.rank} {t(locale, "detailRankOf")} {spendRank.total}
+                {formatPeerRank(spendRank.rank, spendRank.total, locale)}
               </span>
             )}
           </dt>
@@ -315,20 +293,21 @@ export function BudgetDetailPage({
         <div className="fs-kpi">
           <dt className="flex items-center justify-between gap-2 text-xs font-medium text-muted">
             <span>{t(locale, "kpiPerPerson")}</span>
-            {showRank && (
+            {showPeerStats && (
               <span className="fs-pill fs-pill-blue fs-mono-code">
-                #{perCapitaRank.rank} {t(locale, "detailRankOf")}{" "}
-                {perCapitaRank.total}
+                {formatPeerRank(perCapitaRank.rank, perCapitaRank.total, locale)}
               </span>
             )}
           </dt>
           <dd className="fs-kpi-value text-finnish-blue">
             {formatPerCapita(j.perCapitaEur, locale)}
           </dd>
-          <dd className="fs-kpi-sub">
-            {t(locale, "detailVsMedian")}:{" "}
-            {formatPerCapita(perCapitaRank.peerMedian, locale)}
-          </dd>
+          {showPeerStats && (
+            <dd className="fs-kpi-sub">
+              {t(locale, "detailVsMedian")}:{" "}
+              {formatPerCapita(perCapitaRank.peerMedian, locale)}
+            </dd>
+          )}
         </div>
 
         <div className="fs-kpi">
@@ -345,10 +324,9 @@ export function BudgetDetailPage({
         <div className="fs-kpi">
           <dt className="flex items-center justify-between gap-2 text-xs font-medium text-muted">
             <span>{t(locale, "kpiBalance")}</span>
-            {showRank && (
+            {showPeerStats && (
               <span className="fs-pill fs-mono-code">
-                #{balanceRank.rank} {t(locale, "detailRankOf")}{" "}
-                {balanceRank.total}
+                {formatPeerRank(balanceRank.rank, balanceRank.total, locale)}
               </span>
             )}
           </dt>
@@ -366,7 +344,7 @@ export function BudgetDetailPage({
         <dl
           className={`fs-kpi-grid grid-cols-1 ${
             extraKpis.length === 1
-              ? "sm:grid-cols-1"
+              ? "sm:max-w-sm"
               : extraKpis.length === 2
                 ? "sm:grid-cols-2"
                 : "sm:grid-cols-3"
@@ -417,6 +395,16 @@ export function BudgetDetailPage({
               </div>
             )}
           </div>
+
+          {spendingView === "cofog" && j.cofogTotalEur !== undefined && (
+            <p className="fs-callout mt-3">
+              <strong className="figures font-semibold text-ink">
+                {t(locale, "tierEsaTotalLabel")}{" "}
+                {formatEur(j.cofogTotalEur, locale)}
+              </strong>{" "}
+              – {t(locale, "detailCofogTotalNote")}
+            </p>
+          )}
 
           <div className="mt-3">
             <BreakdownList
@@ -512,27 +500,22 @@ export function BudgetDetailPage({
           </h2>
           <ul className="mt-2 divide-y divide-border text-sm">
             {jurisdictionSources.map((src) => (
-              <li
-                key={src.id}
-                className="flex flex-wrap items-baseline justify-between gap-2 py-2"
-              >
-                <div className="min-w-0">
-                  <span className="font-medium text-ink">
-                    {getText(src.agency, locale)}:
-                  </span>{" "}
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-finnish-blue hover:underline"
-                  >
-                    <span>{getText(src.title, locale)}</span>
-                    <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
-                  </a>
-                </div>
-                <span className="fs-mono-code break-all text-muted">
-                  {src.tableOrEndpoint}
-                </span>
+              <li key={src.id} className="py-2">
+                <span className="font-medium text-ink">
+                  {getText(src.agency, locale)}:
+                </span>{" "}
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-finnish-blue hover:underline"
+                >
+                  <span>{getText(src.title, locale)}</span>
+                  <ExternalLink
+                    className="ml-1 inline size-3 align-text-top"
+                    aria-hidden="true"
+                  />
+                </a>
               </li>
             ))}
           </ul>

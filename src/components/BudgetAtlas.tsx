@@ -130,6 +130,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
   );
 
   const canCompareMultiple = tierItems.length > 1;
+  const hasMeaningfulMedian = tierItems.length > 2;
   const SortIcon = descending ? ArrowDown : ArrowUp;
 
   const sortOptions: readonly { col: SortColumn; label: string }[] = [
@@ -203,18 +204,24 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                 {getText(tierSummary.shortName, locale)}
               </strong>
             </span>
-            <span className="fs-pill fs-pill-blue">
-              <span>{t(locale, "tierMedianLabel")}:</span>
-              <strong className="figures font-semibold">
-                {formatPerCapita(tierSummary.medianPerCapitaEur, locale)}
-              </strong>
-            </span>
+            {hasMeaningfulMedian && (
+              <span className="fs-pill fs-pill-blue">
+                <span>{t(locale, "tierMedianLabel")}:</span>
+                <strong className="figures font-semibold">
+                  {formatPerCapita(tierSummary.medianPerCapitaEur, locale)}
+                </strong>
+              </span>
+            )}
           </div>
         </div>
 
-        {(activeTier === "county" || activeTier === "municipality") && (
-          <div className="fs-callout max-w-xl space-y-1">
+        {activeTier === "county" && (
+          <div className="fs-callout max-w-xl">
             <p>{t(locale, "atlasSoteNoteShort")}</p>
+          </div>
+        )}
+        {activeTier === "municipality" && (
+          <div className="fs-callout max-w-xl">
             <p>{t(locale, "atlasHelsinkiNoteShort")}</p>
           </div>
         )}
@@ -434,9 +441,6 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                         <span className="truncate font-medium text-ink transition-colors group-hover:text-finnish-blue group-hover:underline">
                           {getText(j.shortName, locale)}
                         </span>
-                        <span className="fs-mono-code shrink-0 text-subtle">
-                          {j.officialCode}
-                        </span>
                       </AppLink>
                     </div>
                   </td>
@@ -456,7 +460,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                           value={j.perCapitaEur}
                           maxValue={maxPerCapita}
                           medianValue={
-                            tierItems.length > 1
+                            hasMeaningfulMedian
                               ? tierSummary.medianPerCapitaEur
                               : undefined
                           }
@@ -464,13 +468,15 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                         />
                       </div>
                       <span
-                        className={`figures w-20 shrink-0 text-right text-xs whitespace-nowrap ${
+                        className={`figures w-16 shrink-0 text-right text-xs whitespace-nowrap ${
                           isPerCapitaSorted
                             ? "font-semibold text-ink"
                             : "font-medium text-muted"
                         }`}
                       >
-                        {formatPerCapita(j.perCapitaEur, locale)}
+                        {formatPerCapita(j.perCapitaEur, locale, {
+                          includeUnit: false,
+                        })}
                       </span>
                     </div>
                   </td>
@@ -544,9 +550,6 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                   >
                     {getText(j.shortName, locale)}
                   </AppLink>
-                  <span className="fs-mono-code shrink-0 text-subtle">
-                    {j.officialCode}
-                  </span>
                 </div>
                 <span
                   className={`figures shrink-0 text-sm ${
@@ -571,7 +574,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                     value={j.perCapitaEur}
                     maxValue={maxPerCapita}
                     medianValue={
-                      tierItems.length > 1
+                      hasMeaningfulMedian
                         ? tierSummary.medianPerCapitaEur
                         : undefined
                     }
@@ -593,26 +596,35 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
-                <span className="figures font-medium text-ink">
-                  {formatEur(j.totalSpendingEur, locale)}
-                </span>
-                <span className="figures">
-                  {formatPerCapita(j.perCapitaEur, locale)}
-                </span>
-                <span
-                  className={`figures font-medium ${
-                    j.fiscalBalanceEur > 0
-                      ? "text-surplus"
-                      : j.fiscalBalanceEur < 0
-                        ? "text-deficit"
-                        : "text-muted"
-                  }`}
-                >
-                  {formatEur(j.fiscalBalanceEur, locale, { signed: true })}
-                </span>
-                <span className="figures">
-                  {formatPopulation(j.population, locale)}
-                </span>
+                {sortColumn !== "totalSpendingEur" && (
+                  <span className="figures font-medium text-ink">
+                    {formatEur(j.totalSpendingEur, locale)}
+                  </span>
+                )}
+                {sortColumn !== "perCapitaEur" && (
+                  <span className="figures">
+                    {formatPerCapita(j.perCapitaEur, locale)}
+                  </span>
+                )}
+                {sortColumn !== "fiscalBalanceEur" && (
+                  <span
+                    className={`figures font-medium ${
+                      j.fiscalBalanceEur > 0
+                        ? "text-surplus"
+                        : j.fiscalBalanceEur < 0
+                          ? "text-deficit"
+                          : "text-muted"
+                    }`}
+                  >
+                    {formatEur(j.fiscalBalanceEur, locale, { signed: true })}
+                  </span>
+                )}
+                {sortColumn !== "population" && (
+                  <span className="figures">
+                    {t(locale, "atlasPopPrefix")}{" "}
+                    {formatPopulation(j.population, locale)}
+                  </span>
+                )}
               </div>
             </div>
           );

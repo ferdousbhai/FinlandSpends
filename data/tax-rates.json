@@ -66,7 +66,7 @@
     "weightedConsumptionVatSharePct": 12.63,
     "methodologyNote": {
       "en": "Estimated consumption VAT applies Finland's 2025 VAT rates (25.5% standard, 14% food/restaurants/books/medicine/transit, 10% press; housing rent VAT-exempt) yielding ~12.63% tax-inclusive VAT on household consumption, scaled by an income-adjusted consumption propensity (94% at low incomes tapering to 68% at high incomes).",
-      "fi": "Arvioitu kulutuksen arvonlisävero perustuu Suomen vuoden 2025 ALV-kantoihin (yleinen 25,5 %, alennettu 14 % elintarvikkeet/ravintolat/kirjat/lääkkeet/joukkoliikenne, 10 % lehdet; asumisvuokra ALV-vapaa), mikä vastaa noin 12,63 % verosisältöä kulutusmenoista tulojen mukaan loivasti alenevalla kulutusalttiudella (94 % matalilla tuloilla, 68 % korkeilla)."
+      "fi": "Arvioitu kulutuksen arvonlisävero perustuu vuoden 2025 arvonlisäverokantoihin (yleinen 25,5 %, alennettu 14 % elintarvikkeille, ravintoloille, kirjoille, lääkkeille ja joukkoliikenteelle sekä 10 % lehdille; asunnon vuokra on arvonlisäveroton). Tämä vastaa noin 12,63 %:n verosisältöä kulutusmenoista, kun kulutusalttius laskee tulojen kasvaessa (94 % matalilla ja 68 % korkeilla tuloilla)."
     }
   },
   "municipalStats": {

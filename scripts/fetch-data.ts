@@ -937,7 +937,7 @@ async function fetchCounties(
         dataKind: "actual",
         accountingBasis: {
           en: "State Treasury / THL Sotkanet operating expenditure (autonomous province outside mainland county framework)",
-          fi: "Valtiokonttori / THL Sotkanet käyttökustannukset (itsehallinnollinen maakunta manner-Suomen hyvinvointialuelain ulkopuolella)",
+          fi: "Valtiokonttorin ja THL Sotkanetin käyttökustannukset (itsehallinnollinen maakunta Manner-Suomen hyvinvointialuelain ulkopuolella)",
         },
         population,
         totalSpendingEur,
@@ -1142,7 +1142,7 @@ async function fetchCounties(
       dataKind: "actual",
       accountingBasis: {
         en: "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-        fi: "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)",
+        fi: "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)",
       },
       population,
       totalSpendingEur,
@@ -1152,9 +1152,11 @@ async function fetchCounties(
       revenuePerCapitaEur: Math.round(totalRevenueEur / population),
       balancePerCapitaEur: Math.round(fiscalBalanceEur / population),
       annualMarginEur,
-      grossDebtEur: loans,
+      grossDebtEur: entry.officialCode === "HVA90" ? undefined : loans,
       debtPerCapitaEur:
-        loans !== undefined ? Math.round(loans / population) : undefined,
+        entry.officialCode !== "HVA90" && loans !== undefined
+          ? Math.round(loans / population)
+          : undefined,
       spendingBreakdown: buildBreakdown(breakdownRaw, totalSpendingEur, population),
       revenueBreakdown: buildBreakdown(revenueRaw, totalRevenueEur, population),
       officialSubmetrics: {
@@ -1454,7 +1456,7 @@ async function fetchMunicipalities(
       if (entry.officialCode === "KU091") {
         notes.push({
           en: "Helsinki's standalone municipal report (KKTPA) covers municipal services excluding its separately reported social, health, and rescue division (HVA90, €3.07B in Tier 2), keeping per-capita municipal spending directly comparable with other Finnish cities.",
-          fi: "Helsingin kunnan tilinpäätösraportti (KKTPA) kattaa kuntapalvelut ilman erikseen raportoitavaa sosiaali-, terveys- ja pelastustoimialaa (HVA90, 3,07 mrd. € hyvinvointialuetasolla), joten asukaskohtaiset kuntamenot ovat vertailukelpoisia muihin kaupunkeihin.",
+          fi: "Helsingin kaupungin peruskunnan tilinpäätös (KKTPA) kattaa kuntapalvelut ilman erikseen raportoitua sosiaali-, terveys- ja pelastustoimialaa (HVA90, 3,07 mrd. € hyvinvointialuetasolla), joten asukaskohtaiset kuntamenot ovat vertailukelpoisia muiden kaupunkien kanssa.",
         });
       }
 
@@ -1471,7 +1473,7 @@ async function fetchMunicipalities(
         accountingBasis: usedFunctionalBreakdown
           ? {
               en: "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-              fi: "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)",
+              fi: "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)",
             }
           : {
               en: "State Treasury audited standalone parent municipality financial statement (KKTPA)",
@@ -1601,11 +1603,11 @@ async function main() {
     notes: [
       {
         en: "Ministry of Finance expenditure (€40.3B) includes €26B+ in statutory transfers to Finland's 21 wellbeing services counties and Helsinki's sote division, municipal transfers, and Finland's EU membership contribution.",
-        fi: "Valtiovarainministeriön hallinnonalan menot (40,3 mrd. €) sisältävät yli 26 mrd. € lakisääteistä rahoitusta hyvinvointialueille ja Helsingin sote-toimialalle, kuntien valtionosuudet sekä Suomen EU-jäsenmaksun.",
+        fi: "Valtiovarainministeriön hallinnonalan menot (40,3 mrd. €) sisältävät yli 26 mrd. euron lakisääteisen rahoituksen hyvinvointialueille ja Helsingin sote- ja pelastustoimialalle, kuntien valtionosuudet sekä Suomen EU-jäsenmaksun.",
       },
       {
         en: "State on-budget actuals (€89.4B) exclude off-budget state funds (such as the Housing Fund ARA and State Pension Fund VER) that are included in Statistics Finland's ESA 2010 Central Government COFOG total (€95.8B).",
-        fi: "Valtion budjettitalouden toteuma (89,4 mrd. €) ei sisällä talousarvion ulkopuolisia rahastoja (kuten Valtion eläkerahasto ja asuntorahasto), jotka sisältyvät Tilastokeskuksen EKT 2010 S1311 -kokonaismenoihin (95,8 mrd. €).",
+        fi: "Valtion budjettitalouden toteuma (89,4 mrd. €) ei sisällä talousarvion ulkopuolisia rahastoja (kuten Valtion eläkerahasto ja Valtion asuntorahasto), jotka sisältyvät Tilastokeskuksen EKT 2010 S1311 -kokonaismenoihin (95,8 mrd. €).",
       },
     ],
     sourceIds: [
@@ -1742,7 +1744,7 @@ async function main() {
       },
       {
         en: "Mandatory earnings-related pension institutions (Keva, Ilmarinen, Varma, Elo, Veritas, etc.) classified inside general government under ESA 2010. Pension fund surpluses (+€2.4B in 2025) partially offset central government deficits in Finland's consolidated EU fiscal balance.",
-        fi: "Lakisääteiset työeläkelaitokset (Keva, Ilmarinen, Varma, Elo, Veritas ym.) luokitellaan EKT 2010 -tilinpidossa julkisyhteisöihin. Työeläkerahastojen ylijäämä (+2,4 mrd. € vuonna 2025) tasapainottaa osittain valtion alijäämää julkisen talouden kokonaisjäämässä.",
+        fi: "Lakisääteiset työeläkelaitokset (Keva, Ilmarinen, Varma, Elo, Veritas ym.) luokitellaan EKT 2010 -tilinpidossa julkisyhteisöihin. Työeläkerahastojen ylijäämä (2,4 mrd. € vuonna 2025) tasapainottaa osittain valtion alijäämää julkisen talouden kokonaisjäämässä.",
       },
     ),
     buildSocialFund(
@@ -1894,16 +1896,16 @@ async function main() {
       { en: "Counties", fi: "Hyvinvointialueet" },
       {
         en: "All 21 mainland wellbeing services counties, plus Helsinki's social, health, and rescue division and autonomous Åland, delivering primary care, hospitals, social services, and fire/rescue.",
-        fi: "Kaikki 21 hyvinvointialuetta sekä Helsingin sotepe-toimiala ja Ahvenanmaa, jotka vastaavat terveydenhuollosta, sosiaalipalveluista ja pelastustoimesta.",
+        fi: "Kaikki 21 hyvinvointialuetta sekä Helsingin sote- ja pelastustoimiala ja Ahvenanmaa, jotka vastaavat terveydenhuollosta, sosiaalipalveluista ja pelastustoimesta.",
       },
       {
         en: "County rows show State Treasury HTTPA operating expenditure and audited annual surplus/deficit; counties have no independent taxation power and rely on central government formula funding.",
-        fi: "Aluerivit kuvaavat Valtiokonttorin HTTPA-toimintakuluja ja tilikauden yli-/alijäämää; hyvinvointialueilla ei ole verotusoikeutta ja rahoitus tulee valtiolta.",
+        fi: "Aluerivit kuvaavat Valtiokonttorin HTTPA-toimintakuluja ja tilikauden yli-/alijäämää; hyvinvointialueilla ei ole verotusoikeutta, vaan ne rahoitetaan valtion budjetista.",
       },
       counties,
       {
         en: "2023 Sote Reform Discontinuity: Wellbeing services counties began operations on 1 January 2023, taking over ~€25B+/yr of healthcare, social care, and rescue services previously run by municipalities and hospital districts. Pre-2023 county totals are zero.",
-        fi: "Vuoden 2023 sote-uudistuksen aikasarjakatkos: Hyvinvointialueet aloittivat 1.1.2023 ottaen kunnilta ja sairaanhoitopiireiltä yli 25 mrd. €/v sosiaali-, terveys- ja pelastusmenot. Ennen vuotta 2023 hyvinvointialuetasoa ei ollut.",
+        fi: "Vuoden 2023 sote-uudistuksen aikasarjakatkos: Hyvinvointialueet aloittivat 1.1.2023 ja ottivat kunnilta sekä sairaanhoitopiireiltä vastuun yli 25 mrd. euron vuotuisista sosiaali-, terveys- ja pelastusmenoista. Ennen vuotta 2023 hyvinvointialuetasoa ei ollut.",
       },
     ),
     buildTierSummary(
@@ -1922,7 +1924,7 @@ async function main() {
       municipalities,
       {
         en: "2023 Sote & 2025 TE Reform Discontinuities: Municipal budgets roughly halved on 1 January 2023 when healthcare, social care, and rescue moved to wellbeing services counties (outside Helsinki), and expanded slightly on 1 January 2025 when public employment (TE) services transferred from the State to municipalities.",
-        fi: "Vuosien 2023 sote- ja 2025 TE-uudistusten aikasarjakatkokset: Kuntien menot puolittuivat 1.1.2023 sote- ja pelastuspalvelujen siirryttyä hyvinvointialueille (pl. Helsinki), ja 1.1.2025 julkiset TE-työllisyyspalvelut siirtyivät valtiolta kunnille.",
+        fi: "Vuoden 2023 sote-uudistuksen ja vuoden 2025 TE-uudistuksen aikasarjakatkokset: Kuntien menot puolittuivat 1.1.2023 sote- ja pelastuspalvelujen siirryttyä hyvinvointialueille (pl. Helsinki), ja julkiset työvoimapalvelut siirtyivät valtiolta kunnille 1.1.2025.",
       },
     ),
     buildTierSummary(
@@ -2020,8 +2022,8 @@ async function main() {
       fiscalYears: [2024, 2025, 2026],
       retrievedAt: RETRIEVED_AT,
       accountingBasis: {
-        en: "Finnish State on-budget ledger (Nettokertymä actuals 2024–2025; Voimassaoleva talousarvio 2026)",
-        fi: "Valtion talousarviokirjanpito (Nettokertymä 2024–2025; Voimassaoleva talousarvio 2026)",
+        en: "Finnish State on-budget ledger (Nettokertymä actuals 2024–2025; Voimassa oleva talousarvio 2026)",
+        fi: "Valtion talousarviokirjanpito (Nettokertymä 2024–2025; Voimassa oleva talousarvio 2026)",
       },
     },
     {
@@ -2071,7 +2073,7 @@ async function main() {
       retrievedAt: RETRIEVED_AT,
       accountingBasis: {
         en: "Audited parent municipality standalone income statement, loan stock, and PA-2025-1 service classes",
-        fi: "Peruskunnan tilintarkastettu tuloslaskelma, lainakanta ja PA-2025-1 palveluluokat",
+        fi: "Peruskunnan tilintarkastettu tuloslaskelma, lainakanta ja PA-2025-1-palveluluokat",
       },
     },
     {
@@ -2101,7 +2103,7 @@ async function main() {
       },
       title: {
         en: "Municipal services and tasks classification (PA-2025-1) & Accounting code set (MC-2025-1)",
-        fi: "Kuntien palvelut ja tehtävät (PA-2025-1) ja Kirjanpidon koodisto (MC-2025-1)",
+        fi: "Kuntien palvelut ja tehtävät (PA-2025-1) ja kirjanpidon koodisto (MC-2025-1)",
       },
       tableOrEndpoint: "sbr-fi-code-lists / PA-2025-1 & MC-2025-1",
       url: "https://koodistot.suomi.fi/codescheme;registryCode=sbr-fi-code-lists;schemeCode=PA-2025-1",

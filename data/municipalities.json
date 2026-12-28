@@ -17,7 +17,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 694392,
     "totalSpendingEur": 3266369354,
@@ -154,7 +154,7 @@
     "notes": [
       {
         "en": "Helsinki's standalone municipal report (KKTPA) covers municipal services excluding its separately reported social, health, and rescue division (HVA90, €3.07B in Tier 2), keeping per-capita municipal spending directly comparable with other Finnish cities.",
-        "fi": "Helsingin kunnan tilinpäätösraportti (KKTPA) kattaa kuntapalvelut ilman erikseen raportoitavaa sosiaali-, terveys- ja pelastustoimialaa (HVA90, 3,07 mrd. € hyvinvointialuetasolla), joten asukaskohtaiset kuntamenot ovat vertailukelpoisia muihin kaupunkeihin."
+        "fi": "Helsingin kaupungin peruskunnan tilinpäätös (KKTPA) kattaa kuntapalvelut ilman erikseen raportoitua sosiaali-, terveys- ja pelastustoimialaa (HVA90, 3,07 mrd. € hyvinvointialuetasolla), joten asukaskohtaiset kuntamenot ovat vertailukelpoisia muiden kaupunkien kanssa."
       }
     ],
     "sourceIds": [
@@ -181,7 +181,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 325716,
     "totalSpendingEur": 1423113594,
@@ -339,7 +339,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 263337,
     "totalSpendingEur": 1068046389,
@@ -497,7 +497,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 252956,
     "totalSpendingEur": 935868871,
@@ -655,7 +655,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 209633,
     "totalSpendingEur": 825966338,
@@ -813,7 +813,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 217469,
     "totalSpendingEur": 800346721,
@@ -971,7 +971,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 149895,
     "totalSpendingEur": 453103731,
@@ -1129,7 +1129,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 121832,
     "totalSpendingEur": 438554142,
@@ -1276,7 +1276,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 126572,
     "totalSpendingEur": 419627979,
@@ -1434,7 +1434,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 83010,
     "totalSpendingEur": 311328107,
@@ -1592,7 +1592,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 71209,
     "totalSpendingEur": 285010429,
@@ -1739,7 +1739,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 79129,
     "totalSpendingEur": 279362629,
@@ -1897,7 +1897,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 77625,
     "totalSpendingEur": 237647815,
@@ -2055,7 +2055,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 67283,
     "totalSpendingEur": 231450989,
@@ -2213,7 +2213,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 73241,
     "totalSpendingEur": 227149329,
@@ -2360,7 +2360,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 66191,
     "totalSpendingEur": 225089150,
@@ -2518,7 +2518,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 51863,
     "totalSpendingEur": 215878074,
@@ -2665,7 +2665,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 68614,
     "totalSpendingEur": 215539219,
@@ -2823,7 +2823,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 51551,
     "totalSpendingEur": 189417158,
@@ -2970,7 +2970,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 48338,
     "totalSpendingEur": 182122950,
@@ -3128,7 +3128,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 50029,
     "totalSpendingEur": 181022192,
@@ -3275,7 +3275,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 50339,
     "totalSpendingEur": 169195513,
@@ -3569,7 +3569,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 41725,
     "totalSpendingEur": 163333702,
@@ -3727,7 +3727,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 42479,
     "totalSpendingEur": 161336939,
@@ -3885,7 +3885,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 45435,
     "totalSpendingEur": 160696238,
@@ -4032,7 +4032,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 46944,
     "totalSpendingEur": 156593429,
@@ -4190,7 +4190,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 45333,
     "totalSpendingEur": 155853676,
@@ -4348,7 +4348,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 47015,
     "totalSpendingEur": 151058088,
@@ -4506,7 +4506,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 38773,
     "totalSpendingEur": 145462747,
@@ -4664,7 +4664,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 36675,
     "totalSpendingEur": 128453267,
@@ -4811,7 +4811,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 33658,
     "totalSpendingEur": 128138173,
@@ -4969,7 +4969,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 38767,
     "totalSpendingEur": 125697461,
@@ -5127,7 +5127,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 36571,
     "totalSpendingEur": 125299657,
@@ -5285,7 +5285,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
-      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
     },
     "population": 34379,
     "totalSpendingEur": 115127828,

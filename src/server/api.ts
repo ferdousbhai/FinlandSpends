@@ -175,7 +175,7 @@ export function buildSoteReformNote() {
     effectiveDate: "2023-01-01",
     summary: {
       en: "On 1 January 2023, responsibility for healthcare, social care, and rescue services moved from Finnish municipalities (ESA S13131) to 21 newly created wellbeing services counties plus Helsinki's separated HVA90 division (ESA S13132), funded by central State transfers rather than local income tax. Never compare pre-2023 and post-2023 municipal or State spending series without accounting for this break.",
-      fi: "1.1.2023 sosiaali-, terveys- ja pelastuspalvelujen järjestämisvastuu siirtyi kunnilta (EKT S13131) 21 uudelle hyvinvointialueelle sekä Helsingin erotetulle HVA90-toimialalle (EKT S13132), joiden rahoitus tulee valtiolta ilman alueellista verotusoikeutta. Älä vertaa ennen ja jälkeen vuoden 2023 olevia kuntien tai valtion aikasarjoja huomioimatta tätä rakennekatkosta.",
+      fi: "Sosiaali-, terveys- ja pelastuspalvelujen järjestämisvastuu siirtyi 1.1.2023 kunnilta (EKT S13131) 21 uudelle hyvinvointialueelle sekä Helsingin erilliselle sosiaali-, terveys- ja pelastustoimialalle (HVA90, EKT S13132). Hyvinvointialueilla ei ole verotusoikeutta, vaan ne rahoitetaan valtion budjetista. Ennen ja jälkeen vuoden 2023 olevia kuntien tai valtion aikasarjoja ei pidä verrata huomioimatta tätä aikasarjakatkosta.",
     },
     seriesBreakEur: {
       municipalities2022Eur: y2022?.municipalitiesSpendingEur ?? null,

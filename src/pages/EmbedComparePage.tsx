@@ -39,8 +39,9 @@ export function EmbedComparePage({ locale }: EmbedComparePageProps) {
 
   const compareUrl = buildAbsoluteCompareUrl(locale, parsed.tier, parsed.slugs);
 
+  const hasMeaningfulMedian = tierSummary.entityCount > 2;
   const maxPerCapita = Math.max(
-    tierSummary.medianPerCapitaEur,
+    hasMeaningfulMedian ? tierSummary.medianPerCapitaEur : 0,
     ...selected.map((j) => j.perCapitaEur),
     0,
   );
@@ -65,10 +66,10 @@ export function EmbedComparePage({ locale }: EmbedComparePageProps) {
               {getText(tierSummary.name, locale)}
             </h1>
             <span className="figures text-xs text-muted">
-              {tierSummary.esaSectorCode} · {tierSummary.fiscalYear}
+              {tierSummary.fiscalYear}
             </span>
           </div>
-          {parsed.tier !== "state" && (
+          {hasMeaningfulMedian && (
             <span className="inline-flex items-center gap-1 border border-finnish-blue/25 bg-finnish-blue-light px-2 py-0.5 text-[11px] font-medium text-finnish-blue">
               <span>{t(locale, "tierMedianLabel")}:</span>
               <strong className="figures">
@@ -84,7 +85,7 @@ export function EmbedComparePage({ locale }: EmbedComparePageProps) {
               <div key={sy.fiscalYear} className="space-y-1">
                 <div className="flex items-baseline justify-between gap-2 text-xs">
                   <span className="font-medium text-ink">
-                    {sy.fiscalYear}{" "}
+                    {sy.fiscalYear} ·{" "}
                     <span className="font-normal text-muted">
                       {sy.kind === "budget"
                         ? t(locale, "kindBudget")
@@ -147,7 +148,9 @@ export function EmbedComparePage({ locale }: EmbedComparePageProps) {
                         {getText(j.shortName, locale)}
                       </span>
                       <span className="figures shrink-0 font-semibold text-ink">
-                        {formatPerCapita(j.perCapitaEur, locale)}
+                        {formatPerCapita(j.perCapitaEur, locale, {
+                          includeUnit: false,
+                        })}
                       </span>
                     </div>
                     <div
@@ -160,7 +163,11 @@ export function EmbedComparePage({ locale }: EmbedComparePageProps) {
                     <PositiveBar
                       value={j.perCapitaEur}
                       maxValue={maxPerCapita}
-                      medianValue={tierSummary.medianPerCapitaEur}
+                      medianValue={
+                        hasMeaningfulMedian
+                          ? tierSummary.medianPerCapitaEur
+                          : undefined
+                      }
                       heightClass="h-2"
                     />
                     <DivergingBar
@@ -176,7 +183,7 @@ export function EmbedComparePage({ locale }: EmbedComparePageProps) {
         )}
 
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-[11px] text-muted">
-          <span>StatFin · Valtiokonttori</span>
+          <span>{t(locale, "embedSourcesShort")}</span>
           <a
             href={compareUrl}
             target="_blank"

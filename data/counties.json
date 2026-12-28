@@ -17,7 +17,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 694392,
     "totalSpendingEur": 3074326806,
@@ -27,8 +27,6 @@
     "revenuePerCapitaEur": 4663,
     "balancePerCapitaEur": 243,
     "annualMarginEur": 174366772,
-    "grossDebtEur": 0,
-    "debtPerCapitaEur": 0,
     "spendingBreakdown": [
       {
         "code": "H-SOTE",
@@ -127,7 +125,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 548910,
     "totalSpendingEur": 2872488122,
@@ -242,7 +240,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 497800,
     "totalSpendingEur": 2575538780,
@@ -357,7 +355,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 417939,
     "totalSpendingEur": 2208046641,
@@ -472,7 +470,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 506379,
     "totalSpendingEur": 2005723203,
@@ -576,7 +574,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 248512,
     "totalSpendingEur": 1539546751,
@@ -691,7 +689,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 273731,
     "totalSpendingEur": 1486834903,
@@ -806,7 +804,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 291723,
     "totalSpendingEur": 1236051241,
@@ -910,7 +908,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 210112,
     "totalSpendingEur": 1171200767,
@@ -1025,7 +1023,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 176215,
     "totalSpendingEur": 1154158000,
@@ -1140,7 +1138,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 189474,
     "totalSpendingEur": 1112962606,
@@ -1255,7 +1253,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 204522,
     "totalSpendingEur": 1100750741,
@@ -1370,7 +1368,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 156198,
     "totalSpendingEur": 1031022490,
@@ -1485,7 +1483,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 161418,
     "totalSpendingEur": 950695151,
@@ -1600,7 +1598,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 207551,
     "totalSpendingEur": 930058911,
@@ -1704,7 +1702,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 179555,
     "totalSpendingEur": 920377344,
@@ -1808,7 +1806,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 128144,
     "totalSpendingEur": 907571627,
@@ -1923,7 +1921,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 168957,
     "totalSpendingEur": 893683835,
@@ -2038,7 +2036,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 124238,
     "totalSpendingEur": 692840847,
@@ -2153,7 +2151,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 99584,
     "totalSpendingEur": 491659428,
@@ -2257,7 +2255,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 69193,
     "totalSpendingEur": 451253674,
@@ -2361,7 +2359,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
-      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+      "fi": "Valtiokonttorin toimialakohtainen tilinpäätös (HTTPA) sekä THL Sotkanetin tilikauden tulos ja lainakanta (toimintakulut)"
     },
     "population": 67498,
     "totalSpendingEur": 406023565,
@@ -2475,7 +2473,7 @@
     "dataKind": "actual",
     "accountingBasis": {
       "en": "State Treasury / THL Sotkanet operating expenditure (autonomous province outside mainland county framework)",
-      "fi": "Valtiokonttori / THL Sotkanet käyttökustannukset (itsehallinnollinen maakunta manner-Suomen hyvinvointialuelain ulkopuolella)"
+      "fi": "Valtiokonttorin ja THL Sotkanetin käyttökustannukset (itsehallinnollinen maakunta Manner-Suomen hyvinvointialuelain ulkopuolella)"
     },
     "population": 30836,
     "totalSpendingEur": 85530000,

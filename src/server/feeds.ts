@@ -63,7 +63,7 @@ export function buildOutliersRssXml(options: OutliersFeedOptions): string {
     ? "Finland Spends: Julkisen talouden poikkeamat"
     : "Finland Spends: Official Fiscal Outliers";
   const channelDesc = isFi
-    ? "Samantasoiset budjettipoikkeamat, alijäämät, velkapaineet ja tehtävärakenne-erot Suomen valtiossa, 23 hyvinvointialueella, 35 kunnassa ja sosiaaliturvarahastoissa."
+    ? "Hallintotasoittain lasketut julkisen talouden poikkeamat, alijäämät, velkapaineet ja tehtävärakenne-erot: valtio, 23 hyvinvointialuetta, 35 kuntaa ja sosiaaliturvarahastot."
     : "Strictly same-tier fiscal outliers, deficits, debt pressures, and service-mix gaps across Finland's central state, 23 wellbeing counties, 35 municipalities, and social security funds.";
   const channelLink = `${CANONICAL_ORIGIN}/${lang}/leads`;
 

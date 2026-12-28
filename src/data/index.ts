@@ -163,9 +163,10 @@ export function formatEur(
   }
 
   if (abs >= 1e9) {
+    const decimals = abs >= 1e10 ? 1 : 2;
     const val = new Intl.NumberFormat(intlLocale, {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
     }).format(abs / 1e9);
     return locale === "fi" ? `${sign}${val} mrd. €` : `${sign}€${val}B`;
   }
@@ -180,7 +181,7 @@ export function formatEur(
     const val = new Intl.NumberFormat(intlLocale, {
       maximumFractionDigits: 0,
     }).format(Math.round(abs / 1e3));
-    return locale === "fi" ? `${sign}${val} t. €` : `${sign}€${val}k`;
+    return locale === "fi" ? `${sign}${val} tuh. €` : `${sign}€${val}k`;
   }
   const val = new Intl.NumberFormat(intlLocale, {
     maximumFractionDigits: 0,
@@ -191,16 +192,28 @@ export function formatEur(
 export function formatPerCapita(
   amountEur: number,
   locale: Locale,
-  options?: { signed?: boolean },
+  options?: { signed?: boolean; includeUnit?: boolean },
 ): string {
   const signed = options?.signed ?? false;
+  const includeUnit = options?.includeUnit ?? true;
   const sign = signed ? (amountEur > 0 ? "+" : amountEur < 0 ? "−" : "") : amountEur < 0 ? "−" : "";
   const abs = Math.abs(Math.round(amountEur));
   const intlLocale = locale === "fi" ? "fi-FI" : "en-US";
   const formatted = new Intl.NumberFormat(intlLocale, {
     maximumFractionDigits: 0,
   }).format(abs);
-  return locale === "fi" ? `${sign}${formatted} €/as.` : `${sign}€${formatted}`;
+  if (!includeUnit) {
+    return locale === "fi" ? `${sign}${formatted} €` : `${sign}€${formatted}`;
+  }
+  return locale === "fi" ? `${sign}${formatted} €/as.` : `${sign}€${formatted}/person`;
+}
+
+export function formatPeerRank(
+  rank: number,
+  total: number,
+  locale: Locale,
+): string {
+  return locale === "fi" ? `${rank}. / ${total}` : `#${rank} of ${total}`;
 }
 
 export function formatPopulation(population: number, locale: Locale): string {

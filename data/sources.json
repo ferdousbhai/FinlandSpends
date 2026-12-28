@@ -118,8 +118,8 @@
     ],
     "retrievedAt": "2026-12-28T06:37:10.276Z",
     "accountingBasis": {
-      "en": "Finnish State on-budget ledger (Nettokertymä actuals 2024–2025; Voimassaoleva talousarvio 2026)",
-      "fi": "Valtion talousarviokirjanpito (Nettokertymä 2024–2025; Voimassaoleva talousarvio 2026)"
+      "en": "Finnish State on-budget ledger (Nettokertymä actuals 2024–2025; Voimassa oleva talousarvio 2026)",
+      "fi": "Valtion talousarviokirjanpito (Nettokertymä 2024–2025; Voimassa oleva talousarvio 2026)"
     }
   },
   {
@@ -188,7 +188,7 @@
     "retrievedAt": "2026-12-28T06:37:10.276Z",
     "accountingBasis": {
       "en": "Audited parent municipality standalone income statement, loan stock, and PA-2025-1 service classes",
-      "fi": "Peruskunnan tilintarkastettu tuloslaskelma, lainakanta ja PA-2025-1 palveluluokat"
+      "fi": "Peruskunnan tilintarkastettu tuloslaskelma, lainakanta ja PA-2025-1-palveluluokat"
     }
   },
   {
@@ -220,7 +220,7 @@
     },
     "title": {
       "en": "Municipal services and tasks classification (PA-2025-1) & Accounting code set (MC-2025-1)",
-      "fi": "Kuntien palvelut ja tehtävät (PA-2025-1) ja Kirjanpidon koodisto (MC-2025-1)"
+      "fi": "Kuntien palvelut ja tehtävät (PA-2025-1) ja kirjanpidon koodisto (MC-2025-1)"
     },
     "tableOrEndpoint": "sbr-fi-code-lists / PA-2025-1 & MC-2025-1",
     "url": "https://koodistot.suomi.fi/codescheme;registryCode=sbr-fi-code-lists;schemeCode=PA-2025-1",
@@ -293,7 +293,7 @@
     "retrievedAt": "2026-12-28T07:37:41.602Z",
     "accountingBasis": {
       "en": "Statutory earned-income deductions and tax credit phase-out thresholds for tax year 2025",
-      "fi": "Verovuoden 2025 lakisääteiset ansiotulon vähennykset ja poistumarajat"
+      "fi": "Verovuoden 2025 lakisääteiset ansiotulon vähennykset ja tulorajat"
     }
   },
   {
@@ -314,7 +314,7 @@
     "retrievedAt": "2026-12-28T07:37:41.602Z",
     "accountingBasis": {
       "en": "Statutory Kela medical care (1.06%) and daily allowance (0.84% >= €16,862) contributions",
-      "fi": "Lakisääteinen sairausvakuutuksen sairaanhoitomaksu (1,06 %) ja päivärahamaksu (0,84 % >= 16 862 €)"
+      "fi": "Lakisääteinen sairausvakuutuksen sairaanhoitomaksu (1,06 %) ja päivärahamaksu (0,84 %, vähintään 16 862 € palkkatulosta)"
     }
   },
   {
@@ -356,7 +356,7 @@
     "retrievedAt": "2026-12-28T07:37:41.602Z",
     "accountingBasis": {
       "en": "Individual public broadcasting tax (2.5% above €15,150, capped at €160/yr)",
-      "fi": "Henkilön yleisradiovero (2,5 % yli 15 150 € tuloista, enintään 160 €/v)"
+      "fi": "Henkilön yleisradiovero (2,5 % yli 15 150 euron tuloista, enintään 160 €/v)"
     }
   },
   {

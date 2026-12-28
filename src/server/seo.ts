@@ -86,7 +86,7 @@ export function buildSitemapXml(): string {
 export function buildLlmsTxt(): string {
   const tierLines = TIER_ORDER.map((tierId) => {
     const t = getTierSummary(tierId);
-    return `- **${t.name.en}** (\`tier=${t.tier}\`, ESA \`${t.esaSectorCode}\`, ${t.entityCount} entities): ESA total ${formatEur(t.esaTotalSpendingEur, "en")}, covered ${formatEur(t.coveredSpendingEur, "en")}, median ${formatPerCapita(t.medianPerCapitaEur, "en")}/person.`;
+    return `- **${t.name.en}** (\`tier=${t.tier}\`, ESA \`${t.esaSectorCode}\`, ${t.entityCount} entities): ESA total ${formatEur(t.esaTotalSpendingEur, "en")}, covered ${formatEur(t.coveredSpendingEur, "en")}, median ${formatPerCapita(t.medianPerCapitaEur, "en")}.`;
   });
 
   const sourceLines = sources.map(
@@ -101,7 +101,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Headline National Figures (FY 2025 Official Actuals)",
     `- Population: ${formatPopulation(overview.population, "en")}`,
-    `- Consolidated General Government (S13): ${formatEur(overview.generalGovConsolidatedSpendingEur, "en")} spending (${formatPerCapita(overview.generalGovPerCapitaEur, "en")}/person), ${formatEur(overview.generalGovConsolidatedRevenueEur, "en")} revenue, ${formatEur(overview.generalGovBalanceEur, "en", { signed: true })} balance (${formatPct(overview.generalGovBalancePctGdp, "en", { signed: true })} of GDP)`,
+    `- Consolidated General Government (S13): ${formatEur(overview.generalGovConsolidatedSpendingEur, "en")} spending (${formatPerCapita(overview.generalGovPerCapitaEur, "en")}), ${formatEur(overview.generalGovConsolidatedRevenueEur, "en")} revenue, ${formatEur(overview.generalGovBalanceEur, "en", { signed: true })} balance (${formatPct(overview.generalGovBalancePctGdp, "en", { signed: true })} of GDP)`,
     `- General Government Gross Debt (EDP): ${formatEur(overview.generalGovEdpDebtEur, "en")} (${formatPct(overview.generalGovEdpDebtPctGdp, "en")} of GDP)`,
     `- Central State On-Budget Actuals (2025): ${formatEur(overview.stateActuals2025.totalSpendingEur, "en")} spending, ${formatEur(overview.stateActuals2025.totalRevenueExclBorrowingEur, "en")} revenue excl. borrowing, ${formatEur(overview.stateActuals2025.fiscalBalanceEur, "en", { signed: true })} balance`,
     `- Central State Effective Budget (2026): ${formatEur(overview.stateBudget2026.totalSpendingEur, "en")} spending, ${formatEur(overview.stateBudget2026.fiscalBalanceEur, "en", { signed: true })} balance`,

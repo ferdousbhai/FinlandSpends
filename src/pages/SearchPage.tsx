@@ -72,16 +72,16 @@ const KIND_OPTIONS: readonly {
   },
 ];
 
-const KIND_LABEL_KEY: Record<SearchResultKind, MessageKey> = {
-  jurisdiction: "searchKindJurisdiction",
-  ministry: "searchKindMinistry",
-  cofog: "searchKindCofog",
-  category: "searchKindCategory",
-  outlier: "searchKindOutlier",
+const KIND_BADGE_KEY: Record<SearchResultKind, MessageKey> = {
+  jurisdiction: "searchBadgeJurisdiction",
+  ministry: "searchBadgeMinistry",
+  cofog: "searchBadgeCofog",
+  category: "searchBadgeCategory",
+  outlier: "searchBadgeOutlier",
 };
 
 const EXAMPLE_QUERIES: Record<Locale, readonly string[]> = {
-  en: ["Helsinki", "sote", "Defence", "deficit", "Kela", "Jyväskylä"],
+  en: ["Helsinki", "healthcare", "Defence", "deficit", "Kela", "Jyväskylä"],
   fi: ["Helsinki", "sote", "Puolustus", "alijäämä", "Kela", "Jyväskylä"],
 };
 
@@ -133,7 +133,7 @@ export function SearchPage({ locale }: SearchPageProps) {
       searchSpending(query, {
         tier: tierFilter === "all" ? undefined : tierFilter,
         kind: kindFilter === "all" ? undefined : kindFilter,
-        limit: 100,
+        limit: 200,
       }),
     [query, tierFilter, kindFilter],
   );
@@ -154,7 +154,10 @@ export function SearchPage({ locale }: SearchPageProps) {
           {t(locale, "searchTitle")}
         </h1>
         <span className="fs-mono-code text-muted">
-          {results.length} {t(locale, "searchResultsLabel")}
+          {results.length}{" "}
+          {results.length === 1
+            ? t(locale, "searchResultSingular")
+            : t(locale, "searchResultsLabel")}
         </span>
       </div>
 
@@ -294,13 +297,8 @@ export function SearchPage({ locale }: SearchPageProps) {
                         {t(locale, TIER_LABEL_KEY[item.tier])}
                       </span>
                       <span className="fs-pill text-muted">
-                        {t(locale, KIND_LABEL_KEY[item.kind])}
+                        {t(locale, KIND_BADGE_KEY[item.kind])}
                       </span>
-                      {item.code && (
-                        <span className="fs-mono-code text-subtle">
-                          {item.code}
-                        </span>
-                      )}
                     </div>
 
                     <div className="text-sm font-semibold text-ink sm:text-base">
@@ -318,7 +316,7 @@ export function SearchPage({ locale }: SearchPageProps) {
                   </div>
 
                   <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 sm:flex-col sm:items-end">
-                    <div className="figures text-right">
+                    <div className="figures text-left sm:text-right">
                       {item.perCapitaEur !== undefined ? (
                         <>
                           <div className="text-sm font-semibold text-ink">

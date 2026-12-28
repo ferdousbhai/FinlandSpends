@@ -131,6 +131,13 @@ export function formatOutlierSubcaption(
   if (formatted.startsWith(`${headline} (`) && formatted.endsWith(")")) {
     return formatted.slice(headline.length + 2, -1);
   }
+  if (formatted.startsWith(`${headline} `)) {
+    const rest = formatted.slice(headline.length + 1).trim();
+    if (outlier.metricValueEur !== undefined && outlier.metricUnit === "pct") {
+      return `${formatEur(outlier.metricValueEur, locale)} · ${rest}`;
+    }
+    return rest;
+  }
   return formatted;
 }
 
@@ -280,12 +287,15 @@ export function OutlierMetricBar({ outlier, locale }: OutlierMetricBarProps) {
     );
   }
 
-  // 3. Total EUR metrics with a baseline or signed balance
-  if (outlier.metricValueEur !== undefined) {
+  // 3. Total EUR metrics with a baseline or signed balance (omit bar when there is no baseline/peer to compare)
+  if (
+    outlier.metricValueEur !== undefined &&
+    outlier.peerMedianEur !== undefined
+  ) {
     if (outlier.metricValueEur < 0 || outlier.kind === "sector_divergence") {
       const maxAbs = computeMaxAbs([
         outlier.metricValueEur,
-        outlier.peerMedianEur ?? 0,
+        outlier.peerMedianEur,
       ]);
       return (
         <div className="space-y-1.5">
@@ -298,16 +308,11 @@ export function OutlierMetricBar({ outlier, locale }: OutlierMetricBarProps) {
                 }
               >
                 {formatEur(outlier.metricValueEur, locale, { signed: true })}
-              </strong>
-              {outlier.peerMedianEur !== undefined && (
-                <>
-                  {" "}
-                  · {baselineLabel}{" "}
-                  <span className="text-ink">
-                    {formatEur(outlier.peerMedianEur, locale, { signed: true })}
-                  </span>
-                </>
-              )}
+              </strong>{" "}
+              · {baselineLabel}{" "}
+              <span className="text-ink">
+                {formatEur(outlier.peerMedianEur, locale, { signed: true })}
+              </span>
             </span>
           </div>
           <DivergingBar
@@ -319,33 +324,31 @@ export function OutlierMetricBar({ outlier, locale }: OutlierMetricBarProps) {
       );
     }
 
-    if (outlier.peerMedianEur !== undefined) {
-      const scaleMax =
-        Math.max(outlier.metricValueEur, outlier.peerMedianEur) * 1.1;
-      return (
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
-            <span>{getText(outlier.metricLabel, locale)}</span>
-            <span className="figures">
-              <strong className="text-ink">
-                {formatEur(outlier.metricValueEur, locale)}
-              </strong>{" "}
-              · {baselineLabel}{" "}
-              <span className="text-ink">
-                {formatEur(outlier.peerMedianEur, locale)}
-              </span>
+    const scaleMax =
+      Math.max(outlier.metricValueEur, outlier.peerMedianEur) * 1.1;
+    return (
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs text-muted">
+          <span>{getText(outlier.metricLabel, locale)}</span>
+          <span className="figures">
+            <strong className="text-ink">
+              {formatEur(outlier.metricValueEur, locale)}
+            </strong>{" "}
+            · {baselineLabel}{" "}
+            <span className="text-ink">
+              {formatEur(outlier.peerMedianEur, locale)}
             </span>
-          </div>
-          <PositiveBar
-            value={outlier.metricValueEur}
-            maxValue={scaleMax}
-            medianValue={outlier.peerMedianEur}
-            tone={outlier.kind === "debt_pressure" ? "amber" : "blue"}
-            heightClass="h-2"
-          />
+          </span>
         </div>
-      );
-    }
+        <PositiveBar
+          value={outlier.metricValueEur}
+          maxValue={scaleMax}
+          medianValue={outlier.peerMedianEur}
+          tone={outlier.kind === "debt_pressure" ? "amber" : "blue"}
+          heightClass="h-2"
+        />
+      </div>
+    );
   }
 
   return null;

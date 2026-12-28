@@ -376,10 +376,22 @@ describe("FinlandSpends official dataset contract & reconciliation", () => {
       expect(Number.isNaN(Date.parse(src.retrievedAt))).toBe(false);
     }
 
+    // Helsinki's separated sote division does not carry independent debt (debt sits on City of Helsinki)
+    const helsinkiSote = getJurisdictionBySlug("county", "helsinki-sote")!;
+    expect(helsinkiSote.grossDebtEur).toBeUndefined();
+    expect(helsinkiSote.debtPerCapitaEur).toBeUndefined();
+
     // Formatters sanity check in both EN and FI
-    expect(formatEur(89_400_000_000, "en")).toContain("€");
+    expect(formatEur(89_400_000_000, "en")).toBe("€89.4B");
+    expect(formatEur(161_770_000_000, "en")).toBe("€161.8B");
+    expect(formatEur(6_422_000_000, "en")).toBe("€6.42B");
     expect(formatEur(89_400_000_000, "fi")).toContain("mrd. €");
-    expect(formatPerCapita(5200, "en")).toBe("€5,200");
+    expect(formatEur(5_200, "fi")).toContain("tuh. €");
+    expect(formatPerCapita(5200, "en")).toBe("€5,200/person");
+    expect(formatPerCapita(5200, "en", { includeUnit: false })).toBe("€5,200");
     expect(formatPerCapita(5200, "fi")).toContain("€/as.");
+    expect(formatPerCapita(5200, "fi", { includeUnit: false })).not.toContain(
+      "€/as.",
+    );
   });
 });

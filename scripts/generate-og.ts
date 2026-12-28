@@ -135,8 +135,8 @@ function buildHomeCard(locale: Locale): string {
       label: isFi ? "JULKINEN TALOUS (S13)" : "GENERAL GOV (S13)",
       value: formatEur(overview.generalGovConsolidatedSpendingEur, locale),
       sub: isFi
-        ? `${formatPerCapita(overview.generalGovPerCapitaEur, locale)} · ${formatPct(overview.generalGovBalancePctGdp, locale, { signed: true })} BKT`
-        : `${formatPerCapita(overview.generalGovPerCapitaEur, locale)}/person · ${formatPct(overview.generalGovBalancePctGdp, locale, { signed: true })} GDP`,
+        ? `${formatPerCapita(overview.generalGovPerCapitaEur, locale)} · ${formatPct(overview.generalGovBalancePctGdp, locale, { signed: true })} BKT:sta`
+        : `${formatPerCapita(overview.generalGovPerCapitaEur, locale)} · ${formatPct(overview.generalGovBalancePctGdp, locale, { signed: true })} GDP`,
       accent: COLORS.blue,
     },
     {
@@ -177,14 +177,14 @@ function buildHomeCard(locale: Locale): string {
       metric: formatEur(stateTier.coveredSpendingEur, locale),
     },
     {
-      code: "S13132",
+      code: isFi ? "S13132 · MEDIAANI" : "S13132 · MEDIAN",
       name: isFi ? "Hyvinvointialueet (23)" : "Counties (23)",
-      metric: `${formatPerCapita(countyTier.medianPerCapitaEur, locale)} ${isFi ? "md." : "med."}`,
+      metric: formatPerCapita(countyTier.medianPerCapitaEur, locale),
     },
     {
-      code: "S13131",
+      code: isFi ? "S13131 · MEDIAANI" : "S13131 · MEDIAN",
       name: isFi ? "Kunnat (35)" : "Municipalities (35)",
-      metric: `${formatPerCapita(muniTier.medianPerCapitaEur, locale)} ${isFi ? "md." : "med."}`,
+      metric: formatPerCapita(muniTier.medianPerCapitaEur, locale),
     },
     {
       code: "S1314",
@@ -251,7 +251,7 @@ function buildCompareCard(locale: Locale): string {
         <rect x="176" y="4" width="${barWidth}" height="28" rx="2" fill="${idx === 0 ? COLORS.blue : COLORS.blueMid}" />
         <line x1="${medianTickX}" y1="0" x2="${medianTickX}" y2="36" stroke="${COLORS.surface}" stroke-width="3.5" />
         <line x1="${medianTickX}" y1="0" x2="${medianTickX}" y2="36" stroke="${COLORS.ink}" stroke-width="1.5" stroke-dasharray="3 2" />
-        <text x="676" y="25" font-family="${MONO_FAMILY}" font-size="18" font-weight="700" fill="${COLORS.ink}">${esc(formatPerCapita(city.perCapitaEur, locale))}</text>
+        <text x="676" y="25" font-family="${MONO_FAMILY}" font-size="18" font-weight="700" fill="${COLORS.ink}">${esc(formatPerCapita(city.perCapitaEur, locale, { includeUnit: false }))}</text>
         <rect x="892" y="2" width="180" height="32" rx="2" fill="${balBg}" stroke="${balBorder}" stroke-width="1" />
         <text x="1058" y="24" text-anchor="end" font-family="${MONO_FAMILY}" font-size="16.5" font-weight="700" fill="${balColor}">${esc(formatEur(city.fiscalBalanceEur, locale, { signed: true }))}</text>
       </g>`;
@@ -262,20 +262,20 @@ function buildCompareCard(locale: Locale): string {
     <rect x="0" y="0" width="1072" height="44" rx="2" fill="${COLORS.blueLight}" stroke="${COLORS.blueBorder}" stroke-width="1" />
     <text x="18" y="28" font-family="${SANS_FAMILY}" font-size="15" font-weight="600" fill="${COLORS.blue}">${esc(
       isFi
-        ? `35 kunnan mediaani ${formatPerCapita(muniTier.medianPerCapitaEur, locale)} (katkoviiva) · Sote-menot erotettu hyvinvointialuetasolle — tasoja ei sekoiteta`
-        : `35-municipality median ${formatPerCapita(muniTier.medianPerCapitaEur, locale)}/person (dashed line) · Strictly same-tier comparison — tiers are never mixed`,
+        ? `35 kunnan mediaani ${formatPerCapita(muniTier.medianPerCapitaEur, locale)} (katkoviiva) · Sote-menot erotettu hyvinvointialuetasolle – tasoja ei sekoiteta`
+        : `35-municipality median ${formatPerCapita(muniTier.medianPerCapitaEur, locale)} (dashed line) · Strictly same-tier comparison – tiers are never mixed`,
     )}</text>
   </g>`;
 
   return renderCardFrame({
     locale,
-    badge: isFi ? "Samantasoinen vertailu" : "Tier-Locked Comparison",
+    badge: isFi ? "Vertailu tasoittain" : "Tier-Locked Comparison",
     title: isFi ? "Vertaile julkisia budjetteja" : "Compare Finnish Public Budgets",
     subtitle: isFi
       ? "Vertaile rinnakkain hyvinvointialueita, kuntia ja sosiaaliturvarahastoja"
       : "Side-by-side peer metrics across counties, cities, and social security funds",
     bodySvg: `${headerRow}\n${barsSvg}\n${medianNote}`,
-    footerRight: isFi ? "Jaettava & upotettava vertailu" : "Shareable & Embeddable Comparison",
+    footerRight: isFi ? "Jaettava ja upotettava vertailu" : "Shareable & Embeddable Comparison",
   });
 }
 
@@ -306,12 +306,12 @@ function buildCountiesCard(locale: Locale): string {
     <rect x="366" y="0" width="340" height="92" rx="2" fill="${COLORS.surface}" stroke="${COLORS.border}" stroke-width="1.2" />
     <rect x="366" y="0" width="340" height="3" fill="${COLORS.ink}" />
     <text x="386" y="32" font-family="${SANS_FAMILY}" font-size="12.5" font-weight="700" fill="${COLORS.subtle}" letter-spacing="0.7">${esc(isFi ? "MEDIAANI / ASUKAS" : "TIER MEDIAN / PERSON")}</text>
-    <text x="386" y="72" font-family="${SERIF_FAMILY}" font-size="34" font-weight="700" fill="${COLORS.ink}">${esc(formatPerCapita(countyTier.medianPerCapitaEur, locale))}</text>
+    <text x="386" y="72" font-family="${SERIF_FAMILY}" font-size="34" font-weight="700" fill="${COLORS.ink}">${esc(formatPerCapita(countyTier.medianPerCapitaEur, locale, { includeUnit: false }))}</text>
 
     <rect x="732" y="0" width="340" height="92" rx="2" fill="${COLORS.surface}" stroke="${COLORS.border}" stroke-width="1.2" />
     <rect x="732" y="0" width="340" height="3" fill="${COLORS.surplus}" />
     <text x="752" y="32" font-family="${SANS_FAMILY}" font-size="12.5" font-weight="700" fill="${COLORS.subtle}" letter-spacing="0.7">${esc(isFi ? "TILIKAUDEN TULOS 2025" : "AUDITED 2025 BALANCE")}</text>
-    <text x="752" y="72" font-family="${SANS_FAMILY}" font-size="${isFi ? "22" : "24"}" font-weight="700" fill="${COLORS.ink}"><tspan fill="${COLORS.surplus}">${surplusCount} ${esc(isFi ? "ylijäämä" : "surplus")}</tspan> · <tspan fill="${COLORS.deficit}">${deficitCount} ${esc(isFi ? "alijäämä" : "deficit")}</tspan></text>
+    <text x="752" y="72" font-family="${SANS_FAMILY}" font-size="${isFi ? "19" : "24"}" font-weight="700" fill="${COLORS.ink}"><tspan fill="${COLORS.surplus}">${surplusCount} ${esc(isFi ? "ylijäämäistä" : "surplus")}</tspan> · <tspan fill="${COLORS.deficit}">${deficitCount} ${esc(isFi ? "alijäämäistä" : "deficit")}</tspan></text>
   </g>`;
 
   const centerX = 740;
@@ -334,15 +334,15 @@ function buildCountiesCard(locale: Locale): string {
     .join("\n");
 
   const zeroLine = `<line x1="${centerX}" y1="330" x2="${centerX}" y2="536" stroke="${COLORS.ink}" stroke-width="1.5" />
-  <text x="${centerX}" y="324" text-anchor="middle" font-family="${MONO_FAMILY}" font-size="11.5" font-weight="700" fill="${COLORS.subtle}">€0</text>`;
+  <text x="${centerX}" y="324" text-anchor="middle" font-family="${MONO_FAMILY}" font-size="11.5" font-weight="700" fill="${COLORS.subtle}">${esc(isFi ? "0 €" : "€0")}</text>`;
 
   return renderCardFrame({
     locale,
     badge: isFi ? "Hyvinvointialueet · S13132" : "Wellbeing Counties · S13132",
     title: isFi ? "Hyvinvointialueiden talous 2025" : "Wellbeing Services Counties (2025)",
     subtitle: isFi
-      ? "21 hyvinvointialuetta, Helsingin sotepe ja Ahvenanmaa — 100 % väestöstä"
-      : "All 21 wellbeing counties, Helsinki sote, and Åland — 100% population coverage",
+      ? "21 hyvinvointialuetta, Helsingin sotepe ja Ahvenanmaa – 100 % väestöstä"
+      : "All 21 wellbeing counties, Helsinki sote, and Åland – 100% population coverage",
     bodySvg: `${statsRow}\n${zeroLine}\n${rows}`,
     footerRight: isFi ? "Valtiokonttori HTTPA · Sote-uudistus 2023" : "State Treasury HTTPA · 2023 Sote Reform",
   });
@@ -360,7 +360,7 @@ function buildMunicipalitiesCard(locale: Locale): string {
     <text x="0" y="0" font-family="${SANS_FAMILY}" font-size="13" font-weight="700" fill="${COLORS.subtle}" letter-spacing="0.8">${esc(
       isFi
         ? `35 SUURINTA KUNTAA · MEDIAANI ${formatPerCapita(muniTier.medianPerCapitaEur, locale)}`
-        : `35 LARGEST MUNICIPALITIES · MEDIAN ${formatPerCapita(muniTier.medianPerCapitaEur, locale)}/PERSON`,
+        : `35 LARGEST MUNICIPALITIES · MEDIAN ${formatPerCapita(muniTier.medianPerCapitaEur, locale).toUpperCase()}`,
     )}</text>
     <text x="722" y="0" font-family="${SANS_FAMILY}" font-size="13" font-weight="700" fill="${COLORS.subtle}" letter-spacing="0.8">${esc(isFi ? "TOIMINTAKULUT" : "SPENDING")}</text>
     <text x="1072" y="0" text-anchor="end" font-family="${SANS_FAMILY}" font-size="13" font-weight="700" fill="${COLORS.subtle}" letter-spacing="0.8">${esc(isFi ? "MENOT / AS." : "PER PERSON")}</text>
@@ -376,7 +376,7 @@ function buildMunicipalitiesCard(locale: Locale): string {
         <rect x="180" y="4" width="516" height="26" rx="2" fill="${COLORS.track}" />
         <rect x="180" y="4" width="${w}" height="26" rx="2" fill="${idx === 0 ? COLORS.blue : COLORS.blueMid}" />
         <text x="722" y="24" font-family="${MONO_FAMILY}" font-size="18" font-weight="700" fill="${COLORS.ink}">${esc(formatEur(m.totalSpendingEur, locale))}</text>
-        <text x="1072" y="24" text-anchor="end" font-family="${MONO_FAMILY}" font-size="17.5" font-weight="600" fill="${COLORS.muted}">${esc(formatPerCapita(m.perCapitaEur, locale))}</text>
+        <text x="1072" y="24" text-anchor="end" font-family="${MONO_FAMILY}" font-size="17.5" font-weight="600" fill="${COLORS.muted}">${esc(formatPerCapita(m.perCapitaEur, locale, { includeUnit: false }))}</text>
       </g>`;
     })
     .join("\n");
@@ -386,8 +386,8 @@ function buildMunicipalitiesCard(locale: Locale): string {
     badge: isFi ? "Kunnat · S13131" : "Municipalities · S13131",
     title: isFi ? "Suomen kuntien talous 2025" : "Finnish Municipalities (2025)",
     subtitle: isFi
-      ? "Peruskunnan tilintarkastetut menot (KKTPA / KKTPP) — 66 % Suomen väestöstä"
-      : "Standalone audited municipal budgets (KKTPA / KKTPP) — 66% of Finland's population",
+      ? "Peruskunnan tilintarkastetut menot (KKTPA / KKTPP) – 66 % Suomen väestöstä"
+      : "Standalone audited municipal budgets (KKTPA / KKTPP) – 66% of Finland's population",
     bodySvg: `${header}\n${rows}`,
     footerRight: isFi ? "Valtiokonttori · Helsinki pl. sotepe" : "State Treasury · Excl. Helsinki Sote",
   });
@@ -435,16 +435,26 @@ function buildLeadsCard(locale: Locale): string {
             ? COLORS.deficit
             : COLORS.blue;
       const tierBadge = tierLabels[f.tier]?.[locale] ?? f.tier.toUpperCase();
-      const headline = truncateWords(f.title[locale], 50);
-      const metric = truncateWords(f.metricFormatted[locale], 28);
+      const rawTitle = f.title[locale];
+      // Wrap cleanly onto up to 2 short lines so headlines never truncate mid-word
+      let line1 = rawTitle;
+      let line2 = "";
+      if (rawTitle.length > 52) {
+        const cut = rawTitle.lastIndexOf(" ", 52);
+        const splitIdx = cut > 24 ? cut : 52;
+        line1 = rawTitle.slice(0, splitIdx).trimEnd();
+        line2 = truncateWords(rawTitle.slice(splitIdx).trimStart(), 52);
+      }
+      const metric = truncateWords(f.metricFormatted[locale], 34);
 
       return `<g transform="translate(${x}, ${y})">
         <rect x="0" y="0" width="524" height="146" rx="2" fill="${COLORS.surface}" stroke="${COLORS.border}" stroke-width="1.2" />
         <rect x="0" y="0" width="5" height="146" fill="${accent}" />
-        <text x="22" y="30" font-family="${MONO_FAMILY}" font-size="11.5" font-weight="700" fill="${COLORS.blue}" letter-spacing="0.5">${esc(tierBadge)}</text>
-        <text x="22" y="72" font-family="${MONO_FAMILY}" font-size="26" font-weight="700" fill="${accent}">${esc(metric)}</text>
-        <text x="22" y="106" font-family="${SANS_FAMILY}" font-size="15" font-weight="700" fill="${COLORS.ink}">${esc(headline)}</text>
-        <text x="22" y="130" font-family="${SANS_FAMILY}" font-size="13.5" font-weight="500" fill="${COLORS.subtle}">${esc(f.metricLabel[locale])}</text>
+        <text x="22" y="28" font-family="${MONO_FAMILY}" font-size="11.5" font-weight="700" fill="${COLORS.blue}" letter-spacing="0.5">${esc(tierBadge)}</text>
+        <text x="22" y="64" font-family="${MONO_FAMILY}" font-size="24" font-weight="700" fill="${accent}">${esc(metric)}</text>
+        <text x="22" y="${line2 ? "92" : "100"}" font-family="${SANS_FAMILY}" font-size="14" font-weight="700" fill="${COLORS.ink}">${esc(line1)}</text>
+        ${line2 ? `<text x="22" y="110" font-family="${SANS_FAMILY}" font-size="14" font-weight="700" fill="${COLORS.ink}">${esc(line2)}</text>` : ""}
+        <text x="22" y="132" font-family="${SANS_FAMILY}" font-size="13" font-weight="500" fill="${COLORS.subtle}">${esc(f.metricLabel[locale])}</text>
       </g>`;
     })
     .join("\n");
@@ -452,12 +462,12 @@ function buildLeadsCard(locale: Locale): string {
   return renderCardFrame({
     locale,
     badge: isFi
-      ? `${ALL_OUTLIERS.length} samantasoista poikkeamaa`
+      ? `${ALL_OUTLIERS.length} poikkeamaa tasoittain`
       : `${ALL_OUTLIERS.length} Same-Tier Outliers`,
     title: isFi ? "Julkisen talouden poikkeamat" : "Official Finnish Fiscal Outliers",
     subtitle: isFi
-      ? "Alijäämät, velka- ja korkopaineet sekä asukaskohtaiset erot — 4 erillistä tasoa"
-      : "Deficits, debt pressures, per-capita gaps, and service-mix outliers — 4 strict tiers",
+      ? "Alijäämät, velka- ja korkopaineet sekä asukaskohtaiset erot – 4 erillistä tasoa"
+      : "Deficits, debt pressures, per-capita gaps, and service-mix outliers – 4 strict tiers",
     bodySvg: cardsSvg,
     footerRight: isFi
       ? "RSS 2.0 · JSON API · Upotettavat kortit"
@@ -485,10 +495,10 @@ function buildTaxCard(locale: Locale): string {
       accent: COLORS.blue,
     },
     {
-      label: isFi ? "SUORAT VEROT & MAKSUT" : "DIRECT TAX & CONTRIBUTIONS",
+      label: isFi ? "VÄLITTÖMÄT VEROT JA MAKSUT" : "DIRECT TAX & CONTRIBUTIONS",
       value: formatPct(sample.effectiveDirectTaxRatePct, locale),
       sub: isFi
-        ? `${formatEur(sample.summary.totalDirectTaxesAndContributionsEur, locale, { compact: false })} · rajavero ${formatPct(sample.marginalTaxRatePct, locale)}`
+        ? `${formatEur(sample.summary.totalDirectTaxesAndContributionsEur, locale, { compact: false })} · marginaalivero ${formatPct(sample.marginalTaxRatePct, locale)}`
         : `${formatEur(sample.summary.totalDirectTaxesAndContributionsEur, locale, { compact: false })} · marginal ${formatPct(sample.marginalTaxRatePct, locale)}`,
       accent: COLORS.deficit,
     },
@@ -527,7 +537,7 @@ function buildTaxCard(locale: Locale): string {
       color: COLORS.fjord,
     },
     {
-      label: isFi ? "TyEL + Kela + TVR" : "TyEL + Kela + Unemp.",
+      label: isFi ? "TyEL + Kela + Työllisyysrahasto" : "TyEL + Kela + Unemp.",
       amount: sample.summary.socialSecurityTotalEur,
       color: COLORS.amber,
     },
@@ -578,17 +588,17 @@ function buildTaxCard(locale: Locale): string {
     <rect x="0" y="0" width="1072" height="44" rx="2" fill="${COLORS.blueLight}" stroke="${COLORS.blueBorder}" stroke-width="1" />
     <text x="18" y="28" font-family="${SANS_FAMILY}" font-size="14.5" font-weight="600" fill="${COLORS.blue}">${esc(
       isFi
-        ? `Hyvinvointialueet (esim. Pirkanmaa ${formatEur(sample.summary.countyStateFundedShareEur, "fi", { compact: false })}) rahoitetaan valtion budjetista — ei kaksinkertaista laskentaa`
-        : `Wellbeing counties (e.g. Pirkanmaa ${formatEur(sample.summary.countyStateFundedShareEur, "en", { compact: false })}) are State-funded — shown transparently without double counting`,
+        ? `Hyvinvointialueet (esim. Pirkanmaa ${formatEur(sample.summary.countyStateFundedShareEur, "fi", { compact: false })}) rahoitetaan valtion budjetista – ei kaksinkertaista laskentaa`
+        : `Wellbeing counties (e.g. Pirkanmaa ${formatEur(sample.summary.countyStateFundedShareEur, "en", { compact: false })}) are State-funded – shown transparently without double counting`,
     )}</text>
   </g>`;
 
   return renderCardFrame({
     locale,
     badge: isFi ? "Finlex 2025 · 35 kuntaa" : "Finlex 2025 · 35 Cities",
-    title: isFi ? "Suomalaisen veronmaksajan kuitti" : "2025 Finnish Taxpayer Receipt",
+    title: isFi ? "Verokuitti 2025" : "2025 Finnish Taxpayer Receipt",
     subtitle: isFi
-      ? "Katso mihin eurosi menevät valtiossa, kunnassa, hyvinvointialueella ja sosiaaliturvassa"
+      ? "Katso, mihin veroeurosi menevät valtiossa, kunnassa, hyvinvointialueella ja sosiaaliturvassa"
       : "See where your euros go across State ministries, your city, county care, and social security",
     bodySvg: `${kpiCards}\n${barSection}\n${countyNote}`,
     footerRight: isFi

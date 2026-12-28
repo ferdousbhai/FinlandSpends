@@ -30,9 +30,9 @@ interface StateSankeyProps {
   summary: StateBudgetSummary;
 }
 
-const STACK_HEIGHT = 296;
-const MIN_SLOT = 28;
-const MIN_HEIGHT = 478;
+const STACK_HEIGHT = 312;
+const MIN_SLOT = 34;
+const MIN_HEIGHT = 532;
 const ENGRAVED_PITCH = 5.5;
 
 const round2 = (v: number) => Number(v.toFixed(2));
@@ -392,7 +392,7 @@ export function StateSankey({
 
       {/* Desktop responsive SVG Sankey */}
       <div className="mt-5 hidden lg:block">
-        <div className="mb-2.5 grid grid-cols-[276px_minmax(0,1fr)_286px] xl:grid-cols-[324px_minmax(0,1fr)_334px] items-baseline border-b border-border pb-2 text-xs font-medium text-muted">
+        <div className="mb-2.5 grid grid-cols-[296px_minmax(0,1fr)_306px] xl:grid-cols-[362px_minmax(0,1fr)_372px] items-baseline border-b border-border pb-2 text-xs font-medium text-muted">
           <div className="pr-3 text-right">{t(locale, "sankeyInflows")}</div>
           <div className="text-center">
             {t(locale, "sankeyCenterLabel")}{" "}
@@ -404,7 +404,7 @@ export function StateSankey({
         </div>
 
         <div
-          className="relative grid grid-cols-[276px_minmax(0,1fr)_286px] xl:grid-cols-[324px_minmax(0,1fr)_334px] items-stretch"
+          className="relative grid grid-cols-[296px_minmax(0,1fr)_306px] xl:grid-cols-[362px_minmax(0,1fr)_372px] items-stretch"
           onPointerLeave={() => setHoveredFlowId(null)}
         >
           {/* Left labels (Inflows) */}
@@ -432,14 +432,13 @@ export function StateSankey({
                   } ${isDimmed ? "opacity-35" : "opacity-100"}`}
                 >
                   <span
-                    className={`min-w-0 truncate ${
+                    className={`min-w-0 leading-[1.2] ${
                       isDeficit
                         ? "font-semibold text-deficit"
                         : isActive
                           ? "font-semibold text-finnish-blue"
                           : "text-ink"
                     }`}
-                    title={getText(flow.name, locale)}
                   >
                     {getText(flow.name, locale)}
                   </span>
@@ -474,7 +473,6 @@ export function StateSankey({
           >
             {/* Inflow bank (mirrored: outer on left, spine on right) */}
             <svg
-              key={`in-${selectedYear}`}
               viewBox={`0 0 ${SANKEY_BANK_WIDTH} ${sharedHeight}`}
               preserveAspectRatio="none"
               className="fs-river-in block h-full flex-1"
@@ -603,7 +601,6 @@ export function StateSankey({
 
             {/* Outflow bank (spine on left, outer on right) */}
             <svg
-              key={`out-${selectedYear}`}
               viewBox={`0 0 ${SANKEY_BANK_WIDTH} ${sharedHeight}`}
               preserveAspectRatio="none"
               className="fs-river-out block h-full flex-1"
@@ -764,14 +761,13 @@ export function StateSankey({
                     {formatEur(flow.amountEur, locale)}
                   </span>
                   <span
-                    className={`min-w-0 truncate ${
+                    className={`min-w-0 leading-[1.2] ${
                       isInterest
                         ? "font-medium text-amber-accent"
                         : isActive
                           ? "font-semibold text-finnish-blue"
                           : "text-ink"
                     }`}
-                    title={getText(flow.name, locale)}
                   >
                     {getText(flow.name, locale)}
                   </span>

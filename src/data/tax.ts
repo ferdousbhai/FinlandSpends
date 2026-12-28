@@ -588,8 +588,8 @@ export function calculateTaxReceipt(input: TaxReceiptInput): TaxReceiptResult {
       code: "S13141-TYEL",
       slug: "employment-pensions-tyel",
       name: {
-        en: "Employment Pensions (TyEL, S13141)",
-        fi: "Työeläkemaksu (TyEL, S13141)",
+        en: "Employment Pensions (TyEL)",
+        fi: "Työeläkemaksu (TyEL)",
       },
       amountEur: pensionContributionEur,
     },
@@ -623,10 +623,17 @@ export function calculateTaxReceipt(input: TaxReceiptInput): TaxReceiptResult {
   );
 
   const transferSharePct = round1(STATE_COUNTY_TRANSFER_SHARE * 100);
-  const fundingNote: BilingualText = {
-    en: `State-funded: Finnish wellbeing services counties (${county.shortName.en}) do not levy local income taxes. Roughly ${transferSharePct}% of central State spending transfers directly to counties via the Ministry of Finance, so this allocation is already included inside your State tax total above.`,
-    fi: `Valtion rahoittama: Hyvinvointialueilla (${county.shortName.fi}) ei ole verotusoikeutta. Noin ${transferSharePct.toFixed(1).replace(".", ",")} % valtion budjettimenoista siirretään valtiovarainministeriön kautta hyvinvointialueille, joten tämä osuus sisältyy jo yllä olevaan valtion veroon.`,
-  };
+  const transferShareFi = transferSharePct.toFixed(1).replace(".", ",");
+  const isHelsinkiSote = county.slug === "helsinki-sote";
+  const fundingNote: BilingualText = isHelsinkiSote
+    ? {
+        en: `State-funded: Helsinki's social, health, and rescue division does not levy a separate regional tax. Roughly ${transferSharePct}% of central State spending transfers to counties and Helsinki's health and social division via the Ministry of Finance, so this allocation is already included inside your State tax total above.`,
+        fi: `Valtion rahoittama: Helsingin sosiaali-, terveys- ja pelastustoimialalla ei ole erillistä alueveroa. Noin ${transferShareFi} % valtion budjettimenoista siirretään valtiovarainministeriön kautta hyvinvointialueille ja Helsingin sote- ja pelastustoimialalle, joten tämä osuus sisältyy jo yllä olevaan valtion veroon.`,
+      }
+    : {
+        en: `State-funded: Finnish wellbeing services counties do not levy local income taxes. Roughly ${transferSharePct}% of central State spending transfers directly to counties via the Ministry of Finance, so this allocation is already included inside your State tax total above.`,
+        fi: `Valtion rahoittama: Hyvinvointialueilla ei ole verotusoikeutta. Noin ${transferShareFi} % valtion budjettimenoista siirretään valtiovarainministeriön kautta hyvinvointialueille, joten tämä osuus sisältyy jo yllä olevaan valtion veroon.`,
+      };
 
   return {
     fiscalYear: TAX_RATES_2025.fiscalYear,
