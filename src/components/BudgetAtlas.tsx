@@ -13,6 +13,7 @@ import {
   type TierId,
 } from "@/data";
 import { t, type MessageKey } from "@/i18n/messages";
+import { buildAtlasCsv } from "@/lib/csv";
 import {
   MAX_COMPARE_PEERS,
   buildBudgetPath,
@@ -20,6 +21,7 @@ import {
 } from "@/lib/router";
 import { computeMaxAbs } from "@/lib/scales";
 import { DivergingBar, PositiveBar } from "./DivergingBar";
+import { DownloadButton } from "./DownloadButton";
 import { AppLink } from "./RouterContext";
 
 type SortColumn =
@@ -143,29 +145,84 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
     }
   };
 
+  const renderSortButton = (col: SortColumn, label: string) => {
+    const isActive = sortColumn === col;
+    return (
+      <button
+        type="button"
+        onClick={() => handleSort(col)}
+        className={`group inline-flex cursor-pointer items-center justify-end gap-1 py-2.5 text-right whitespace-nowrap transition-colors ${
+          isActive
+            ? "font-semibold text-finnish-blue"
+            : "font-medium text-muted hover:text-ink"
+        }`}
+      >
+        {isActive ? (
+          <SortIcon
+            className="size-3.5 shrink-0 text-finnish-blue"
+            aria-hidden="true"
+          />
+        ) : (
+          <ArrowDown
+            className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-45"
+            aria-hidden="true"
+          />
+        )}
+        <span>{label}</span>
+      </button>
+    );
+  };
+
   return (
     <section
       id="atlas"
       aria-labelledby="atlas-heading"
-      className="scroll-mt-20 border border-border bg-surface p-4 sm:p-6"
+      className="fs-card scroll-mt-20 p-4 sm:p-6"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          id="atlas-heading"
-          className="editorial-heading text-xl font-semibold text-ink sm:text-2xl"
-        >
-          {t(locale, "atlasHeading")}
-        </h2>
-        <span className="figures text-xs text-muted">
-          {tierSummary.esaSectorCode} · {tierSummary.fiscalYear}
-        </span>
+      {/* Editorial header + commanding tier total */}
+      <div className="flex flex-col gap-4 pb-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 id="atlas-heading" className="fs-display text-xl sm:text-2xl">
+              {t(locale, "atlasHeading")}
+            </h2>
+            <span className="fs-pill fs-mono-code text-muted">
+              {tierSummary.esaSectorCode} · {tierSummary.fiscalYear}
+            </span>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <span className="fs-display-figure text-3xl text-ink sm:text-4xl">
+              {formatEur(tierSummary.esaTotalSpendingEur, locale)}
+            </span>
+            <span className="text-sm text-muted">
+              {t(locale, "tierEsaTotalLabel")} ·{" "}
+              <strong className="font-medium text-ink">
+                {getText(tierSummary.shortName, locale)}
+              </strong>
+            </span>
+            <span className="fs-pill fs-pill-blue">
+              <span>{t(locale, "tierMedianLabel")}:</span>
+              <strong className="figures font-semibold">
+                {formatPerCapita(tierSummary.medianPerCapitaEur, locale)}
+              </strong>
+            </span>
+          </div>
+        </div>
+
+        {(activeTier === "county" || activeTier === "municipality") && (
+          <div className="fs-callout max-w-xl space-y-1">
+            <p>{t(locale, "atlasSoteNoteShort")}</p>
+            <p>{t(locale, "atlasHelsinkiNoteShort")}</p>
+          </div>
+        )}
       </div>
 
-      {/* Strict 4-tier tabs */}
+      {/* Strict 4-tier tab bar */}
       <div
         role="tablist"
         aria-label={t(locale, "atlasTierLabel")}
-        className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-b border-ink/20"
+        className="fs-tab-bar"
       >
         {TIER_ORDER.map((tierId) => {
           const summary = getTierSummary(tierId);
@@ -177,14 +234,16 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => handleSelectTier(tierId)}
-              className={`-mb-px cursor-pointer border-b-2 pb-2.5 pt-1 text-sm font-medium transition-colors sm:text-base ${
-                isActive
-                  ? "border-finnish-blue text-finnish-blue"
-                  : "border-transparent text-muted hover:text-ink"
-              }`}
+              className="fs-tab"
             >
-              <span>{t(locale, TIER_LABEL_KEY[tierId])}</span>{" "}
-              <span className="figures text-xs text-muted">
+              <span>{t(locale, TIER_LABEL_KEY[tierId])}</span>
+              <span
+                className={`figures rounded-[2px] px-1.5 py-0.5 text-[11px] leading-none ${
+                  isActive
+                    ? "bg-finnish-blue-light font-semibold text-finnish-blue"
+                    : "bg-paper-subtle text-subtle"
+                }`}
+              >
                 {summary.entityCount}
               </span>
             </button>
@@ -192,64 +251,49 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
         })}
       </div>
 
-      {/* Per-tier summary metrics & sote / Helsinki comparability notes */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="inline-flex items-center gap-1.5 border border-finnish-blue/25 bg-finnish-blue-light px-2.5 py-1 text-xs font-medium text-finnish-blue">
-          <span>{t(locale, "tierMedianLabel")}:</span>
-          <strong className="figures font-semibold">
-            {formatPerCapita(tierSummary.medianPerCapitaEur, locale)}
-          </strong>
-        </span>
-        <span className="text-xs text-muted">
-          {t(locale, "tierEsaTotalLabel")} ({tierSummary.esaSectorCode}):{" "}
-          <strong className="figures font-medium text-ink">
-            {formatEur(tierSummary.esaTotalSpendingEur, locale)}
-          </strong>
-        </span>
-        <span className="text-xs text-muted">
-          {t(locale, "atlasCenterZeroCaption")}
-        </span>
-      </div>
+      {/* Search + center-zero legend + compare selection toolbar */}
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
+          {tierItems.length > 2 && (
+            <div className="relative w-full sm:w-72">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-subtle"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t(locale, "atlasSearchPlaceholder")}
+                aria-label={t(locale, "atlasSearchPlaceholder")}
+                className="fs-input w-full py-1.5 pr-8 pl-8 text-sm"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label={t(locale, "atlasClearSearch")}
+                  className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer text-subtle hover:text-ink"
+                >
+                  <X className="size-3.5" />
+                </button>
+              )}
+            </div>
+          )}
 
-      {(activeTier === "county" || activeTier === "municipality") && (
-        <div className="mt-3 space-y-1 border-l-2 border-finnish-blue bg-paper px-3 py-2 text-xs leading-5 text-muted">
-          <p>{t(locale, "atlasSoteNoteShort")}</p>
-          <p>{t(locale, "atlasHelsinkiNoteShort")}</p>
-        </div>
-      )}
-
-      {/* Search + mobile sort + quick compare action bar */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        {tierItems.length > 2 ? (
-          <div className="relative w-full sm:w-72">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted"
+          <span className="hidden items-center gap-2 text-xs text-muted lg:inline-flex">
+            <span
               aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t(locale, "atlasSearchPlaceholder")}
-              aria-label={t(locale, "atlasSearchPlaceholder")}
-              className="w-full border border-border bg-paper py-1.5 pr-8 pl-8 text-sm text-ink placeholder:text-muted"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label={t(locale, "atlasClearSearch")}
-                className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer text-muted hover:text-ink"
-              >
-                <X className="size-3.5" />
-              </button>
-            )}
-          </div>
-        ) : (
-          <div />
-        )}
+              className="inline-flex items-center gap-1"
+            >
+              <span className="inline-block size-2 rounded-[1px] bg-deficit" />
+              <span className="inline-block size-2 rounded-[1px] bg-surplus" />
+            </span>
+            <span>{t(locale, "atlasCenterZeroCaption")}</span>
+          </span>
+        </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:justify-end">
           <label className="flex items-center gap-2 text-xs text-muted md:hidden">
             <span>{t(locale, "atlasSortBy")}</span>
             <select
@@ -258,7 +302,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                 setSortColumn(e.target.value as SortColumn);
                 setDescending(true);
               }}
-              className="border border-border bg-paper px-2 py-1 text-xs text-ink"
+              className="fs-input px-2 py-1 text-xs"
             >
               {sortOptions.map((opt) => (
                 <option key={opt.col} value={opt.col}>
@@ -268,11 +312,19 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
             </select>
           </label>
 
+          <DownloadButton
+            label={t(locale, "downloadCsv")}
+            filename={`finlandspends-${activeTier}-2025.csv`}
+            mimeType="text/csv;charset=utf-8;"
+            getContent={() => buildAtlasCsv(activeTier, filteredAndSorted, locale)}
+            compact
+          />
+
           {selectedSlugs.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 border border-finnish-blue/30 bg-finnish-blue-light px-2.5 py-1 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
               <AppLink
                 to={buildComparePath(locale, activeTier, selectedSlugs)}
-                className="inline-flex items-center gap-1 font-semibold text-finnish-blue hover:underline"
+                className="fs-btn-primary py-1.5 text-xs"
               >
                 <span>
                   {t(locale, "atlasCompareAction")} ({selectedSlugs.length})
@@ -282,7 +334,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
               <button
                 type="button"
                 onClick={() => setSelectedSlugs([])}
-                className="cursor-pointer border-l border-finnish-blue/20 pl-2 text-muted hover:text-ink"
+                className="fs-btn-secondary py-1.5 text-xs text-muted"
               >
                 {t(locale, "atlasClearCompare")}
               </button>
@@ -291,11 +343,11 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
         </div>
       </div>
 
-      {/* Desktop table */}
+      {/* Desktop editorial table */}
       <div className="mt-4 hidden md:block">
-        <table className="w-full border-collapse text-sm">
+        <table className="fs-table">
           <thead>
-            <tr className="border-b border-ink/25 text-xs font-medium text-muted">
+            <tr>
               <th scope="col" className="py-2.5 pr-3 text-left font-medium">
                 {t(locale, "colJurisdiction")}
               </th>
@@ -308,22 +360,9 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                       : "ascending"
                     : undefined
                 }
-                className="py-2.5 px-3 text-right font-medium"
+                className="px-3 text-right"
               >
-                <button
-                  type="button"
-                  onClick={() => handleSort("totalSpendingEur")}
-                  className={`inline-flex cursor-pointer items-center gap-1 hover:text-ink ${
-                    sortColumn === "totalSpendingEur"
-                      ? "font-semibold text-finnish-blue"
-                      : ""
-                  }`}
-                >
-                  {sortColumn === "totalSpendingEur" && (
-                    <SortIcon className="size-3.5" aria-hidden="true" />
-                  )}
-                  {t(locale, "colSpending")}
-                </button>
+                {renderSortButton("totalSpendingEur", t(locale, "colSpending"))}
               </th>
               <th
                 scope="col"
@@ -334,22 +373,9 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                       : "ascending"
                     : undefined
                 }
-                className="w-56 py-2.5 px-3 text-right font-medium"
+                className="w-60 px-3 text-right"
               >
-                <button
-                  type="button"
-                  onClick={() => handleSort("perCapitaEur")}
-                  className={`inline-flex cursor-pointer items-center gap-1 hover:text-ink ${
-                    sortColumn === "perCapitaEur"
-                      ? "font-semibold text-finnish-blue"
-                      : ""
-                  }`}
-                >
-                  {sortColumn === "perCapitaEur" && (
-                    <SortIcon className="size-3.5" aria-hidden="true" />
-                  )}
-                  {t(locale, "colPerPerson")}
-                </button>
+                {renderSortButton("perCapitaEur", t(locale, "colPerPerson"))}
               </th>
               <th
                 scope="col"
@@ -360,22 +386,9 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                       : "ascending"
                     : undefined
                 }
-                className="w-60 py-2.5 px-3 text-right font-medium"
+                className="w-64 px-3 text-right"
               >
-                <button
-                  type="button"
-                  onClick={() => handleSort("fiscalBalanceEur")}
-                  className={`inline-flex cursor-pointer items-center gap-1 hover:text-ink ${
-                    sortColumn === "fiscalBalanceEur"
-                      ? "font-semibold text-finnish-blue"
-                      : ""
-                  }`}
-                >
-                  {sortColumn === "fiscalBalanceEur" && (
-                    <SortIcon className="size-3.5" aria-hidden="true" />
-                  )}
-                  {t(locale, "colBalance")}
-                </button>
+                {renderSortButton("fiscalBalanceEur", t(locale, "colBalance"))}
               </th>
               <th
                 scope="col"
@@ -386,41 +399,30 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                       : "ascending"
                     : undefined
                 }
-                className="py-2.5 pl-3 text-right font-medium"
+                className="pl-3 text-right"
               >
-                <button
-                  type="button"
-                  onClick={() => handleSort("population")}
-                  className={`inline-flex cursor-pointer items-center gap-1 hover:text-ink ${
-                    sortColumn === "population"
-                      ? "font-semibold text-finnish-blue"
-                      : ""
-                  }`}
-                >
-                  {sortColumn === "population" && (
-                    <SortIcon className="size-3.5" aria-hidden="true" />
-                  )}
-                  {t(locale, "colPopulation")}
-                </button>
+                {renderSortButton("population", t(locale, "colPopulation"))}
               </th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-border">
+          <tbody>
             {filteredAndSorted.map((j) => {
               const checked = selectedSlugs.includes(j.slug);
-              const balanceTone =
-                j.fiscalBalanceEur > 0
-                  ? "text-surplus"
-                  : j.fiscalBalanceEur < 0
-                    ? "text-deficit"
-                    : "text-muted";
+              const isSpendingSorted = sortColumn === "totalSpendingEur";
+              const isPerCapitaSorted = sortColumn === "perCapitaEur";
+              const isPopulationSorted = sortColumn === "population";
+
               return (
                 <tr
                   key={j.id}
-                  className="hover:bg-paper/80 transition-colors"
+                  className={
+                    checked
+                      ? "bg-finnish-blue-light/55 hover:bg-finnish-blue-light/75!"
+                      : undefined
+                  }
                 >
-                  <td className="py-2.5 pr-3">
+                  <td className="py-3 pr-3">
                     <div className="flex items-center gap-2.5">
                       {canCompareMultiple && (
                         <input
@@ -431,27 +433,33 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                             !checked && selectedSlugs.length >= MAX_COMPARE_PEERS
                           }
                           aria-label={`${t(locale, "atlasSelectForCompare")}: ${getText(j.shortName, locale)}`}
-                          className="size-3.5 shrink-0 accent-finnish-blue cursor-pointer"
+                          className="size-4 shrink-0 cursor-pointer rounded-[2px] border-border-strong accent-finnish-blue disabled:cursor-not-allowed disabled:opacity-40"
                         />
                       )}
                       <AppLink
                         to={buildBudgetPath(locale, j.slug)}
-                        className="group min-w-0 flex items-baseline gap-2"
+                        className="group flex min-w-0 items-baseline gap-2"
                       >
-                        <span className="font-medium text-ink group-hover:text-finnish-blue group-hover:underline truncate">
+                        <span className="truncate font-medium text-ink transition-colors group-hover:text-finnish-blue group-hover:underline">
                           {getText(j.shortName, locale)}
                         </span>
-                        <span className="figures shrink-0 text-[11px] text-muted">
+                        <span className="fs-mono-code shrink-0 text-subtle">
                           {j.officialCode}
                         </span>
                       </AppLink>
                     </div>
                   </td>
-                  <td className="figures py-2.5 px-3 text-right font-medium text-ink whitespace-nowrap">
+                  <td
+                    className={`figures py-3 px-3 text-right whitespace-nowrap ${
+                      isSpendingSorted
+                        ? "font-semibold text-ink"
+                        : "font-medium text-muted"
+                    }`}
+                  >
                     {formatEur(j.totalSpendingEur, locale)}
                   </td>
-                  <td className="py-2.5 px-3">
-                    <div className="flex items-center gap-2.5">
+                  <td className="py-3 px-3">
+                    <div className="flex items-center gap-3">
                       <div className="flex-1">
                         <PositiveBar
                           value={j.perCapitaEur}
@@ -464,28 +472,34 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                           heightClass="h-2"
                         />
                       </div>
-                      <span className="figures w-24 shrink-0 text-right text-xs font-medium text-ink whitespace-nowrap">
+                      <span
+                        className={`figures w-20 shrink-0 text-right text-xs whitespace-nowrap ${
+                          isPerCapitaSorted
+                            ? "font-semibold text-ink"
+                            : "font-medium text-muted"
+                        }`}
+                      >
                         {formatPerCapita(j.perCapitaEur, locale)}
                       </span>
                     </div>
                   </td>
-                  <td className="py-2.5 px-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex-1">
-                        <DivergingBar
-                          value={j.fiscalBalanceEur}
-                          maxAbs={maxAbsBalance}
-                          heightClass="h-2"
-                        />
-                      </div>
-                      <span
-                        className={`figures w-24 shrink-0 text-right text-xs font-medium whitespace-nowrap ${balanceTone}`}
-                      >
-                        {formatEur(j.fiscalBalanceEur, locale, { signed: true })}
-                      </span>
-                    </div>
+                  <td className="py-3 px-3">
+                    <DivergingBar
+                      value={j.fiscalBalanceEur}
+                      maxAbs={maxAbsBalance}
+                      heightClass="h-2"
+                      valueLabel={formatEur(j.fiscalBalanceEur, locale, {
+                        signed: true,
+                      })}
+                    />
                   </td>
-                  <td className="figures py-2.5 pl-3 text-right text-xs text-muted whitespace-nowrap">
+                  <td
+                    className={`figures py-3 pl-3 text-right text-xs whitespace-nowrap ${
+                      isPopulationSorted
+                        ? "font-semibold text-ink"
+                        : "text-muted"
+                    }`}
+                  >
                     {formatPopulation(j.population, locale)}
                   </td>
                 </tr>
@@ -495,7 +509,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
         </table>
 
         {filteredAndSorted.length === 0 && (
-          <p className="py-8 text-center text-sm text-muted">
+          <p className="py-10 text-center text-sm text-muted">
             {t(locale, "atlasNoMatches")}
           </p>
         )}
@@ -505,16 +519,22 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
       <div className="mt-4 divide-y divide-border md:hidden">
         {filteredAndSorted.map((j) => {
           const checked = selectedSlugs.includes(j.slug);
-          const balanceTone =
+          const balanceBadgeClass =
             j.fiscalBalanceEur > 0
-              ? "text-surplus"
+              ? "fs-balance-pos"
               : j.fiscalBalanceEur < 0
-                ? "text-deficit"
-                : "text-muted";
+                ? "fs-balance-neg"
+                : "fs-balance-zero";
+
           return (
-            <div key={j.id} className="py-3">
+            <div
+              key={j.id}
+              className={`py-3.5 transition-colors ${
+                checked ? "-mx-2 rounded-[2px] bg-finnish-blue-light/55 px-2" : ""
+              }`}
+            >
               <div className="flex items-baseline justify-between gap-2">
-                <div className="min-w-0 flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2">
                   {canCompareMultiple && (
                     <input
                       type="checkbox"
@@ -524,26 +544,31 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                         !checked && selectedSlugs.length >= MAX_COMPARE_PEERS
                       }
                       aria-label={`${t(locale, "atlasSelectForCompare")}: ${getText(j.shortName, locale)}`}
-                      className="size-3.5 shrink-0 accent-finnish-blue"
+                      className="size-4 shrink-0 rounded-[2px] accent-finnish-blue"
                     />
                   )}
                   <AppLink
                     to={buildBudgetPath(locale, j.slug)}
-                    className="truncate text-sm font-medium text-ink hover:text-finnish-blue"
+                    className="min-w-0 truncate text-sm font-semibold text-ink hover:text-finnish-blue"
                   >
                     {getText(j.shortName, locale)}
                   </AppLink>
+                  <span className="fs-mono-code shrink-0 text-subtle">
+                    {j.officialCode}
+                  </span>
                 </div>
                 <span
-                  className={`figures shrink-0 text-sm font-semibold ${
-                    sortColumn === "fiscalBalanceEur" ? balanceTone : "text-ink"
+                  className={`figures shrink-0 text-sm ${
+                    sortColumn === "fiscalBalanceEur"
+                      ? `${balanceBadgeClass} text-xs`
+                      : "font-semibold text-ink"
                   }`}
                 >
                   {formatPrimaryMobileMetric(j)}
                 </span>
               </div>
 
-              <div className="mt-1.5">
+              <div className="mt-2">
                 {sortColumn === "fiscalBalanceEur" ? (
                   <DivergingBar
                     value={j.fiscalBalanceEur}
@@ -576,14 +601,22 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
                 )}
               </div>
 
-              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted">
-                <span className="figures">
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+                <span className="figures font-medium text-ink">
                   {formatEur(j.totalSpendingEur, locale)}
                 </span>
                 <span className="figures">
                   {formatPerCapita(j.perCapitaEur, locale)}
                 </span>
-                <span className={`figures ${balanceTone}`}>
+                <span
+                  className={`figures font-medium ${
+                    j.fiscalBalanceEur > 0
+                      ? "text-surplus"
+                      : j.fiscalBalanceEur < 0
+                        ? "text-deficit"
+                        : "text-muted"
+                  }`}
+                >
                   {formatEur(j.fiscalBalanceEur, locale, { signed: true })}
                 </span>
                 <span className="figures">
@@ -595,7 +628,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
         })}
 
         {filteredAndSorted.length === 0 && (
-          <p className="py-8 text-center text-sm text-muted">
+          <p className="py-10 text-center text-sm text-muted">
             {t(locale, "atlasNoMatches")}
           </p>
         )}

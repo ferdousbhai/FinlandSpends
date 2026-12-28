@@ -6,10 +6,15 @@ import { Layout } from "@/components/Layout";
 import { RouterProvider } from "@/components/RouterContext";
 import { BudgetDetailPage } from "@/pages/BudgetDetailPage";
 import { ComparePage } from "@/pages/ComparePage";
+import { EmbedBudgetPage } from "@/pages/EmbedBudgetPage";
 import { EmbedComparePage } from "@/pages/EmbedComparePage";
+import { EmbedOutlierPage } from "@/pages/EmbedOutlierPage";
 import { HomePage } from "@/pages/HomePage";
+import { LeadsPage } from "@/pages/LeadsPage";
 import { MethodologyPage } from "@/pages/MethodologyPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { SearchPage } from "@/pages/SearchPage";
+import { TaxPage } from "@/pages/TaxPage";
 
 interface LocationState {
   pathname: string;
@@ -41,9 +46,19 @@ function resolveDocumentTitle(route: AppRoute): string {
     case "home":
     case "root-redirect":
       return t(route.kind === "home" ? route.locale : "en", "docTitleHome");
+    case "leads":
+      return t(route.locale, "docTitleLeads");
+    case "tax":
+      return t(route.locale, "docTitleTax");
+    case "search":
+      return t(route.locale, "docTitleSearch");
     case "compare":
     case "embed-compare":
       return t(route.locale, "docTitleCompare");
+    case "embed-outlier":
+      return t(route.locale, "docTitleEmbedOutlier");
+    case "embed-budget":
+      return t(route.locale, "docTitleEmbedBudget");
     case "methodology":
       return t(route.locale, "docTitleMethodology");
     case "budget": {
@@ -94,14 +109,17 @@ export function App() {
   );
 
   useEffect(() => {
-    const onPopState = () => setLoc(readWindowLocation());
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    const syncLocation = () => setLoc(readWindowLocation());
+    window.addEventListener("popstate", syncLocation);
+    window.addEventListener("hashchange", syncLocation);
+    return () => {
+      window.removeEventListener("popstate", syncLocation);
+      window.removeEventListener("hashchange", syncLocation);
+    };
   }, []);
 
   const route = useMemo(() => parseRoute(loc.pathname), [loc.pathname]);
 
-  // Client-side root redirect fallback when accessed directly without Worker redirect.
   useEffect(() => {
     if (route.kind === "root-redirect") {
       navigate(`/${detectPreferredLocale()}`, { replace: true });
@@ -121,9 +139,10 @@ export function App() {
     () => ({
       pathname: loc.pathname,
       search: loc.search,
+      hash: loc.hash,
       navigate,
     }),
-    [loc.pathname, loc.search, navigate],
+    [loc.pathname, loc.search, loc.hash, navigate],
   );
 
   if (route.kind === "embed-compare") {
@@ -134,12 +153,31 @@ export function App() {
     );
   }
 
+  if (route.kind === "embed-outlier") {
+    return (
+      <RouterProvider value={routerValue}>
+        <EmbedOutlierPage locale={route.locale} />
+      </RouterProvider>
+    );
+  }
+
+  if (route.kind === "embed-budget") {
+    return (
+      <RouterProvider value={routerValue}>
+        <EmbedBudgetPage locale={route.locale} />
+      </RouterProvider>
+    );
+  }
+
   return (
     <RouterProvider value={routerValue}>
       <Layout locale={activeLocale} route={route}>
         {(route.kind === "home" || route.kind === "root-redirect") && (
           <HomePage locale={activeLocale} />
         )}
+        {route.kind === "leads" && <LeadsPage locale={route.locale} />}
+        {route.kind === "tax" && <TaxPage locale={route.locale} />}
+        {route.kind === "search" && <SearchPage locale={route.locale} />}
         {route.kind === "compare" && <ComparePage locale={route.locale} />}
         {route.kind === "methodology" && (
           <MethodologyPage locale={route.locale} />

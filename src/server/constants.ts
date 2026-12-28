@@ -1,13 +1,115 @@
 import { SITE_URL, TIER_ORDER, type Locale, type TierId } from "@/data";
+import {
+  OUTLIER_KIND_LABELS,
+  type OutlierKind,
+  type OutlierSeverity,
+} from "@/data/outliers";
+import type { SearchResultKind } from "@/data/search";
+import type { TaxAgeGroup } from "@/data/tax";
 
 export const CANONICAL_ORIGIN = SITE_URL;
 export const CANONICAL_HOST = new URL(SITE_URL).hostname;
 export const WWW_HOST = `www.${CANONICAL_HOST}`;
 
+export const MAX_TAX_INCOME_EUR = 10_000_000;
+
+export const VALID_OUTLIER_KINDS: readonly OutlierKind[] = Object.keys(
+  OUTLIER_KIND_LABELS,
+) as OutlierKind[];
+
+export const VALID_OUTLIER_SEVERITIES: readonly OutlierSeverity[] = [
+  "high",
+  "medium",
+  "low",
+] as const;
+
+export const VALID_SEARCH_KINDS: readonly SearchResultKind[] = [
+  "jurisdiction",
+  "ministry",
+  "cofog",
+  "category",
+  "outlier",
+] as const;
+
+export const VALID_TAX_AGE_GROUPS_INPUT = [
+  "under53",
+  "53to62",
+  "63plus",
+  "53-62",
+  "63-64",
+  "65+",
+  "65plus",
+] as const;
+
 const VALID_TIERS = new Set<string>(TIER_ORDER);
+const VALID_OUTLIER_KIND_SET = new Set<string>(VALID_OUTLIER_KINDS);
+const VALID_OUTLIER_SEVERITY_SET = new Set<string>(VALID_OUTLIER_SEVERITIES);
+const VALID_SEARCH_KIND_SET = new Set<string>(VALID_SEARCH_KINDS);
 
 export function isValidTier(value: string | null | undefined): value is TierId {
   return typeof value === "string" && VALID_TIERS.has(value);
+}
+
+export function isValidOutlierKind(
+  value: string | null | undefined,
+): value is OutlierKind {
+  return typeof value === "string" && VALID_OUTLIER_KIND_SET.has(value);
+}
+
+export function isValidOutlierSeverity(
+  value: string | null | undefined,
+): value is OutlierSeverity {
+  return typeof value === "string" && VALID_OUTLIER_SEVERITY_SET.has(value);
+}
+
+export function isValidSearchKind(
+  value: string | null | undefined,
+): value is SearchResultKind {
+  return typeof value === "string" && VALID_SEARCH_KIND_SET.has(value);
+}
+
+/**
+ * Parse Finnish tax age-group query/MCP parameters, accepting both canonical
+ * TaxAgeGroup identifiers ("under53", "53-62", "63-64", "65+") and URL-safe
+ * aliases ("53to62", "63plus", "65plus").
+ */
+export function parseTaxAgeGroup(
+  raw: string | null | undefined,
+): { value: TaxAgeGroup; error?: undefined } | { value?: undefined; error: string } {
+  if (raw === null || raw === undefined || raw.trim() === "") {
+    return { value: "under53" };
+  }
+  // Unencoded "+"" in query strings arrives as trailing space ("65 ")
+  if (raw === "65 ") {
+    return { value: "65+" };
+  }
+  const normalized = raw.trim().toLowerCase();
+  switch (normalized) {
+    case "under53":
+      return { value: "under53" };
+    case "53-62":
+    case "53to62":
+      return { value: "53-62" };
+    case "63-64":
+    case "63plus":
+      return { value: "63-64" };
+    case "65+":
+    case "65plus":
+      return { value: "65+" };
+    default:
+      return {
+        error: `Invalid ageGroup "${raw}". Expected one of: under53, 53to62, 63plus, 53-62, 63-64, 65+.`,
+      };
+  }
+}
+
+export function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 }
 
 export function isLocalHostname(hostname: string): boolean {
@@ -32,7 +134,8 @@ export function getCanonicalRedirectUrl(url: URL): string | null {
   }
 
   const isWww = hostname === WWW_HOST;
-  const isCanonicalHttp = hostname === CANONICAL_HOST && url.protocol !== "https:";
+  const isCanonicalHttp =
+    hostname === CANONICAL_HOST && url.protocol !== "https:";
 
   if (isWww || isCanonicalHttp) {
     return `${CANONICAL_ORIGIN}${url.pathname}${url.search}`;

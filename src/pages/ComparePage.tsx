@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Code2, Link2, Plus, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import {
   TIER_ORDER,
   formatEur,
@@ -17,18 +17,19 @@ import {
   type TierId,
 } from "@/data";
 import { t, type MessageKey } from "@/i18n/messages";
+import { buildCompareCsv } from "@/lib/csv";
 import { COMPARE_PRESETS, DEFAULT_COMPARE_SLUGS } from "@/lib/presets";
 import {
   MAX_COMPARE_PEERS,
-  buildAbsoluteCompareUrl,
   buildBudgetPath,
   buildComparePath,
-  buildEmbedIframeCode,
+  buildEmbedComparePath,
   parseCompareSearch,
 } from "@/lib/router";
 import { computeMaxAbs } from "@/lib/scales";
 import { DivergingBar, PositiveBar } from "@/components/DivergingBar";
 import { AppLink, useRouter } from "@/components/RouterContext";
+import { ShareToolkit } from "@/components/ShareToolkit";
 
 const TIER_LABEL_KEY: Record<TierId, MessageKey> = {
   state: "tierState",
@@ -51,9 +52,6 @@ export function ComparePage({ locale }: ComparePageProps) {
     parsed.rejectedSlugs,
   );
   const [balanceMode, setBalanceMode] = useState<"total" | "perCapita">("total");
-  const [copiedTarget, setCopiedTarget] = useState<"link" | "embed" | null>(
-    null,
-  );
 
   // Sync state when URL search changes externally (e.g., browser back/forward or nav click).
   useEffect(() => {
@@ -115,32 +113,19 @@ export function ComparePage({ locale }: ComparePageProps) {
     setRejectedNotice([]);
   };
 
-  const copyText = async (target: "link" | "embed", value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedTarget(target);
-      window.setTimeout(() => {
-        setCopiedTarget((curr) => (curr === target ? null : curr));
-      }, 2000);
-    } catch {
-      // Fallback for non-secure preview contexts
-      const textarea = document.createElement("textarea");
-      textarea.value = value;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-      setCopiedTarget(target);
-      window.setTimeout(() => {
-        setCopiedTarget((curr) => (curr === target ? null : curr));
-      }, 2000);
-    }
-  };
-
-  const shareUrl = buildAbsoluteCompareUrl(locale, tier, slugs);
-  const embedCode = buildEmbedIframeCode(locale, tier, slugs);
+  const sharePath = buildComparePath(locale, tier, slugs);
+  const embedPath = buildEmbedComparePath(locale, tier, slugs);
+  const shareSummary =
+    tier === "state"
+      ? locale === "fi"
+        ? `Valtion budjettitalous: 2025 toteuma ${formatEur(overview.stateActuals2025.totalSpendingEur, "fi")} (${formatEur(overview.stateActuals2025.fiscalBalanceEur, "fi", { signed: true })}) vs. 2026 talousarvio ${formatEur(overview.stateBudget2026.totalSpendingEur, "fi")}.`
+        : `Finland central state budget: 2025 actuals ${formatEur(overview.stateActuals2025.totalSpendingEur, "en")} (${formatEur(overview.stateActuals2025.fiscalBalanceEur, "en", { signed: true })}) vs 2026 budget ${formatEur(overview.stateBudget2026.totalSpendingEur, "en")}.`
+      : `${getText(tierSummary.name, locale)} (${tierSummary.fiscalYear}): ${selectedJurisdictions
+          .map(
+            (j) =>
+              `${getText(j.shortName, locale)} ${formatPerCapita(j.perCapitaEur, locale)} (${formatEur(j.fiscalBalanceEur, locale, { signed: true })})`,
+          )
+          .join(" · ")}.`;
 
   const maxPerCapita = Math.max(
     tierSummary.medianPerCapitaEur,
@@ -203,54 +188,43 @@ export function ComparePage({ locale }: ComparePageProps) {
   );
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      {/* Header + Journalist Share & Embed actions */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="editorial-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            {t(locale, "compareTitle")}
-          </h1>
-        </div>
+    <div className="fs-shell space-y-6 py-6 sm:py-8">
+      {/* Header + Journalist Share, Embed & Export toolkit */}
+      <div className="space-y-3">
+        <h1 className="fs-display text-2xl sm:text-3xl">
+          {t(locale, "compareTitle")}
+        </h1>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => copyText("link", shareUrl)}
-            className="inline-flex cursor-pointer items-center gap-1.5 border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-finnish-blue hover:text-finnish-blue transition-colors"
-          >
-            {copiedTarget === "link" ? (
-              <Check className="size-3.5 text-surplus" aria-hidden="true" />
-            ) : (
-              <Link2 className="size-3.5" aria-hidden="true" />
-            )}
-            <span>
-              {copiedTarget === "link"
-                ? t(locale, "compareCopied")
-                : t(locale, "compareCopyLink")}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => copyText("embed", embedCode)}
-            className="inline-flex cursor-pointer items-center gap-1.5 border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:border-finnish-blue hover:text-finnish-blue transition-colors"
-          >
-            {copiedTarget === "embed" ? (
-              <Check className="size-3.5 text-surplus" aria-hidden="true" />
-            ) : (
-              <Code2 className="size-3.5" aria-hidden="true" />
-            )}
-            <span>
-              {copiedTarget === "embed"
-                ? t(locale, "compareCopied")
-                : t(locale, "compareCopyEmbed")}
-            </span>
-          </button>
-        </div>
+        <ShareToolkit
+          locale={locale}
+          sharePath={sharePath}
+          embedPath={embedPath}
+          embedTitle={t(locale, "embedTitle")}
+          embedHeight={460}
+          summaryText={shareSummary}
+          csvExport={{
+            filename: `finlandspends-compare-${tier}.csv`,
+            getContent: () => buildCompareCsv(tier, selectedJurisdictions, locale),
+          }}
+          jsonExport={{
+            filename: `finlandspends-compare-${tier}.json`,
+            getContent: () =>
+              `${JSON.stringify(
+                {
+                  tier,
+                  tierSummary,
+                  jurisdictions: selectedJurisdictions,
+                },
+                null,
+                2,
+              )}\n`,
+          }}
+          compact
+        />
       </div>
 
       {/* Presets + Tier Lock Control Card */}
-      <section className="border border-border bg-surface p-4 sm:p-5 space-y-4">
+      <section className="fs-card p-4 sm:p-5 space-y-4">
         {/* One-click Finnish Presets */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-medium text-muted mr-1">
@@ -282,7 +256,7 @@ export function ComparePage({ locale }: ComparePageProps) {
         <div
           role="tablist"
           aria-label={t(locale, "atlasTierLabel")}
-          className="flex flex-wrap gap-x-5 gap-y-1 border-b border-ink/20"
+          className="fs-tab-bar"
         >
           {TIER_ORDER.map((tierId) => {
             const summary = getTierSummary(tierId);
@@ -294,14 +268,16 @@ export function ComparePage({ locale }: ComparePageProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => handleTierChange(tierId)}
-                className={`-mb-px cursor-pointer border-b-2 pb-2 pt-1 text-sm font-medium transition-colors ${
-                  active
-                    ? "border-finnish-blue text-finnish-blue"
-                    : "border-transparent text-muted hover:text-ink"
-                }`}
+                className="fs-tab"
               >
-                {t(locale, TIER_LABEL_KEY[tierId])}{" "}
-                <span className="figures text-xs text-muted">
+                <span>{t(locale, TIER_LABEL_KEY[tierId])}</span>
+                <span
+                  className={`figures rounded-[2px] px-1.5 py-0.5 text-[11px] leading-none ${
+                    active
+                      ? "bg-finnish-blue-light font-semibold text-finnish-blue"
+                      : "bg-paper-subtle text-subtle"
+                  }`}
+                >
                   {summary.entityCount}
                 </span>
               </button>
@@ -384,8 +360,8 @@ export function ComparePage({ locale }: ComparePageProps) {
       {/* State tier special view: 2024 Actuals vs 2025 Actuals vs 2026 Budget */}
       {tier === "state" ? (
         <section className="space-y-6">
-          <div className="border border-border bg-surface p-4 sm:p-6">
-            <h2 className="editorial-heading text-xl font-semibold text-ink">
+          <div className="fs-card p-4 sm:p-6">
+            <h2 className="fs-display text-xl text-ink">
               {t(locale, "compareStateYearsHeading")}
             </h2>
             <p className="mt-1 text-xs text-muted sm:text-sm">
@@ -462,8 +438,8 @@ export function ComparePage({ locale }: ComparePageProps) {
             </div>
           </div>
 
-          <div className="border border-border bg-surface p-4 sm:p-6">
-            <h2 className="editorial-heading text-lg font-semibold text-ink">
+          <div className="fs-card p-4 sm:p-6">
+            <h2 className="fs-display text-lg text-ink">
               {t(locale, "compareBreakdownHeading")}
             </h2>
             <div className="mt-4 overflow-x-auto">
@@ -529,12 +505,12 @@ export function ComparePage({ locale }: ComparePageProps) {
           {/* Visual Bars: Per-capita (zero-anchored + tier median) & Balance (diverging center-zero) */}
           <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Per-capita comparison */}
-            <div className="border border-border bg-surface p-4 sm:p-5">
+            <div className="fs-card p-4 sm:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
-                <h2 className="editorial-heading text-lg font-semibold text-ink">
+                <h2 className="fs-display text-lg text-ink">
                   {t(locale, "comparePerCapitaHeading")}
                 </h2>
-                <span className="inline-flex items-center gap-1 border border-finnish-blue/25 bg-finnish-blue-light px-2 py-0.5 text-xs font-medium text-finnish-blue">
+                <span className="fs-pill fs-pill-blue">
                   <span>{t(locale, "tierMedianLabel")}:</span>
                   <strong className="figures">
                     {formatPerCapita(tierSummary.medianPerCapitaEur, locale)}
@@ -568,31 +544,25 @@ export function ComparePage({ locale }: ComparePageProps) {
             </div>
 
             {/* Fiscal balance diverging center-zero comparison */}
-            <div className="border border-border bg-surface p-4 sm:p-5">
+            <div className="fs-card p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-                <h2 className="editorial-heading text-lg font-semibold text-ink">
+                <h2 className="fs-display text-lg text-ink">
                   {t(locale, "compareBalanceHeading")}
                 </h2>
-                <div className="inline-flex border border-border bg-paper p-0.5 text-xs">
+                <div className="fs-segmented">
                   <button
                     type="button"
+                    aria-pressed={balanceMode === "total"}
                     onClick={() => setBalanceMode("total")}
-                    className={`cursor-pointer px-2 py-0.5 font-medium ${
-                      balanceMode === "total"
-                        ? "bg-finnish-blue text-white"
-                        : "text-muted hover:text-ink"
-                    }`}
+                    className="fs-segmented-btn"
                   >
                     {t(locale, "compareBalanceModeTotal")}
                   </button>
                   <button
                     type="button"
+                    aria-pressed={balanceMode === "perCapita"}
                     onClick={() => setBalanceMode("perCapita")}
-                    className={`cursor-pointer px-2 py-0.5 font-medium ${
-                      balanceMode === "perCapita"
-                        ? "bg-finnish-blue text-white"
-                        : "text-muted hover:text-ink"
-                    }`}
+                    className="fs-segmented-btn"
                   >
                     {t(locale, "compareBalanceModePerCapita")}
                   </button>
@@ -643,8 +613,8 @@ export function ComparePage({ locale }: ComparePageProps) {
           </section>
 
           {/* Side-by-side KPI table */}
-          <section className="border border-border bg-surface p-4 sm:p-5">
-            <h2 className="editorial-heading text-lg font-semibold text-ink">
+          <section className="fs-card p-4 sm:p-5">
+            <h2 className="fs-display text-lg text-ink">
               {t(locale, "compareKpiTableHeading")}
             </h2>
 
@@ -757,9 +727,9 @@ export function ComparePage({ locale }: ComparePageProps) {
           </section>
 
           {/* Category breakdown comparison */}
-          <section className="border border-border bg-surface p-4 sm:p-5">
+          <section className="fs-card p-4 sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="editorial-heading text-lg font-semibold text-ink">
+              <h2 className="fs-display text-lg text-ink">
                 {t(locale, "compareBreakdownHeading")}
               </h2>
               <span className="text-xs text-muted">

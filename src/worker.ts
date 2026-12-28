@@ -7,6 +7,8 @@ import {
   negotiateLocale,
   withResponseHeaders,
 } from "./server/constants";
+import { handleOutliersFeedRequest } from "./server/feeds";
+import { handleMcpHttpRequest } from "./server/mcp";
 import {
   buildPageMeta,
   matchPageRoute,
@@ -85,12 +87,17 @@ export default {
       return new Response(null, { status: 301, headers });
     }
 
-    // 2. Public read-only JSON API (/api/*)
+    // 2. Streamable HTTP Remote MCP Server (/api/mcp) — supports POST, GET, HEAD, OPTIONS
+    if (url.pathname === "/api/mcp" || url.pathname === "/api/mcp/") {
+      return handleMcpHttpRequest(request, upgradeInsecure);
+    }
+
+    // 3. Public read-only JSON API (/api/*)
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
       return handleApiRequest(request, url, upgradeInsecure);
     }
 
-    // 3. Enforce read-only methods on all public web endpoints
+    // 4. Enforce read-only methods on all public web and feed endpoints
     if (method !== "GET" && method !== "HEAD") {
       const headers = new Headers({
         Allow: "GET, HEAD",
@@ -106,7 +113,7 @@ export default {
 
     const isHead = method === "HEAD";
 
-    // 4. Root "/" -> 302 locale redirect (fi if Accept-Language prefers fi, else en)
+    // 5. Root "/" -> 302 locale redirect (fi if Accept-Language prefers fi, else en)
     if (url.pathname === "/") {
       const locale = negotiateLocale(request.headers.get("Accept-Language"));
       const location = `/${locale}${url.search}`;
@@ -122,7 +129,12 @@ export default {
       return new Response(null, { status: 302, headers });
     }
 
-    // 5. SEO & machine-readable endpoints
+    // 6. RSS 2.0 Outliers Feed (/feeds/outliers.xml)
+    if (url.pathname === "/feeds/outliers.xml") {
+      return handleOutliersFeedRequest(url, upgradeInsecure, isHead);
+    }
+
+    // 7. SEO & machine-readable endpoints
     if (url.pathname === "/robots.txt") {
       return textResponse(
         buildRobotsTxt(),
@@ -153,7 +165,7 @@ export default {
       );
     }
 
-    // 6. Static assets (/assets/*, /og/*.png, /favicon.svg, /manifest.webmanifest)
+    // 8. Static assets (/assets/*, /og/*.png, /favicon.svg, /manifest.webmanifest)
     if (isStaticAssetPath(url.pathname)) {
       const assetReq = new Request(url.toString(), { method: "GET" });
       const assetResponse = await env.ASSETS.fetch(assetReq);
@@ -192,7 +204,7 @@ export default {
       });
     }
 
-    // 7. Canonicalize trailing slash on valid HTML routes (e.g. /en/ -> /en)
+    // 9. Canonicalize trailing slash on valid HTML routes (e.g. /en/ -> /en)
     const strippedPath = resolveTrailingSlashRedirect(url.pathname);
     if (strippedPath) {
       const location = isLocalHostname(url.hostname)
@@ -209,9 +221,9 @@ export default {
       return new Response(null, { status: 301, headers });
     }
 
-    // 8. Per-page SSR metadata rewrite (200 for valid routes, true 404 for unknown routes/slugs)
+    // 10. Per-page SSR metadata rewrite (200 for valid routes, true 404 for unknown routes/slugs)
     const routeMatch = matchPageRoute(url.pathname);
-    const meta = buildPageMeta(routeMatch);
+    const meta = buildPageMeta(routeMatch, url.searchParams);
 
     const htmlHeaders = new Headers({
       "Content-Type": "text/html; charset=utf-8",

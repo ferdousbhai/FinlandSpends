@@ -10,6 +10,7 @@ import {
 import { t } from "@/i18n/messages";
 import { BudgetAtlas } from "@/components/BudgetAtlas";
 import { HistoricalChart } from "@/components/HistoricalChart";
+import { HomeFindings } from "@/components/HomeFindings";
 import { StateSankey, type StateYearKey } from "@/components/StateSankey";
 
 interface HomePageProps {
@@ -32,36 +33,31 @@ export function HomePage({ locale }: HomePageProps) {
     activeStateSummary.fiscalBalanceEur >= 0 ? "text-surplus" : "text-deficit";
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="fs-shell space-y-8 py-6 sm:py-8">
       {/* National Overview Header + Compact 4-KPI Strip */}
       <section aria-labelledby="home-title">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
-          <h1
-            id="home-title"
-            className="editorial-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
-          >
+          <h1 id="home-title" className="fs-display text-2xl sm:text-3xl">
             {t(locale, "homeTitle")}
           </h1>
-          <span className="figures text-xs font-medium text-muted">
+          <span className="fs-pill fs-mono-code text-muted">
             {t(locale, "fyPrefix")} {overview.latestActualYear} ·{" "}
             {t(locale, "esaStandard")}
           </span>
         </div>
 
-        <dl className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          <div className="bg-surface p-4">
-            <dt className="text-xs font-medium text-muted">
-              {t(locale, "kpiGeneralGov")}
-            </dt>
-            <dd className="figures mt-1.5 text-2xl font-semibold tracking-tight text-ink">
+        <dl className="fs-kpi-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="fs-kpi">
+            <dt className="fs-kpi-label">{t(locale, "kpiGeneralGov")}</dt>
+            <dd className="fs-kpi-value">
               {formatEur(overview.generalGovConsolidatedSpendingEur, locale)}
             </dd>
-            <dd className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted">
-              <span className="figures">
+            <dd className="fs-kpi-sub flex flex-wrap items-center gap-x-2">
+              <span>
                 {formatPerCapita(overview.generalGovPerCapitaEur, locale)}
               </span>
               <span aria-hidden="true">·</span>
-              <span className={`figures font-medium ${genGovBalanceTone}`}>
+              <span className={`font-semibold ${genGovBalanceTone}`}>
                 {formatPct(overview.generalGovBalancePctGdp, locale, {
                   signed: true,
                 })}{" "}
@@ -70,17 +66,17 @@ export function HomePage({ locale }: HomePageProps) {
             </dd>
           </div>
 
-          <div className="bg-surface p-4">
-            <dt className="text-xs font-medium text-muted">
+          <div className="fs-kpi">
+            <dt className="fs-kpi-label">
               {t(locale, "kpiCentralState")} · {activeStateSummary.fiscalYear}
             </dt>
-            <dd className="figures mt-1.5 text-2xl font-semibold tracking-tight text-finnish-blue">
+            <dd className="fs-kpi-value text-finnish-blue">
               {formatEur(activeStateSummary.totalSpendingEur, locale)}
             </dd>
-            <dd className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+            <dd className="fs-kpi-sub flex flex-wrap items-center gap-x-2">
               <span>{t(locale, "kpiOnBudget")}</span>
               <span aria-hidden="true">·</span>
-              <span className={`figures font-medium ${stateBalanceTone}`}>
+              <span className={`font-semibold ${stateBalanceTone}`}>
                 {formatEur(activeStateSummary.fiscalBalanceEur, locale, {
                   signed: true,
                 })}
@@ -88,30 +84,24 @@ export function HomePage({ locale }: HomePageProps) {
             </dd>
           </div>
 
-          <div className="bg-surface p-4">
-            <dt className="text-xs font-medium text-muted">
-              {t(locale, "kpiEdpDebt")}
-            </dt>
-            <dd className="figures mt-1.5 text-2xl font-semibold tracking-tight text-ink">
+          <div className="fs-kpi">
+            <dt className="fs-kpi-label">{t(locale, "kpiEdpDebt")}</dt>
+            <dd className="fs-kpi-value">
               {formatPct(overview.generalGovEdpDebtPctGdp, locale)}
             </dd>
-            <dd className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+            <dd className="fs-kpi-sub flex flex-wrap items-center gap-x-2">
               <span>{t(locale, "kpiOfGdp")}</span>
               <span aria-hidden="true">·</span>
-              <span className="figures">
-                {formatEur(overview.generalGovEdpDebtEur, locale)}
-              </span>
+              <span>{formatEur(overview.generalGovEdpDebtEur, locale)}</span>
             </dd>
           </div>
 
-          <div className="bg-surface p-4">
-            <dt className="text-xs font-medium text-muted">
-              {t(locale, "kpiPopulation")}
-            </dt>
-            <dd className="figures mt-1.5 text-2xl font-semibold tracking-tight text-ink">
+          <div className="fs-kpi">
+            <dt className="fs-kpi-label">{t(locale, "kpiPopulation")}</dt>
+            <dd className="fs-kpi-value">
               {formatPopulation(overview.population, locale)}
             </dd>
-            <dd className="mt-1 text-xs text-muted">
+            <dd className="fs-kpi-sub">
               31.12.{overview.latestActualYear} · StatFin
             </dd>
           </div>
@@ -125,6 +115,9 @@ export function HomePage({ locale }: HomePageProps) {
         onSelectYear={setStateYear}
         summary={activeStateSummary}
       />
+
+      {/* Scannable 4-Tier Key Fiscal Findings Strip */}
+      <HomeFindings locale={locale} />
 
       {/* 4-Tier Strict-Separated Budget Atlas */}
       <BudgetAtlas locale={locale} />

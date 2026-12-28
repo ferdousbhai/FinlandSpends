@@ -14,29 +14,108 @@ interface MethodologyPageProps {
   locale: Locale;
 }
 
-const API_ENDPOINTS: readonly { path: string; descKey: MessageKey }[] = [
-  { path: "/api/v1/health", descKey: "apiHealthDesc" },
-  { path: "/api/v1/overview", descKey: "apiOverviewDesc" },
-  { path: "/api/v1/tiers", descKey: "apiTiersDesc" },
-  { path: "/api/v1/jurisdictions", descKey: "apiJurisdictionsDesc" },
-  { path: "/api/v1/jurisdictions/:slug", descKey: "apiJurisdictionDetailDesc" },
-  { path: "/api/v1/compare", descKey: "apiCompareDesc" },
-  { path: "/api/v1/sources", descKey: "apiSourcesDesc" },
+const API_ENDPOINTS: readonly {
+  method: "GET" | "POST / GET";
+  path: string;
+  href?: string;
+  descKey: MessageKey;
+}[] = [
+  {
+    method: "GET",
+    path: "/api/v1/health",
+    href: "/api/v1/health",
+    descKey: "apiHealthDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/overview",
+    href: "/api/v1/overview",
+    descKey: "apiOverviewDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tiers",
+    href: "/api/v1/tiers",
+    descKey: "apiTiersDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/jurisdictions",
+    href: "/api/v1/jurisdictions",
+    descKey: "apiJurisdictionsDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/jurisdictions/:slug",
+    href: "/api/v1/jurisdictions/helsinki",
+    descKey: "apiJurisdictionDetailDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/compare",
+    href: "/api/v1/compare?tier=municipality&ids=helsinki,espoo,tampere",
+    descKey: "apiCompareDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/anomalies",
+    href: "/api/v1/anomalies",
+    descKey: "apiAnomaliesDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/briefing",
+    href: "/api/v1/briefing",
+    descKey: "apiBriefingDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/search",
+    href: "/api/v1/search?q=helsinki",
+    descKey: "apiSearchDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/tax",
+    href: "/api/v1/tax?income=48000&municipality=helsinki",
+    descKey: "apiTaxDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/sources",
+    href: "/api/v1/sources",
+    descKey: "apiSourcesDesc",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/openapi.json",
+    href: "/api/v1/openapi.json",
+    descKey: "apiOpenApiDesc",
+  },
+  {
+    method: "GET",
+    path: "/feeds/outliers.xml",
+    href: "/feeds/outliers.xml",
+    descKey: "apiRssDesc",
+  },
+  {
+    method: "POST / GET",
+    path: "/api/mcp",
+    href: "/api/mcp",
+    descKey: "apiMcpDesc",
+  },
 ];
 
 export function MethodologyPage({ locale }: MethodologyPageProps) {
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
-      <h1 className="editorial-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+    <div className="fs-shell space-y-8 py-6 sm:py-8">
+      <h1 className="fs-display text-2xl sm:text-3xl">
         {t(locale, "methodologyTitle")}
       </h1>
 
       {/* 4 strictly separated tiers */}
       <section aria-labelledby="meth-tiers-heading" className="space-y-4">
-        <h2
-          id="meth-tiers-heading"
-          className="editorial-heading text-xl font-semibold text-ink"
-        >
+        <h2 id="meth-tiers-heading" className="fs-display text-xl">
           {t(locale, "methodologyTiersHeading")}
         </h2>
 
@@ -46,13 +125,13 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
             return (
               <article
                 key={tier.tier}
-                className="border border-border bg-surface p-4 sm:p-5 space-y-2.5"
+                className="fs-card space-y-2.5 p-4 sm:p-5"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-semibold text-ink">
                     {getText(tier.name, locale)}
                   </h3>
-                  <span className="figures text-xs font-medium text-finnish-blue">
+                  <span className="fs-mono-code font-medium text-finnish-blue">
                     {tier.esaSectorCode} · {tier.entityCount}{" "}
                     {tier.entityCount === 1
                       ? t(locale, "tierEntity")
@@ -82,7 +161,7 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
                   {getText(tier.accountingNote, locale)}
                 </p>
                 {tier.discontinuityNote && (
-                  <p className="border-l-2 border-deficit bg-paper px-3 py-1.5 text-xs leading-5 text-ink">
+                  <p className="fs-callout fs-callout-deficit text-xs">
                     {getText(tier.discontinuityNote, locale)}
                   </p>
                 )}
@@ -95,12 +174,9 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
       {/* 2023 Sote reform, 2025 TE reform & Helsinki HVA90 */}
       <section
         aria-labelledby="meth-reforms-heading"
-        className="border border-border bg-surface p-4 sm:p-6 space-y-3"
+        className="fs-card space-y-3 p-4 sm:p-6"
       >
-        <h2
-          id="meth-reforms-heading"
-          className="editorial-heading text-xl font-semibold text-ink"
-        >
+        <h2 id="meth-reforms-heading" className="fs-display text-xl">
           {t(locale, "methodologyReformsHeading")}
         </h2>
         <div className="max-w-3xl space-y-2.5 text-sm leading-6 text-ink">
@@ -110,22 +186,33 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
         </div>
       </section>
 
+      {/* 2025 Finlex Taxpayer Receipt Statutes */}
+      <section
+        aria-labelledby="meth-tax-heading"
+        className="fs-card space-y-3 p-4 sm:p-6"
+      >
+        <h2 id="meth-tax-heading" className="fs-display text-xl">
+          {t(locale, "methodologyTaxHeading")}
+        </h2>
+        <div className="max-w-3xl space-y-2.5 text-sm leading-6 text-ink">
+          <p>{t(locale, "methodologyTaxBody1")}</p>
+          <p>{t(locale, "methodologyTaxBody2")}</p>
+        </div>
+      </section>
+
       {/* Official Provenance Table */}
       <section
         aria-labelledby="meth-sources-heading"
-        className="border border-border bg-surface p-4 sm:p-6"
+        className="fs-card p-4 sm:p-6"
       >
-        <h2
-          id="meth-sources-heading"
-          className="editorial-heading text-xl font-semibold text-ink"
-        >
+        <h2 id="meth-sources-heading" className="fs-display text-xl">
           {t(locale, "methodologySourcesHeading")} ({sources.length})
         </h2>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[680px] border-collapse text-xs sm:text-sm">
+          <table className="fs-table min-w-[680px] text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-ink/25 text-xs font-medium text-muted">
+              <tr>
                 <th scope="col" className="py-2 pr-3 text-left font-medium">
                   {t(locale, "colAgency")}
                 </th>
@@ -140,10 +227,10 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {sources.map((src) => (
                 <tr key={src.id} className="align-top">
-                  <td className="py-2.5 pr-3 font-medium text-ink whitespace-nowrap">
+                  <td className="py-2.5 pr-3 font-medium whitespace-nowrap text-ink">
                     {getText(src.agency, locale)}
                   </td>
                   <td className="py-2.5 px-3">
@@ -159,11 +246,11 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
                         aria-hidden="true"
                       />
                     </a>
-                    <div className="mt-0.5 font-mono text-[11px] text-muted">
+                    <div className="fs-mono-code mt-0.5 text-muted">
                       {src.tableOrEndpoint}
                     </div>
                   </td>
-                  <td className="figures py-2.5 px-3 text-muted whitespace-nowrap">
+                  <td className="figures py-2.5 px-3 whitespace-nowrap text-muted">
                     {src.fiscalYears.length > 2
                       ? `${src.fiscalYears[0]}–${src.fiscalYears[src.fiscalYears.length - 1]}`
                       : src.fiscalYears.join(", ")}
@@ -178,16 +265,13 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
         </div>
       </section>
 
-      {/* Public JSON API summary */}
+      {/* Public JSON API, RSS & Remote MCP summary */}
       <section
         aria-labelledby="meth-api-heading"
-        className="border border-border bg-surface p-4 sm:p-6"
+        className="fs-card p-4 sm:p-6"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2
-            id="meth-api-heading"
-            className="editorial-heading text-xl font-semibold text-ink"
-          >
+          <h2 id="meth-api-heading" className="fs-display text-xl">
             {t(locale, "methodologyApiHeading")}
           </h2>
           <span className="text-xs text-muted">
@@ -196,9 +280,9 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
         </div>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[540px] border-collapse text-xs sm:text-sm">
+          <table className="fs-table min-w-[560px] text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-ink/25 text-xs font-medium text-muted">
+              <tr>
                 <th scope="col" className="py-2 pr-3 text-left font-medium">
                   {t(locale, "colEndpoint")}
                 </th>
@@ -207,11 +291,19 @@ export function MethodologyPage({ locale }: MethodologyPageProps) {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {API_ENDPOINTS.map((ep) => (
                 <tr key={ep.path}>
-                  <td className="py-2 pr-3 font-mono text-xs text-finnish-blue whitespace-nowrap">
-                    GET {ep.path}
+                  <td className="py-2 pr-3 font-mono text-xs whitespace-nowrap text-finnish-blue">
+                    {ep.href ? (
+                      <a href={ep.href} className="hover:underline">
+                        {ep.method} {ep.path}
+                      </a>
+                    ) : (
+                      <span>
+                        {ep.method} {ep.path}
+                      </span>
+                    )}
                   </td>
                   <td className="py-2 pl-3 text-muted">
                     {t(locale, ep.descKey)}

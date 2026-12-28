@@ -9,12 +9,14 @@ import {
 interface RouterContextValue {
   pathname: string;
   search: string;
+  hash: string;
   navigate: (to: string, options?: { replace?: boolean }) => void;
 }
 
 const RouterContext = createContext<RouterContextValue>({
   pathname: "/en",
   search: "",
+  hash: "",
   navigate: () => {},
 });
 

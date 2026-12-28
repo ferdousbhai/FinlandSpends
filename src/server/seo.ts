@@ -9,16 +9,10 @@ import {
   overview,
   sources,
 } from "@/data";
-import { CANONICAL_ORIGIN } from "./constants";
-
-function escapeXml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
-}
+import { ALL_OUTLIERS } from "@/data/outliers";
+import { SEARCH_INDEX_STATS } from "@/data/search";
+import { TAX_RATES_2025 } from "@/data/tax";
+import { CANONICAL_ORIGIN, escapeXml } from "./constants";
 
 export function buildRobotsTxt(): string {
   return [
@@ -43,7 +37,10 @@ export function buildSitemapXml(): string {
 
   const baseRoutes: SitemapEntry[] = [
     { pathSuffix: "", priority: "1.0", changefreq: "monthly" },
+    { pathSuffix: "/leads", priority: "0.9", changefreq: "monthly" },
     { pathSuffix: "/compare", priority: "0.8", changefreq: "monthly" },
+    { pathSuffix: "/tax", priority: "0.8", changefreq: "monthly" },
+    { pathSuffix: "/search", priority: "0.7", changefreq: "monthly" },
     { pathSuffix: "/methodology", priority: "0.7", changefreq: "monthly" },
   ];
 
@@ -100,7 +97,7 @@ export function buildLlmsTxt(): string {
   return [
     "# Finland Spends",
     "",
-    `> Bilingual (EN/FI) public-spending explorer for Finland built from official FY ${overview.latestActualYear} actuals and FY ${overview.latestBudgetYear} State budget datasets (${CANONICAL_ORIGIN}).`,
+    `> Bilingual (EN/FI) public-spending explorer for Finland built from official FY ${overview.latestActualYear} actuals, FY ${overview.latestBudgetYear} State budget, and 2025 Finlex tax statute datasets (${CANONICAL_ORIGIN}).`,
     "",
     "## Headline National Figures (FY 2025 Official Actuals)",
     `- Population: ${formatPopulation(overview.population, "en")}`,
@@ -115,19 +112,33 @@ export function buildLlmsTxt(): string {
     "",
     "## Web Pages (EN & FI)",
     `- Home: ${CANONICAL_ORIGIN}/en | ${CANONICAL_ORIGIN}/fi`,
+    `- Fiscal Outliers (${ALL_OUTLIERS.length} same-tier leads): ${CANONICAL_ORIGIN}/en/leads | ${CANONICAL_ORIGIN}/fi/leads`,
     `- Peer Compare (same-tier only): ${CANONICAL_ORIGIN}/en/compare | ${CANONICAL_ORIGIN}/fi/compare`,
+    `- Finnish Taxpayer Receipt (${TAX_RATES_2025.municipalities.length} municipal rates): ${CANONICAL_ORIGIN}/en/tax | ${CANONICAL_ORIGIN}/fi/tax`,
+    `- Bilingual Search (${SEARCH_INDEX_STATS.total} items): ${CANONICAL_ORIGIN}/en/search | ${CANONICAL_ORIGIN}/fi/search`,
     `- Methodology & Sources: ${CANONICAL_ORIGIN}/en/methodology | ${CANONICAL_ORIGIN}/fi/methodology`,
-    `- Jurisdiction Detail (61 entities): ${CANONICAL_ORIGIN}/en/budget/{slug} | ${CANONICAL_ORIGIN}/fi/budget/{slug}`,
-    `- Sitemap: ${CANONICAL_ORIGIN}/sitemap.xml`,
+    `- Jurisdiction Detail (${ALL_JURISDICTIONS.length} entities): ${CANONICAL_ORIGIN}/en/budget/{slug} | ${CANONICAL_ORIGIN}/fi/budget/{slug}`,
+    `- Embeddable Cards (noindex): ${CANONICAL_ORIGIN}/en/embed/{compare,outlier,budget}`,
+    `- Sitemap (134 canonical URLs): ${CANONICAL_ORIGIN}/sitemap.xml`,
     "",
-    "## Public Read-Only JSON API",
+    "## Public Read-Only JSON API & Feeds",
+    `- OpenAPI 3.1.0 Spec: ${CANONICAL_ORIGIN}/api/v1/openapi.json`,
     `- Health: ${CANONICAL_ORIGIN}/api/v1/health`,
     `- National Overview: ${CANONICAL_ORIGIN}/api/v1/overview`,
+    `- Executive Fiscal Briefing: ${CANONICAL_ORIGIN}/api/v1/briefing`,
     `- Tier Summaries: ${CANONICAL_ORIGIN}/api/v1/tiers`,
     `- Jurisdictions (optional ?tier=state|county|municipality|social_security): ${CANONICAL_ORIGIN}/api/v1/jurisdictions`,
     `- Single Jurisdiction: ${CANONICAL_ORIGIN}/api/v1/jurisdictions/{slug} (e.g. pirkanmaa, helsinki, finland)`,
     `- Same-Tier Compare: ${CANONICAL_ORIGIN}/api/v1/compare?tier=county&ids=pirkanmaa,southwest-finland,north-ostrobothnia`,
-    `- Official Sources: ${CANONICAL_ORIGIN}/api/v1/sources`,
+    `- Fiscal Outliers (optional ?tier=&severity=&kind=): ${CANONICAL_ORIGIN}/api/v1/anomalies`,
+    `- Bilingual Spending Search (?q=&tier=&kind=&limit=): ${CANONICAL_ORIGIN}/api/v1/search?q=helsinki`,
+    `- 2025 Finnish Taxpayer Receipt (?income=50000&municipality=tampere&ageGroup=under53): ${CANONICAL_ORIGIN}/api/v1/tax`,
+    `- Official Sources (${sources.length} verified citations): ${CANONICAL_ORIGIN}/api/v1/sources`,
+    `- RSS 2.0 Outliers Feed (?lang=en|fi): ${CANONICAL_ORIGIN}/feeds/outliers.xml`,
+    "",
+    "## Remote MCP Server (Streamable HTTP JSON-RPC 2.0)",
+    `- Endpoint (GET server card / POST JSON-RPC 2.0 / OPTIONS CORS): ${CANONICAL_ORIGIN}/api/mcp`,
+    "- Read-only tools: `get_finland_overview`, `list_jurisdictions`, `get_jurisdiction_budget`, `compare_peers`, `list_fiscal_outliers`, `calculate_finnish_tax_receipt`, `search_finland_spending`.",
     "",
     "## Official Data Sources",
     ...sourceLines,

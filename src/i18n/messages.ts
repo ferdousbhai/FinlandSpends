@@ -3,15 +3,22 @@ import type { Locale } from "@/data";
 export const MESSAGES_EN = {
   siteName: "Finland Spends",
 
-  // Navigation
+  // Navigation & Footer
   navAtlas: "Atlas",
+  navOutliers: "Outliers",
   navCompare: "Compare",
+  navTax: "Tax",
+  navSearch: "Search",
   navMethodology: "Methodology",
   navSkipToContent: "Skip to content",
   navMainLabel: "Main navigation",
   navLanguageLabel: "Switch language",
   footerAttribution:
-    "Data from Statistics Finland (StatFin) and State Treasury (Valtiokonttori).",
+    "Statistics Finland (StatFin) · State Treasury (Valtiokonttori) · Finlex",
+  footerRss: "RSS",
+  footerOpenApi: "OpenAPI",
+  footerMcp: "MCP",
+  footerGitHub: "GitHub",
 
   // Home KPI strip
   homeTitle: "Finland's public spending",
@@ -33,6 +40,13 @@ export const MESSAGES_EN = {
   kpiAnnualMargin: "Annual margin",
   kpiGrossDebt: "Gross debt",
   kpiOfRevenue: "of revenue",
+
+  // Home Key Fiscal Findings strip
+  findingsHeading: "Key fiscal findings",
+  findingsViewAll: "All outliers",
+  findingsOpenOutlier: "Inspect finding",
+  findingsComparePeers: "Compare peers",
+  findingsVsPeerMedian: "vs tier median",
 
   // State year selector & Sankey
   sankeyHeading: "Central state budget flow",
@@ -95,6 +109,106 @@ export const MESSAGES_EN = {
   historyBalancePctGdp: "General gov balance (% GDP)",
   historyZeroAnchoredNote: "Y-axis anchored at €0B.",
 
+  // Share & Export Toolkit
+  shareCopyLink: "Copy link",
+  shareCopySummary: "Copy summary",
+  shareEmbed: "Embed",
+  shareCopied: "Copied",
+  shareEmbedLabel: "HTML iframe embed",
+  shareOpenPreview: "Open preview",
+  shareCopyCode: "Copy code",
+  downloadCsv: "CSV",
+  downloadJson: "JSON",
+
+  // Fiscal Outliers / Leads Workbench
+  leadsTitle: "Fiscal outliers",
+  leadsTierAll: "All by tier",
+  leadsSeverityLabel: "Severity",
+  leadsSeverityAll: "All severities",
+  leadsSeverityHigh: "High",
+  leadsSeverityMedium: "Medium",
+  leadsSeverityLow: "Low",
+  leadsKindLabel: "Category",
+  leadsKindAll: "All categories",
+  leadsResetFilters: "Reset filters",
+  leadsNoMatches: "No outliers match these filters.",
+  leadsPeerDistribution: "Same-tier €/person distribution",
+  leadsDistMin: "Min",
+  leadsDistQ1: "Q1",
+  leadsDistMedian: "Median",
+  leadsDistQ3: "Q3",
+  leadsDistMax: "Max",
+  leadsDistIqr: "IQR",
+  leadsRssFeed: "RSS feed",
+  leadsViewBudget: "Open budget",
+  leadsComparePeers: "Compare peers",
+  leadsSources: "Sources",
+  leadsOfTotal: "of",
+  leadsPeerMedianLabel: "Peer median",
+  leadsBaseline2020Label: "2020 baseline",
+  leadsBaseline2022Label: "2022 baseline",
+  leadsNoCrossTierNote: "Medians and peer comparisons stay strictly within each government tier.",
+
+  // Finnish Taxpayer Receipt
+  taxTitle: "Finnish taxpayer receipt",
+  taxGrossIncome: "Gross annual income",
+  taxMunicipality: "Municipality (2025 rate)",
+  taxAgeGroup: "Age bracket",
+  taxAgeUnder53: "<53",
+  taxAge53To62: "53–62",
+  taxAge63To64: "63–64",
+  taxAge65Plus: "65+",
+  taxIncludeVat: "Include estimated VAT (25.5% / 14% / 10%)",
+  taxIncludeChurch: "Include Ev.-Lut. church tax",
+  taxPresetMedian: "median",
+  taxTotalTaxes: "Total taxes & contributions",
+  taxDirectLabel: "Direct",
+  taxVatLabel: "Est. VAT",
+  taxEffectiveRate: "Effective direct rate",
+  taxEffectiveWithVat: "incl. VAT",
+  taxMarginalRate: "Marginal rate",
+  taxNextHundredNote: "on next €100 earned",
+  taxTakeHome: "Net take-home pay",
+  taxPerMonth: "/month",
+  taxBreakdownMix: "Tax & contribution mix",
+  taxWhereEurosGo: "Where your euros go",
+  taxStateSection: "Central State",
+  taxCountySection: "Wellbeing Services County",
+  taxCountyStateFundedBadge: "State-funded",
+  taxMunicipalitySection: "Municipality",
+  taxSocialSection: "Social Security Funds",
+  taxStateIncomeTax: "State income tax",
+  taxYleTax: "Yle tax",
+  taxEstimatedVat: "Estimated VAT",
+  taxMunicipalTax: "Municipal tax",
+  taxChurchTax: "Church tax",
+  taxDeductionsHeading: "2025 statutory deductions & taxable bases",
+  taxWorkDeduction: "Wage deduction (TVL 95 §)",
+  taxMandatorySocial: "Deductible social contributions",
+  taxBasicDeduction: "Municipal basic deduction (TVL 106 §)",
+  taxEarnedIncomeCredit: "Earned income credit (TVL 125 §)",
+  taxStateTaxable: "State taxable income",
+  taxMunicipalTaxable: "Municipal taxable income",
+  taxSourcesHeading: "Official 2025 Finlex & StatFin tax sources",
+  taxOpenJurisdiction: "Open full budget",
+
+  // Unified Search
+  searchTitle: "Search Finnish spending",
+  searchPlaceholder: "Search municipalities, counties, ministries, COFOG, or outliers...",
+  searchAllKinds: "All",
+  searchKindJurisdiction: "Jurisdictions",
+  searchKindMinistry: "Ministries",
+  searchKindCofog: "COFOG",
+  searchKindCategory: "Service categories",
+  searchKindOutlier: "Outliers",
+  searchAllTiers: "All tiers",
+  searchResultsLabel: "results",
+  searchNoMatches: "No spending records match this query.",
+  searchReset: "Reset search",
+  searchTryExamples: "Try:",
+  searchOpenItem: "Open",
+  searchComparePeers: "Compare",
+
   // Compare page
   compareTitle: "Peer comparison",
   comparePresetsLabel: "Presets",
@@ -149,9 +263,15 @@ export const MESSAGES_EN = {
   subOperatingIncome: "Operating income",
   subDepreciations: "Depreciation & amortization",
 
-  // Embed page
+  // Embed pages
   embedAttribution: "Explore on Finland Spends",
   embedTitle: "Finland Spends comparison",
+  embedOutlierTitle: "Finland Spends fiscal outlier",
+  embedBudgetTitle: "Finland Spends budget summary",
+  embedTopCategories: "Top spending categories",
+  embedPeerRank: "Same-tier rank",
+  embedOutlierNotFound: "Outlier not found.",
+  embedBudgetNotFound: "Jurisdiction not found.",
 
   // Methodology page
   methodologyTitle: "Methodology & official sources",
@@ -163,10 +283,15 @@ export const MESSAGES_EN = {
     "The City of Helsinki remained outside the county structure and reports its social, health, and rescue division separately (HVA90, €3.07B). Keeping HVA90 in Tier 2 ensures Helsinki's standalone municipal budget (€4,704/person) compares directly with Espoo, Tampere, and Vantaa.",
   methodologyReformBody3:
     "On 1 January 2025, public employment services (TE) transferred from the central state to municipalities. Autonomous Åland (HVA91) operates outside the mainland county financing model.",
+  methodologyTaxHeading: "2025 Finnish taxpayer receipt statutes",
+  methodologyTaxBody1:
+    "Direct taxes use enacted 2025 Finlex statutes: progressive State income tax brackets (701/2024), all 35 municipal tax rates (648/2024), wage deduction, municipal basic deduction, and earned income credit (702/2024), Kela medical care and daily allowance contributions (694/2024), employee unemployment insurance (751/2024), Yle broadcasting tax (920/2024), and statutory employee TyEL rates (ETK/STM).",
+  methodologyTaxBody2:
+    "Wellbeing services counties have no local taxing power and receive formula transfers from the central State (roughly 29% of State on-budget spending). County allocations are shown as a clearly labelled subset of your State tax total and are never double-counted.",
   methodologySourcesHeading: "Official data sources",
-  methodologyApiHeading: "Public JSON API",
+  methodologyApiHeading: "Public JSON API, RSS feed & Remote MCP",
   methodologyApiNote:
-    "Read-only JSON endpoints (GET / HEAD) with CORS enabled and 1-hour public cache.",
+    "Read-only JSON endpoints (GET / HEAD) with CORS enabled and 1-hour public cache; Streamable HTTP MCP at /api/mcp.",
   colAgency: "Agency",
   colDataset: "Dataset & table",
   colYears: "Years",
@@ -179,7 +304,14 @@ export const MESSAGES_EN = {
   apiJurisdictionsDesc: "Jurisdiction list, optionally filtered by ?tier=state|county|municipality|social_security",
   apiJurisdictionDetailDesc: "Single jurisdiction budget, same-tier peer rank, and official sources",
   apiCompareDesc: "Strictly same-tier comparison (?tier=<tier>&ids=<slug1,slug2>); rejects cross-tier slugs (400)",
+  apiAnomaliesDesc: "All 37 same-tier fiscal outliers, filterable by ?tier=, ?severity=, and ?kind=",
+  apiBriefingDesc: "Executive snapshot: national overview, State 2025/2026 totals, per-tier medians, and top findings",
+  apiSearchDesc: "Bilingual EN/FI search (?q=&tier=&kind=&limit=) across 139 spending records",
+  apiTaxDesc: "2025 Finnish taxpayer receipt (?income=&municipality=&ageGroup=) from Finlex statutes",
   apiSourcesDesc: "Complete official source registry with URLs and retrieval timestamps",
+  apiOpenApiDesc: "OpenAPI 3.1.0 machine-readable specification for all endpoints",
+  apiRssDesc: "RSS 2.0 XML feed of all 37 fiscal outliers (?lang=en|fi)",
+  apiMcpDesc: "Streamable HTTP Remote MCP server (JSON-RPC 2.0, 7 read-only tools; GET returns capabilities card)",
 
   // 404 page
   notFoundCode: "404",
@@ -189,8 +321,13 @@ export const MESSAGES_EN = {
 
   // Document titles
   docTitleHome: "Finland Spends · Finnish Public Spending Atlas",
+  docTitleLeads: "Fiscal Outliers · Finland Spends",
+  docTitleTax: "Finnish Taxpayer Receipt (2025) · Finland Spends",
+  docTitleSearch: "Search Finnish Spending · Finland Spends",
   docTitleCompare: "Compare Finnish Budgets · Finland Spends",
   docTitleMethodology: "Methodology & Sources · Finland Spends",
+  docTitleEmbedOutlier: "Fiscal Outlier Embed · Finland Spends",
+  docTitleEmbedBudget: "Budget Summary Embed · Finland Spends",
   docTitleNotFound: "Page Not Found · Finland Spends",
 } as const;
 
@@ -199,15 +336,22 @@ export type MessageKey = keyof typeof MESSAGES_EN;
 export const MESSAGES_FI: Record<MessageKey, string> = {
   siteName: "Suomi kuluttaa",
 
-  // Navigation
+  // Navigation & Footer
   navAtlas: "Talousatlas",
+  navOutliers: "Poikkeamat",
   navCompare: "Vertaile",
+  navTax: "Verokuitti",
+  navSearch: "Haku",
   navMethodology: "Menetelmät",
   navSkipToContent: "Siirry sisältöön",
   navMainLabel: "Päävalikko",
   navLanguageLabel: "Vaihda kieli",
   footerAttribution:
-    "Lähde: Tilastokeskus (StatFin) ja Valtiokonttori (Tutkihallintoa.fi).",
+    "Tilastokeskus (StatFin) · Valtiokonttori (Tutkihallintoa.fi) · Finlex",
+  footerRss: "RSS",
+  footerOpenApi: "OpenAPI",
+  footerMcp: "MCP",
+  footerGitHub: "GitHub",
 
   // Home KPI strip
   homeTitle: "Suomen julkiset menot",
@@ -229,6 +373,13 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   kpiAnnualMargin: "Vuosikate",
   kpiGrossDebt: "Bruttovelka",
   kpiOfRevenue: "tuloista",
+
+  // Home Key Fiscal Findings strip
+  findingsHeading: "Keskeiset poikkeamat",
+  findingsViewAll: "Kaikki poikkeamat",
+  findingsOpenOutlier: "Avaa poikkeama",
+  findingsComparePeers: "Vertaile verrokkeihin",
+  findingsVsPeerMedian: "tason mediaani",
 
   // State year selector & Sankey
   sankeyHeading: "Valtion talousarvion rahavirrat",
@@ -293,6 +444,106 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   historyBalancePctGdp: "Julkisyhteisöjen jäämä (% BKT)",
   historyZeroAnchoredNote: "Y-akseli alkaa nollasta (0 mrd. €).",
 
+  // Share & Export Toolkit
+  shareCopyLink: "Kopioi linkki",
+  shareCopySummary: "Kopioi tiivistelmä",
+  shareEmbed: "Upota",
+  shareCopied: "Kopioitu",
+  shareEmbedLabel: "HTML iframe -upotus",
+  shareOpenPreview: "Esikatsele",
+  shareCopyCode: "Kopioi koodi",
+  downloadCsv: "CSV",
+  downloadJson: "JSON",
+
+  // Fiscal Outliers / Leads Workbench
+  leadsTitle: "Talouspoikkeamat",
+  leadsTierAll: "Kaikki tasoittain",
+  leadsSeverityLabel: "Vakavuus",
+  leadsSeverityAll: "Kaikki vakavuudet",
+  leadsSeverityHigh: "Korkea",
+  leadsSeverityMedium: "Keskitaso",
+  leadsSeverityLow: "Matala",
+  leadsKindLabel: "Tyyppi",
+  leadsKindAll: "Kaikki tyypit",
+  leadsResetFilters: "Tyhjennä suodattimet",
+  leadsNoMatches: "Suodattimilla ei löytynyt poikkeamia.",
+  leadsPeerDistribution: "Saman hallintotason €/as.-jakauma",
+  leadsDistMin: "Min",
+  leadsDistQ1: "Q1",
+  leadsDistMedian: "Mediaani",
+  leadsDistQ3: "Q3",
+  leadsDistMax: "Max",
+  leadsDistIqr: "IQR",
+  leadsRssFeed: "RSS-syöte",
+  leadsViewBudget: "Avaa budjetti",
+  leadsComparePeers: "Vertaile verrokkeihin",
+  leadsSources: "Lähteet",
+  leadsOfTotal: "/",
+  leadsPeerMedianLabel: "Verrokkimediaani",
+  leadsBaseline2020Label: "Vuoden 2020 taso",
+  leadsBaseline2022Label: "Vuoden 2022 taso",
+  leadsNoCrossTierNote: "Mediaanit ja verrokkivertailut pidetään erillään kunkin hallintotason sisällä.",
+
+  // Finnish Taxpayer Receipt
+  taxTitle: "Verokuitti 2025",
+  taxGrossIncome: "Vuositulot (brutto)",
+  taxMunicipality: "Kotikunta (2025 kunnallisvero)",
+  taxAgeGroup: "Ikäryhmä",
+  taxAgeUnder53: "<53",
+  taxAge53To62: "53–62",
+  taxAge63To64: "63–64",
+  taxAge65Plus: "65+",
+  taxIncludeVat: "Sisällytä arvioitu ALV (25,5 % / 14 % / 10 %)",
+  taxIncludeChurch: "Sisällytä ev.-lut. kirkollisvero",
+  taxPresetMedian: "mediaani",
+  taxTotalTaxes: "Verot ja maksut yhteensä",
+  taxDirectLabel: "Välittömät",
+  taxVatLabel: "Arv. ALV",
+  taxEffectiveRate: "Välittömien verojen aste",
+  taxEffectiveWithVat: "sis. ALV",
+  taxMarginalRate: "Marginaalivero",
+  taxNextHundredNote: "seuraavasta 100 €:sta",
+  taxTakeHome: "Käteen jäävä tulo",
+  taxPerMonth: "/kk",
+  taxBreakdownMix: "Verojen ja maksujen jakauma",
+  taxWhereEurosGo: "Mihin veroeurosi menevät",
+  taxStateSection: "Valtio",
+  taxCountySection: "Hyvinvointialue",
+  taxCountyStateFundedBadge: "Valtion rahoittama",
+  taxMunicipalitySection: "Kotikunta",
+  taxSocialSection: "Sosiaaliturvarahastot",
+  taxStateIncomeTax: "Valtion tulovero",
+  taxYleTax: "Yle-vero",
+  taxEstimatedVat: "Arvioitu ALV",
+  taxMunicipalTax: "Kunnallisvero",
+  taxChurchTax: "Kirkollisvero",
+  taxDeductionsHeading: "Vuoden 2025 lakisääteiset vähennykset ja veropohjat",
+  taxWorkDeduction: "Tulonhankkimisvähennys (TVL 95 §)",
+  taxMandatorySocial: "Vähennettävät sosiaalivakuutusmaksut",
+  taxBasicDeduction: "Kunnallisverotuksen perusvähennys (TVL 106 §)",
+  taxEarnedIncomeCredit: "Työtulovähennys (TVL 125 §)",
+  taxStateTaxable: "Valtion verotettava tulo",
+  taxMunicipalTaxable: "Kunnan verotettava tulo",
+  taxSourcesHeading: "Viralliset vuoden 2025 Finlex- ja StatFin-verolähteet",
+  taxOpenJurisdiction: "Avaa koko budjetti",
+
+  // Unified Search
+  searchTitle: "Hae Suomen julkisia menoja",
+  searchPlaceholder: "Hae kuntia, hyvinvointialueita, ministeriöitä, COFOG-luokkia tai poikkeamia...",
+  searchAllKinds: "Kaikki",
+  searchKindJurisdiction: "Julkisyhteisöt",
+  searchKindMinistry: "Hallinnonalat",
+  searchKindCofog: "COFOG",
+  searchKindCategory: "Palveluluokat",
+  searchKindOutlier: "Poikkeamat",
+  searchAllTiers: "Kaikki tasot",
+  searchResultsLabel: "osumaa",
+  searchNoMatches: "Haulla ei löytynyt julkisen talouden kohteita.",
+  searchReset: "Tyhjennä haku",
+  searchTryExamples: "Kokeile:",
+  searchOpenItem: "Avaa",
+  searchComparePeers: "Vertaile",
+
   // Compare page
   compareTitle: "Vertaile julkisyhteisöjä",
   comparePresetsLabel: "Pikavalinnat",
@@ -347,9 +598,15 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   subOperatingIncome: "Toimintatuotot",
   subDepreciations: "Poistot ja arvonalentumiset",
 
-  // Embed page
+  // Embed pages
   embedAttribution: "Avaa Suomi kuluttaa -palvelussa",
   embedTitle: "Suomi kuluttaa -vertailu",
+  embedOutlierTitle: "Suomi kuluttaa -talouspoikkeama",
+  embedBudgetTitle: "Suomi kuluttaa -budjettiyhteenveto",
+  embedTopCategories: "Suurimmat menoluokat",
+  embedPeerRank: "Sijoitus tasolla",
+  embedOutlierNotFound: "Poikkeamaa ei löytynyt.",
+  embedBudgetNotFound: "Julkisyhteisöä ei löytynyt.",
 
   // Methodology page
   methodologyTitle: "Menetelmät ja viralliset lähteet",
@@ -362,10 +619,15 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
     "Helsingin kaupunki ei kuulu hyvinvointialueeseen vaan raportoi sosiaali-, terveys- ja pelastustoimialansa erillisenä (HVA90, 3,07 mrd. €). Kun HVA90 pidetään tasolla 2, Helsingin peruskunnan menot (4 704 €/as.) ovat suoraan vertailukelpoisia Espooseen, Tampereeseen ja Vantaaseen.",
   methodologyReformBody3:
     "1.1.2025 julkiset työvoimapalvelut (TE) siirtyivät valtiolta kunnille. Itsehallinnollinen Ahvenanmaa (HVA91) toimii Manner-Suomen hyvinvointialuerahoituksen ulkopuolella.",
+  methodologyTaxHeading: "Vuoden 2025 verokuitin säädökset",
+  methodologyTaxBody1:
+    "Välittömät verot lasketaan voimassa olevista vuoden 2025 Finlex-säädöksistä: valtion progressiivinen tuloveroasteikko (701/2024), kaikkien 35 kunnan veroprosentit (648/2024), tulonhankkimis-, perus- ja työtulovähennys (702/2024), Kelan sairaanhoito- ja päivärahamaksu (694/2024), palkansaajan työttömyysvakuutusmaksu (751/2024), Yle-vero (920/2024) sekä lakisääteinen TyEL-maksu (ETK/STM).",
+  methodologyTaxBody2:
+    "Hyvinvointialueilla ei ole verotusoikeutta, vaan ne rahoitetaan valtion laskennallisella rahoituksella (noin 29 % valtion budjettimenoista). Hyvinvointialueen osuus esitetään selkeästi merkittynä valtion veron alaosana ilman kaksinkertaista laskentaa.",
   methodologySourcesHeading: "Viralliset tietolähteet",
-  methodologyApiHeading: "Avoin JSON-rajapinta",
+  methodologyApiHeading: "Avoin JSON-rajapinta, RSS-syöte ja MCP-palvelin",
   methodologyApiNote:
-    "Vain luku -muotoiset JSON-päätepisteet (GET / HEAD), CORS sallittu ja tunnin välimuisti.",
+    "Vain luku -muotoiset JSON-päätepisteet (GET / HEAD), CORS sallittu ja tunnin välimuisti; Streamable HTTP MCP osoitteessa /api/mcp.",
   colAgency: "Viranomainen",
   colDataset: "Aineisto ja taulu",
   colYears: "Vuodet",
@@ -378,7 +640,14 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   apiJurisdictionsDesc: "Julkisyhteisöjen listaus, valinnainen suodatus ?tier=state|county|municipality|social_security",
   apiJurisdictionDetailDesc: "Yksittäisen julkisyhteisön budjetti, saman tason verrokkisijoitus ja lähteet",
   apiCompareDesc: "Saman hallintotason vertailu (?tier=<taso>&ids=<tunnisteet>); hylkää eri tasojen yhdistämisen (400)",
+  apiAnomaliesDesc: "Kaikki 37 saman hallintotason talouspoikkeamaa (?tier=, ?severity=, ?kind=)",
+  apiBriefingDesc: "Tiivis tilannekuva: julkisyhteisöt, valtion 2025/2026-luvut, tasomediaanit ja keskeiset poikkeamat",
+  apiSearchDesc: "Kaksikielinen EN/FI-haku (?q=&tier=&kind=&limit=) 139 julkisen talouden kohteesta",
+  apiTaxDesc: "Vuoden 2025 verokuitti (?income=&municipality=&ageGroup=) Finlex-säädöksistä",
   apiSourcesDesc: "Virallinen lähdeluettelo osoitteineen ja hakuaikoineen",
+  apiOpenApiDesc: "OpenAPI 3.1.0 -kuvaus kaikista avoimista rajapinnoista",
+  apiRssDesc: "RSS 2.0 XML -syöte kaikista 37 talouspoikkeamasta (?lang=en|fi)",
+  apiMcpDesc: "Streamable HTTP Remote MCP -palvelin (JSON-RPC 2.0, 7 työkalua; GET palauttaa kuvauskortin)",
 
   // 404 page
   notFoundCode: "404",
@@ -388,8 +657,13 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
 
   // Document titles
   docTitleHome: "Suomi kuluttaa · Suomen julkisen talouden atlas",
+  docTitleLeads: "Talouspoikkeamat · Suomi kuluttaa",
+  docTitleTax: "Verokuitti 2025 · Suomi kuluttaa",
+  docTitleSearch: "Hae julkisia menoja · Suomi kuluttaa",
   docTitleCompare: "Vertaile julkisia budjetteja · Suomi kuluttaa",
   docTitleMethodology: "Menetelmät ja lähteet · Suomi kuluttaa",
+  docTitleEmbedOutlier: "Talouspoikkeama (upotus) · Suomi kuluttaa",
+  docTitleEmbedBudget: "Budjettiyhteenveto (upotus) · Suomi kuluttaa",
   docTitleNotFound: "Sivua ei löytynyt · Suomi kuluttaa",
 };
 

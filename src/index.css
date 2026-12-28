@@ -1,23 +1,87 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
 @theme {
-  --color-paper: #faf8f4;
-  --color-linen: #f2eee6;
+  /* Nordic paper & surface hierarchy */
+  --color-paper: #fbfbf8;
+  --color-paper-subtle: #f7f6f2;
+  --color-linen: #f2f3ee;
+  --color-track: #eceef2;
   --color-surface: #ffffff;
-  --color-ink: #1a1a18;
-  --color-muted: #5a574f;
-  --color-border: #dcd6ca;
-  --color-border-strong: #bdb5a5;
+
+  /* Crisp slate ink hierarchy */
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-subtle: #64748b;
+
+  /* 1px structural hairlines & editorial rules */
+  --color-border: #e2e6ed;
+  --color-border-strong: #cbd3df;
+  --color-rule: #0f172a;
+
+  /* Finnish blue accent family */
   --color-finnish-blue: #003580;
-  --color-finnish-blue-mid: #2a5ca3;
-  --color-finnish-blue-light: #e8eff8;
-  --color-surplus: #1b6b46;
-  --color-surplus-soft: #e3f3eb;
-  --color-deficit: #9b2c2c;
-  --color-deficit-soft: #fae8e8;
-  --color-amber-accent: #8c5a2b;
-  --font-editorial: ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-finnish-blue-deep: #002760;
+  --color-finnish-blue-mid: #1d56a6;
+  --color-finnish-blue-light: #eef4fc;
+  --color-finnish-blue-border: #c7ddf6;
+
+  /* Fiscal balance & category semantics */
+  --color-surplus: #0e7c5b;
+  --color-surplus-soft: #ecfdf5;
+  --color-surplus-border: #a7f3d0;
+  --color-deficit: #b42318;
+  --color-deficit-soft: #fef2f2;
+  --color-deficit-border: #fecaca;
+  --color-amber-accent: #9a5b13;
+  --color-amber-soft: #fef7ec;
+  --color-amber-border: #fde2b8;
+  --color-fjord: #0f6a7b;
+
+  /* Self-hosted editorial font stacks (zero external CDN requests) */
+  --font-serif: "Newsreader", "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, serif;
+  --font-editorial: var(--font-serif);
+  --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Sharp Nordic editorial corners */
+  --radius-card: 2px;
+  --radius-control: 2px;
 }
 
 @layer base {
@@ -26,6 +90,9 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -33,19 +100,496 @@
     overflow-x: clip;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-finnish-blue-light);
+    color: var(--color-finnish-blue-deep);
+  }
+
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
-  select:focus-visible {
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
     outline: 2px solid var(--color-finnish-blue);
     outline-offset: 2px;
   }
 }
 
+/* Override static body utility tint from index.html so overscroll and root match Nordic paper */
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Editorial typography & numeric alignment helpers */
 .figures {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .editorial-heading {
-  font-family: var(--font-editorial);
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+@layer components {
+  /* Page container rhythm */
+  .fs-shell {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .fs-shell {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Display typography & data stamps */
+  .fs-display {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  .fs-display-figure {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .fs-mono-code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  .fs-meta {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--color-muted);
+  }
+
+  /* Hairlines & rules */
+  .fs-hairline {
+    border-color: var(--color-border);
+  }
+
+  .fs-rule {
+    border-color: rgb(15 23 42 / 0.8);
+  }
+
+  /* Elevated paper card */
+  .fs-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.035);
+  }
+
+  .fs-card-hover {
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+
+  .fs-card-hover:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 4px 12px rgb(15 23 42 / 0.06);
+  }
+
+  /* Hairline-divided KPI strip */
+  .fs-kpi-grid {
+    display: grid;
+    gap: 1px;
+    background-color: var(--color-border);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.035);
+  }
+
+  .fs-kpi {
+    background-color: var(--color-surface);
+    padding: 1rem 1.125rem;
+  }
+
+  .fs-kpi-label {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .fs-kpi-value {
+    margin-top: 0.375rem;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+
+  .fs-kpi-sub {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Semantic pills & inline balance badges */
+  .fs-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-paper-subtle);
+    color: var(--color-ink);
+    border-radius: var(--radius-control);
+    padding: 0.1875rem 0.5625rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .fs-pill-blue {
+    border-color: var(--color-finnish-blue-border);
+    background-color: var(--color-finnish-blue-light);
+    color: var(--color-finnish-blue);
+  }
+
+  .fs-pill-surplus {
+    border-color: var(--color-surplus-border);
+    background-color: var(--color-surplus-soft);
+    color: var(--color-surplus);
+  }
+
+  .fs-pill-deficit {
+    border-color: var(--color-deficit-border);
+    background-color: var(--color-deficit-soft);
+    color: var(--color-deficit);
+  }
+
+  .fs-pill-amber {
+    border-color: var(--color-amber-border);
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber-accent);
+  }
+
+  .fs-balance-pos {
+    display: inline-block;
+    border-radius: 2px;
+    background-color: var(--color-surplus-soft);
+    color: var(--color-surplus);
+    padding: 0.125rem 0.4375rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .fs-balance-neg {
+    display: inline-block;
+    border-radius: 2px;
+    background-color: var(--color-deficit-soft);
+    color: var(--color-deficit);
+    padding: 0.125rem 0.4375rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .fs-balance-zero {
+    display: inline-block;
+    border-radius: 2px;
+    background-color: var(--color-paper-subtle);
+    color: var(--color-muted);
+    padding: 0.125rem 0.4375rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  /* Editorial outlier / finding card */
+  .fs-finding-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .fs-finding-card:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 4px 12px rgb(15 23 42 / 0.055);
+  }
+
+  .fs-finding-high {
+    border-left: 3px solid var(--color-deficit);
+  }
+
+  .fs-finding-medium {
+    border-left: 3px solid var(--color-finnish-blue);
+  }
+
+  .fs-finding-low {
+    border-left: 3px solid var(--color-border-strong);
+  }
+
+  /* Editorial data table */
+  .fs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .fs-table thead tr {
+    border-bottom: 1px solid rgb(15 23 42 / 0.72);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .fs-table tbody tr {
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 120ms ease;
+  }
+
+  .fs-table tbody tr:last-child {
+    border-bottom-color: var(--color-border-strong);
+  }
+
+  .fs-table tbody tr:hover {
+    background-color: var(--color-paper-subtle);
+  }
+
+  /* Sharp bottom-ruled tier & view tab bar */
+  .fs-tab-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgb(15 23 42 / 0.22);
+  }
+
+  .fs-tab-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .fs-tab-bar {
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+      overflow-x: visible;
+    }
+  }
+
+  .fs-tab {
+    position: relative;
+    margin-bottom: -1px;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: baseline;
+    gap: 0.4375rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    padding: 0.375rem 0 0.6875rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition:
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .fs-tab:hover {
+    color: var(--color-ink);
+  }
+
+  .fs-tab[aria-selected="true"],
+  .fs-tab[aria-pressed="true"],
+  .fs-tab-active {
+    border-bottom-color: var(--color-finnish-blue);
+    color: var(--color-finnish-blue);
+    font-weight: 600;
+  }
+
+  /* Framed segmented switcher */
+  .fs-segmented {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-paper-subtle);
+    border-radius: var(--radius-control);
+    padding: 2px;
+  }
+
+  .fs-segmented-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    border-radius: 1px;
+    padding: 0.3125rem 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .fs-segmented-btn:hover {
+    color: var(--color-ink);
+  }
+
+  .fs-segmented-btn[aria-selected="true"],
+  .fs-segmented-btn[aria-pressed="true"],
+  .fs-segmented-btn-active {
+    background-color: var(--color-finnish-blue);
+    color: #ffffff;
+  }
+
+  /* Left-accented methodological & discontinuity callout */
+  .fs-callout {
+    border-left: 2px solid var(--color-finnish-blue);
+    background-color: var(--color-paper-subtle);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  .fs-callout-deficit {
+    border-left-color: var(--color-deficit);
+    background-color: var(--color-deficit-soft);
+    color: var(--color-deficit);
+  }
+
+  /* Inputs & architectural buttons */
+  .fs-input {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .fs-input::placeholder {
+    color: var(--color-subtle);
+  }
+
+  .fs-input:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .fs-input:focus {
+    border-color: var(--color-finnish-blue);
+    box-shadow: 0 0 0 2px rgb(0 53 128 / 0.12);
+    outline: none;
+  }
+
+  .fs-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    border: 1px solid var(--color-finnish-blue);
+    border-radius: var(--radius-control);
+    background-color: var(--color-finnish-blue);
+    padding: 0.4375rem 0.875rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    font-weight: 500;
+    color: #ffffff;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .fs-btn-primary:hover {
+    background-color: var(--color-finnish-blue-deep);
+    border-color: var(--color-finnish-blue-deep);
+  }
+
+  .fs-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    padding: 0.4375rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--color-ink);
+    transition:
+      border-color 150ms ease,
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .fs-btn-secondary:hover {
+    border-color: var(--color-finnish-blue);
+    color: var(--color-finnish-blue);
+    background-color: var(--color-finnish-blue-light);
+  }
+}
+
+/* Subtle horizontal sweep for the state budget Sankey ribbons */
+@keyframes fs-river-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.fs-river-in {
+  animation: fs-river-reveal 520ms cubic-bezier(0.25, 0, 0.25, 1) both;
+}
+
+.fs-river-out {
+  animation: fs-river-reveal 640ms cubic-bezier(0.2, 0, 0.1, 1) 200ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-river-in,
+  .fs-river-out {
+    animation: none;
+  }
 }

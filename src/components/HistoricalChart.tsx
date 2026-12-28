@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
   formatEur,
   formatPct,
@@ -25,15 +25,18 @@ interface SeriesConfig {
   getValue: (p: HistoricalYearPoint) => number;
   /** Counties started on 1 Jan 2023; omit pre-2023 zero line segment. */
   skipZero?: boolean;
+  /** Subtle baseline-anchored area wash for the headline consolidated series. */
+  areaFill?: boolean;
 }
 
 const SERIES: readonly SeriesConfig[] = [
   {
     id: "general-gov",
     labelKey: "historySeriesGeneralGov",
-    color: "#1a1a18",
-    strokeWidth: 2.8,
+    color: "#0f172a",
+    strokeWidth: 2.6,
     getValue: (p) => p.generalGovConsolidatedSpendingEur,
+    areaFill: true,
   },
   {
     id: "state",
@@ -45,39 +48,41 @@ const SERIES: readonly SeriesConfig[] = [
   {
     id: "social",
     labelKey: "historySeriesSocial",
-    color: "#2b6e78",
+    color: "#0f6a7b",
     strokeWidth: 2,
     getValue: (p) => p.socialSecuritySpendingEur,
   },
   {
     id: "municipalities",
     labelKey: "historySeriesMunicipalities",
-    color: "#9a6523",
+    color: "#9a5b13",
     strokeWidth: 2.2,
     getValue: (p) => p.municipalitiesSpendingEur,
   },
   {
     id: "counties",
     labelKey: "historySeriesCounties",
-    color: "#9b2c2c",
+    color: "#b42318",
     strokeWidth: 2.2,
     getValue: (p) => p.countiesSpendingEur,
     skipZero: true,
   },
 ];
 
-const VIEW_W = 760;
-const VIEW_H = 310;
-const PAD_LEFT = 74;
-const PAD_RIGHT = 24;
-const PAD_TOP = 34;
-const PAD_BOTTOM = 38;
+const VIEW_W = 720;
+const VIEW_H = 314;
+const PAD_LEFT = 70;
+const PAD_RIGHT = 28;
+const PAD_TOP = 42;
+const PAD_BOTTOM = 40;
 const PLOT_W = VIEW_W - PAD_LEFT - PAD_RIGHT;
 const PLOT_H = VIEW_H - PAD_TOP - PAD_BOTTOM;
 
 export function HistoricalChart({ locale, history }: HistoricalChartProps) {
+  const areaGradId = useId().replace(/:/g, "");
   const defaultYear = history[history.length - 1]?.year ?? 2025;
   const [selectedYear, setSelectedYear] = useState<number>(defaultYear);
+  const [hoveredSeriesId, setHoveredSeriesId] = useState<string | null>(null);
 
   const maxY = useMemo(() => {
     const rawMax = Math.max(
@@ -100,6 +105,14 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
 
   const soteIndex = history.findIndex((h) => h.year === 2023);
   const soteX = soteIndex >= 0 ? xForIndex(soteIndex) : null;
+  const sotePillWidth = locale === "fi" ? 164 : 154;
+  const sotePillX =
+    soteX !== null
+      ? Math.max(
+          PAD_LEFT,
+          Math.min(VIEW_W - PAD_RIGHT - sotePillWidth, soteX - sotePillWidth / 2),
+        )
+      : 0;
 
   const yTicks = useMemo(() => {
     const maxB = Math.round(maxY / 1e9);
@@ -114,42 +127,64 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
   const activePoint =
     history.find((h) => h.year === selectedYear) ?? history[history.length - 1];
 
+  const baseY = PAD_TOP + PLOT_H;
+
   return (
     <section
       aria-labelledby="history-heading"
-      className="border border-border bg-surface p-4 sm:p-6"
+      className="fs-card p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          id="history-heading"
-          className="editorial-heading text-xl font-semibold text-ink sm:text-2xl"
-        >
+        <h2 id="history-heading" className="fs-display text-xl sm:text-2xl">
           {t(locale, "historyHeading")}
         </h2>
-        <span className="text-xs text-muted">
+        <span className="fs-pill figures text-muted">
           {t(locale, "historyZeroAnchoredNote")}
         </span>
       </div>
 
-      <p className="mt-2 max-w-3xl text-xs leading-5 text-muted sm:text-sm">
+      <p className="mt-2 max-w-3xl text-xs leading-5 text-muted sm:text-sm sm:leading-6">
         {t(locale, "historySoteExplanation")}
       </p>
 
-      {/* Series legend */}
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-        {SERIES.map((series) => (
-          <span key={series.id} className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden="true"
-              className="inline-block h-[3px] w-4 rounded-full"
-              style={{ backgroundColor: series.color }}
-            />
-            <span className="text-ink">{t(locale, series.labelKey)}</span>
-          </span>
-        ))}
+      {/* Interactive series legend */}
+      <div
+        className="mt-4 flex flex-wrap gap-2 text-xs"
+        onMouseLeave={() => setHoveredSeriesId(null)}
+      >
+        {SERIES.map((series) => {
+          const isFocused = hoveredSeriesId === series.id;
+          const isDimmed = hoveredSeriesId !== null && !isFocused;
+          return (
+            <button
+              key={series.id}
+              type="button"
+              onMouseEnter={() => setHoveredSeriesId(series.id)}
+              onFocus={() => setHoveredSeriesId(series.id)}
+              onBlur={() => setHoveredSeriesId(null)}
+              onClick={() =>
+                setHoveredSeriesId((prev) =>
+                  prev === series.id ? null : series.id,
+                )
+              }
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-2 py-1 transition-all duration-150 ${
+                isFocused
+                  ? "border-border-strong bg-paper-subtle font-medium text-ink"
+                  : "border-transparent bg-transparent text-ink hover:border-border hover:bg-paper-subtle/60"
+              } ${isDimmed ? "opacity-45" : "opacity-100"}`}
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block h-[3px] w-3.5 rounded-full"
+                style={{ backgroundColor: series.color }}
+              />
+              <span>{t(locale, series.labelKey)}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Pure responsive SVG chart */}
+      {/* Pure responsive SVG editorial line/area chart */}
       <div className="mt-3 w-full">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -157,7 +192,33 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
           role="img"
           aria-label={t(locale, "historyHeading")}
         >
-          {/* Horizontal gridlines */}
+          <defs>
+            <linearGradient
+              id={`${areaGradId}-s13`}
+              x1="0"
+              x2="0"
+              y1={PAD_TOP}
+              y2={baseY}
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stopColor="#0f172a" stopOpacity="0.065" />
+              <stop offset="1" stopColor="#0f172a" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Post-2023 sote regime subtle wash */}
+          {soteX !== null && (
+            <rect
+              x={soteX}
+              y={PAD_TOP}
+              width={VIEW_W - PAD_RIGHT - soteX}
+              height={PLOT_H}
+              fill="#003580"
+              fillOpacity={0.035}
+            />
+          )}
+
+          {/* Crisp horizontal grid hairlines */}
           {yTicks.map((val) => {
             const y = yForEur(val);
             const label =
@@ -175,15 +236,15 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
                   x2={VIEW_W - PAD_RIGHT}
                   y1={y}
                   y2={y}
-                  stroke={val === 0 ? "#bdb5a5" : "#ebe6dc"}
-                  strokeWidth={1}
+                  stroke={val === 0 ? "#94a3b8" : "#e2e6ed"}
+                  strokeWidth={val === 0 ? 1.25 : 1}
                 />
                 <text
                   x={PAD_LEFT - 10}
                   y={y + 4}
                   textAnchor="end"
-                  fill="#5a574f"
-                  fontSize="11.5"
+                  fill="#475569"
+                  fontSize="12.5"
                   style={{ fontVariantNumeric: "tabular-nums" }}
                 >
                   {label}
@@ -192,42 +253,41 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
             );
           })}
 
-          {/* 2023 Sote reform vertical discontinuity annotation */}
+          {/* 2023 Sote reform vertical discontinuity line & callout pill */}
           {soteX !== null && (
             <g>
-              <rect
-                x={soteX}
-                y={PAD_TOP}
-                width={VIEW_W - PAD_RIGHT - soteX}
-                height={PLOT_H}
-                fill="#003580"
-                fillOpacity={0.035}
-              />
               <line
                 x1={soteX}
                 x2={soteX}
-                y1={PAD_TOP - 8}
-                y2={PAD_TOP + PLOT_H}
-                stroke="#9b2c2c"
-                strokeWidth={1.5}
-                strokeDasharray="4 4"
+                y1={28}
+                y2={baseY}
+                stroke="#b42318"
+                strokeOpacity={0.78}
+                strokeWidth={1.35}
+                strokeDasharray="3.5 3.5"
               />
               <rect
-                x={soteX - 72}
-                y={6}
-                width={144}
-                height={20}
+                x={sotePillX}
+                y={5}
+                width={sotePillWidth}
+                height={24}
                 rx={2}
-                fill="#fae8e8"
-                stroke="#9b2c2c"
-                strokeWidth={0.8}
+                fill="#fef2f2"
+                stroke="#fecaca"
+                strokeWidth={1}
+              />
+              <circle
+                cx={sotePillX + 13}
+                cy={17}
+                r={3.2}
+                fill="#b42318"
               />
               <text
-                x={soteX}
-                y={20}
-                textAnchor="middle"
-                fill="#9b2c2c"
-                fontSize="11"
+                x={sotePillX + 22}
+                y={21.2}
+                textAnchor="start"
+                fill="#b42318"
+                fontSize="12"
                 fontWeight="600"
               >
                 {t(locale, "historySoteMarker")}
@@ -235,7 +295,7 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
             </g>
           )}
 
-          {/* Selected year vertical guide */}
+          {/* Hover / selected year vertical crosshair */}
           {history.map((h, idx) =>
             h.year === selectedYear ? (
               <line
@@ -243,15 +303,15 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
                 x1={xForIndex(idx)}
                 x2={xForIndex(idx)}
                 y1={PAD_TOP}
-                y2={PAD_TOP + PLOT_H}
-                stroke="#1a1a18"
-                strokeOpacity={0.18}
-                strokeWidth={1}
+                y2={baseY}
+                stroke="#003580"
+                strokeOpacity={0.32}
+                strokeWidth={1.25}
               />
             ) : null,
           )}
 
-          {/* Data series lines & markers */}
+          {/* Data series area wash, lines & markers */}
           {SERIES.map((series) => {
             const pts = history
               .map((h, idx) => ({
@@ -262,34 +322,71 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
               }))
               .filter((p) => !(series.skipZero && p.val <= 0));
 
-            const d = pts
+            if (pts.length === 0) return null;
+
+            const linePath = pts
               .map(
                 (p, i) =>
                   `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`,
               )
               .join(" ");
 
+            const areaPath =
+              series.areaFill && pts.length > 1
+                ? `${linePath} L${pts[pts.length - 1].x.toFixed(1)} ${baseY.toFixed(1)} L${pts[0].x.toFixed(1)} ${baseY.toFixed(1)} Z`
+                : null;
+
+            const isFocused = hoveredSeriesId === series.id;
+            const isDimmed = hoveredSeriesId !== null && !isFocused;
+
             return (
-              <g key={series.id}>
+              <g
+                key={series.id}
+                opacity={isDimmed ? 0.16 : 1}
+                style={{ transition: "opacity 150ms ease" }}
+              >
+                {areaPath && (
+                  <path
+                    d={areaPath}
+                    fill={`url(#${areaGradId}-s13)`}
+                    pointerEvents="none"
+                  />
+                )}
                 <path
-                  d={d}
+                  d={linePath}
                   fill="none"
                   stroke={series.color}
-                  strokeWidth={series.strokeWidth}
+                  strokeWidth={isFocused ? series.strokeWidth + 0.8 : series.strokeWidth}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 {pts.map((p) => {
                   const isSel = p.year === selectedYear;
-                  return (
+                  return isSel ? (
+                    <g key={`${series.id}-${p.year}`}>
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r={6}
+                        fill="#ffffff"
+                        fillOpacity={0.95}
+                      />
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r={4.2}
+                        fill={series.color}
+                      />
+                    </g>
+                  ) : (
                     <circle
                       key={`${series.id}-${p.year}`}
                       cx={p.x}
                       cy={p.y}
-                      r={isSel ? 4.5 : 3}
-                      fill={isSel ? series.color : "#ffffff"}
+                      r={2.5}
+                      fill="#ffffff"
                       stroke={series.color}
-                      strokeWidth={2}
+                      strokeWidth={1.75}
                     />
                   );
                 })}
@@ -297,7 +394,7 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
             );
           })}
 
-          {/* X-axis years + hit targets */}
+          {/* X-axis years + full-column hover/click targets */}
           {history.map((h, idx) => {
             const x = xForIndex(idx);
             const isSel = h.year === selectedYear;
@@ -316,13 +413,25 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
                   height={PLOT_H + PAD_BOTTOM}
                   fill="transparent"
                 />
+                {isSel && (
+                  <rect
+                    x={x - 24}
+                    y={VIEW_H - 28}
+                    width={48}
+                    height={21}
+                    rx={2}
+                    fill="#eef4fc"
+                    stroke="#c7ddf6"
+                    strokeWidth={0.9}
+                  />
+                )}
                 <text
                   x={x}
-                  y={VIEW_H - 12}
+                  y={VIEW_H - 13}
                   textAnchor="middle"
-                  fill={isSel ? "#003580" : "#5a574f"}
-                  fontSize="12"
-                  fontWeight={isSel ? "700" : "500"}
+                  fill={isSel ? "#003580" : "#475569"}
+                  fontSize="13"
+                  fontWeight={isSel ? "600" : "500"}
                   style={{ fontVariantNumeric: "tabular-nums" }}
                 >
                   {h.year}
@@ -333,85 +442,130 @@ export function HistoricalChart({ locale, history }: HistoricalChartProps) {
         </svg>
       </div>
 
-      {/* Interactive year selector buttons + exact values for selected year */}
+      {/* Selected year interactive readout panel */}
       {activePoint && (
-        <div className="mt-3 border border-border bg-paper p-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+        <div className="mt-3 rounded-[2px] border border-border bg-paper-subtle p-3.5 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
             <span className="text-xs font-medium text-muted">
               {t(locale, "historyYearReadout")}:{" "}
-              <strong className="figures text-ink">{activePoint.year}</strong>
+              <strong className="figures font-semibold text-ink">
+                {activePoint.year}
+              </strong>
             </span>
-            <div className="flex flex-wrap gap-1">
-              {history.map((h) => (
-                <button
-                  key={h.year}
-                  type="button"
-                  onClick={() => setSelectedYear(h.year)}
-                  className={`figures cursor-pointer px-2 py-0.5 text-xs font-medium transition-colors ${
-                    h.year === activePoint.year
-                      ? "bg-finnish-blue text-white"
-                      : "bg-surface text-muted hover:text-ink border border-border"
-                  }`}
-                >
-                  {h.year}
-                </button>
-              ))}
+            <div className="fs-segmented bg-surface">
+              {history.map((h) => {
+                const isSelected = h.year === activePoint.year;
+                const isReformYear = h.year === 2023;
+                return (
+                  <button
+                    key={h.year}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedYear(h.year)}
+                    className="fs-segmented-btn figures inline-flex items-center gap-1 px-2 py-0.5 text-xs"
+                  >
+                    <span>{h.year}</span>
+                    {isReformYear && (
+                      <span
+                        aria-hidden="true"
+                        className={`inline-block size-1.5 rounded-full ${
+                          isSelected ? "bg-white" : "bg-deficit"
+                        }`}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4 lg:grid-cols-7">
+          <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-xs sm:grid-cols-4 lg:grid-cols-7">
             <div>
-              <dt className="text-muted">{t(locale, "historySeriesGeneralGov")}</dt>
-              <dd className="figures mt-0.5 font-semibold text-ink">
+              <dt className="flex items-start gap-1.5 leading-snug text-muted">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-ink"
+                />
+                <span>{t(locale, "historySeriesGeneralGov")}</span>
+              </dt>
+              <dd className="figures mt-1 font-semibold text-ink">
                 {formatEur(activePoint.generalGovConsolidatedSpendingEur, locale)}
               </dd>
             </div>
             <div>
-              <dt className="text-muted">{t(locale, "historySeriesState")}</dt>
-              <dd className="figures mt-0.5 font-semibold text-finnish-blue">
+              <dt className="flex items-start gap-1.5 leading-snug text-muted">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-finnish-blue"
+                />
+                <span>{t(locale, "historySeriesState")}</span>
+              </dt>
+              <dd className="figures mt-1 font-semibold text-finnish-blue">
                 {formatEur(activePoint.stateSpendingEur, locale)}
               </dd>
             </div>
             <div>
-              <dt className="text-muted">{t(locale, "historySeriesCounties")}</dt>
-              <dd className="figures mt-0.5 font-semibold text-deficit">
+              <dt className="flex items-start gap-1.5 leading-snug text-muted">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-deficit"
+                />
+                <span>{t(locale, "historySeriesCounties")}</span>
+              </dt>
+              <dd className="figures mt-1 font-semibold text-deficit">
                 {activePoint.countiesSpendingEur > 0
                   ? formatEur(activePoint.countiesSpendingEur, locale)
                   : "—"}
               </dd>
             </div>
             <div>
-              <dt className="text-muted">
-                {t(locale, "historySeriesMunicipalities")}
+              <dt className="flex items-start gap-1.5 leading-snug text-muted">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-amber-accent"
+                />
+                <span>{t(locale, "historySeriesMunicipalities")}</span>
               </dt>
-              <dd className="figures mt-0.5 font-semibold text-amber-accent">
+              <dd className="figures mt-1 font-semibold text-amber-accent">
                 {formatEur(activePoint.municipalitiesSpendingEur, locale)}
               </dd>
             </div>
             <div>
-              <dt className="text-muted">{t(locale, "historySeriesSocial")}</dt>
-              <dd className="figures mt-0.5 font-semibold text-ink">
+              <dt className="flex items-start gap-1.5 leading-snug text-muted">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-fjord"
+                />
+                <span>{t(locale, "historySeriesSocial")}</span>
+              </dt>
+              <dd className="figures mt-1 font-semibold text-fjord">
                 {formatEur(activePoint.socialSecuritySpendingEur, locale)}
               </dd>
             </div>
             <div>
-              <dt className="text-muted">{t(locale, "historyDebtPctGdp")}</dt>
-              <dd className="figures mt-0.5 font-semibold text-ink">
+              <dt className="leading-snug text-muted">
+                {t(locale, "historyDebtPctGdp")}
+              </dt>
+              <dd className="figures mt-1 font-semibold text-ink">
                 {formatPct(activePoint.generalGovEdpDebtPctGdp, locale)}
               </dd>
             </div>
             <div>
-              <dt className="text-muted">{t(locale, "historyBalancePctGdp")}</dt>
-              <dd
-                className={`figures mt-0.5 font-semibold ${
-                  activePoint.generalGovBalancePctGdp >= 0
-                    ? "text-surplus"
-                    : "text-deficit"
-                }`}
-              >
-                {formatPct(activePoint.generalGovBalancePctGdp, locale, {
-                  signed: true,
-                })}
+              <dt className="leading-snug text-muted">
+                {t(locale, "historyBalancePctGdp")}
+              </dt>
+              <dd className="mt-1">
+                <span
+                  className={
+                    activePoint.generalGovBalancePctGdp >= 0
+                      ? "fs-balance-pos text-xs"
+                      : "fs-balance-neg text-xs"
+                  }
+                >
+                  {formatPct(activePoint.generalGovBalancePctGdp, locale, {
+                    signed: true,
+                  })}
+                </span>
               </dd>
             </div>
           </dl>

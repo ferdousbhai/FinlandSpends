@@ -7,15 +7,38 @@ import {
   getJurisdictionBySlug,
   overview,
 } from "@/data";
+import { ALL_OUTLIERS, getOutliersByTier } from "@/data/outliers";
+import { calculateTaxReceipt } from "@/data/tax";
 import { MESSAGES_EN, MESSAGES_FI, t, type MessageKey } from "@/i18n/messages";
+import {
+  buildAtlasCsv,
+  buildBudgetDetailCsv,
+  buildCsv,
+  buildOutliersCsv,
+  buildSankeyCsv,
+  buildTaxReceiptCsv,
+  escapeCsvCell,
+} from "@/lib/csv";
 import { COMPARE_PRESETS, DEFAULT_COMPARE_SLUGS } from "@/lib/presets";
 import {
+  DEFAULT_TAX_CITY_SLUG,
+  DEFAULT_TAX_INCOME_EUR,
   MAX_COMPARE_PEERS,
+  MAX_TAX_INCOME_EUR,
   buildAbsoluteCompareUrl,
   buildCompareWithPeersPath,
+  buildEmbedBudgetPath,
   buildEmbedIframeCode,
+  buildEmbedOutlierPath,
+  buildIframeSnippet,
+  buildLeadsPath,
+  buildSearchPath,
+  buildTaxPath,
   parseCompareSearch,
+  parseLeadsSearch,
   parseRoute,
+  parseSearchParams,
+  parseTaxSearch,
   switchLocaleHref,
 } from "@/lib/router";
 import {
@@ -41,7 +64,7 @@ describe("EN + FI i18n parity", () => {
     }
   });
 
-  it("uses accurate Finnish public-finance terminology", () => {
+  it("uses accurate Finnish public-finance terminology across all v2 pages", () => {
     expect(t("fi", "tierState")).toBe("Valtio");
     expect(t("fi", "tierCounty")).toBe("Hyvinvointialueet");
     expect(t("fi", "tierMunicipality")).toBe("Kunnat");
@@ -50,16 +73,26 @@ describe("EN + FI i18n parity", () => {
     expect(t("fi", "kpiDeficit")).toBe("Alijäämä");
     expect(t("fi", "kpiSurplus")).toBe("Ylijäämä");
     expect(t("fi", "kpiGrossDebt")).toContain("velka");
+    expect(t("fi", "navOutliers")).toBe("Poikkeamat");
     expect(t("fi", "navCompare")).toBe("Vertaile");
+    expect(t("fi", "navTax")).toBe("Verokuitti");
+    expect(t("fi", "navSearch")).toBe("Haku");
     expect(t("fi", "navMethodology")).toBe("Menetelmät");
+    expect(t("fi", "taxCountyStateFundedBadge")).toBe("Valtion rahoittama");
   });
 });
 
 describe("Route parsing and locale switching", () => {
-  it("parses every valid route across EN and FI", () => {
+  it("parses every valid v2 route across EN and FI", () => {
     expect(parseRoute("/")).toEqual({ kind: "root-redirect" });
     expect(parseRoute("/en")).toEqual({ kind: "home", locale: "en" });
     expect(parseRoute("/fi/")).toEqual({ kind: "home", locale: "fi" });
+    expect(parseRoute("/en/leads")).toEqual({ kind: "leads", locale: "en" });
+    expect(parseRoute("/fi/leads/")).toEqual({ kind: "leads", locale: "fi" });
+    expect(parseRoute("/en/tax")).toEqual({ kind: "tax", locale: "en" });
+    expect(parseRoute("/fi/tax/")).toEqual({ kind: "tax", locale: "fi" });
+    expect(parseRoute("/en/search")).toEqual({ kind: "search", locale: "en" });
+    expect(parseRoute("/fi/search/")).toEqual({ kind: "search", locale: "fi" });
     expect(parseRoute("/en/compare")).toEqual({ kind: "compare", locale: "en" });
     expect(parseRoute("/fi/compare/")).toEqual({ kind: "compare", locale: "fi" });
     expect(parseRoute("/en/embed/compare")).toEqual({
@@ -68,6 +101,22 @@ describe("Route parsing and locale switching", () => {
     });
     expect(parseRoute("/fi/embed/compare")).toEqual({
       kind: "embed-compare",
+      locale: "fi",
+    });
+    expect(parseRoute("/en/embed/outlier")).toEqual({
+      kind: "embed-outlier",
+      locale: "en",
+    });
+    expect(parseRoute("/fi/embed/outlier")).toEqual({
+      kind: "embed-outlier",
+      locale: "fi",
+    });
+    expect(parseRoute("/en/embed/budget")).toEqual({
+      kind: "embed-budget",
+      locale: "en",
+    });
+    expect(parseRoute("/fi/embed/budget")).toEqual({
+      kind: "embed-budget",
       locale: "fi",
     });
     expect(parseRoute("/en/methodology")).toEqual({
@@ -100,6 +149,8 @@ describe("Route parsing and locale switching", () => {
     expect(parseRoute("/fi/budget/not-a-real-city").kind).toBe("not-found");
     expect(parseRoute("/en/budget/pirkanmaa/extra").kind).toBe("not-found");
     expect(parseRoute("/en/embed/other").kind).toBe("not-found");
+    expect(parseRoute("/en/leads/extra").kind).toBe("not-found");
+    expect(parseRoute("/en/tax/extra").kind).toBe("not-found");
 
     const fiNotFound = parseRoute("/fi/unknown-page");
     expect(fiNotFound.kind).toBe("not-found");
@@ -108,10 +159,34 @@ describe("Route parsing and locale switching", () => {
     }
   });
 
-  it("preserves route and query string when switching locale", () => {
+  it("preserves route, query string, and hash when switching locale", () => {
     expect(
       switchLocaleHref("/en/compare", "?tier=county&ids=pirkanmaa,lapland", "fi"),
     ).toBe("/fi/compare?tier=county&ids=pirkanmaa,lapland");
+    expect(
+      switchLocaleHref(
+        "/en/leads",
+        "?tier=county",
+        "fi",
+        "#county-deficit-central-finland",
+      ),
+    ).toBe("/fi/leads?tier=county#county-deficit-central-finland");
+    expect(
+      switchLocaleHref("/en/tax", "?income=50000&city=tampere", "fi"),
+    ).toBe("/fi/tax?income=50000&city=tampere");
+    expect(switchLocaleHref("/fi/search", "?q=helsinki&tier=municipality", "en")).toBe(
+      "/en/search?q=helsinki&tier=municipality",
+    );
+    expect(
+      switchLocaleHref(
+        "/en/embed/outlier",
+        "?id=county-deficit-central-finland",
+        "fi",
+      ),
+    ).toBe("/fi/embed/outlier?id=county-deficit-central-finland");
+    expect(switchLocaleHref("/en/embed/budget", "?slug=helsinki", "fi")).toBe(
+      "/fi/embed/budget?slug=helsinki",
+    );
     expect(switchLocaleHref("/fi/budget/helsinki", "", "en")).toBe(
       "/en/budget/helsinki",
     );
@@ -119,6 +194,183 @@ describe("Route parsing and locale switching", () => {
       "/fi/methodology",
     );
     expect(switchLocaleHref("/en/unknown", "", "fi")).toBe("/fi");
+  });
+});
+
+describe("Tax, Leads, Search query parsing & Share/Embed URL builders", () => {
+  it("parses and normalizes Tax receipt URL parameters safely", () => {
+    expect(parseTaxSearch("")).toEqual({
+      incomeEur: DEFAULT_TAX_INCOME_EUR,
+      citySlug: DEFAULT_TAX_CITY_SLUG,
+      ageGroup: "under53",
+      includeChurchTax: false,
+      includeEstimatedVat: true,
+    });
+
+    expect(
+      parseTaxSearch("?income=50000&city=tampere&age=53-62&church=1&vat=0"),
+    ).toEqual({
+      incomeEur: 50_000,
+      citySlug: "tampere",
+      ageGroup: "53-62",
+      includeChurchTax: true,
+      includeEstimatedVat: false,
+    });
+
+    // Accepts API alias params & clamps extreme/invalid values
+    expect(
+      parseTaxSearch(
+        "?income=999999999&municipality=mikkeli&ageGroup=63plus",
+      ),
+    ).toEqual({
+      incomeEur: MAX_TAX_INCOME_EUR,
+      citySlug: "mikkeli",
+      ageGroup: "65+",
+      includeChurchTax: false,
+      includeEstimatedVat: true,
+    });
+
+    expect(
+      parseTaxSearch("?income=-500&city=not-a-city&ageGroup=53to62"),
+    ).toEqual({
+      incomeEur: 0,
+      citySlug: DEFAULT_TAX_CITY_SLUG,
+      ageGroup: "53-62",
+      includeChurchTax: false,
+      includeEstimatedVat: true,
+    });
+
+    expect(
+      buildTaxPath("fi", {
+        incomeEur: 60_000,
+        citySlug: "tampere",
+        ageGroup: "53-62",
+        includeChurchTax: true,
+        includeEstimatedVat: false,
+      }),
+    ).toBe("/fi/tax?income=60000&city=tampere&age=53-62&church=1&vat=0");
+  });
+
+  it("parses Leads hash/query selection & Search filters accurately", () => {
+    expect(
+      parseLeadsSearch("?tier=county&severity=high&kind=deficit_pressure", "#county-deficit-central-finland"),
+    ).toEqual({
+      selectedId: "county-deficit-central-finland",
+      tier: "county",
+      severity: "high",
+      kind: "deficit_pressure",
+    });
+
+    expect(parseLeadsSearch("?id=municipality-deficit-vantaa", "")).toEqual({
+      selectedId: "municipality-deficit-vantaa",
+      tier: "all",
+      severity: "all",
+      kind: "all",
+    });
+
+    expect(
+      parseSearchParams("?q=puolustus&tier=state&kind=ministry"),
+    ).toEqual({
+      query: "puolustus",
+      tier: "state",
+      kind: "ministry",
+    });
+
+    expect(
+      buildSearchPath("en", { query: "Helsinki", tier: "municipality", kind: "jurisdiction" }),
+    ).toBe("/en/search?q=Helsinki&tier=municipality&kind=jurisdiction");
+  });
+
+  it("builds valid share paths and journalist iframe embeds for outliers and budgets", () => {
+    expect(buildLeadsPath("en", "county-deficit-central-finland")).toBe(
+      "/en/leads#county-deficit-central-finland",
+    );
+
+    const outlierEmbed = buildEmbedOutlierPath(
+      "fi",
+      "county-deficit-central-finland",
+    );
+    expect(outlierEmbed).toBe(
+      "/fi/embed/outlier?id=county-deficit-central-finland",
+    );
+
+    const budgetEmbed = buildEmbedBudgetPath("en", "helsinki");
+    expect(budgetEmbed).toBe("/en/embed/budget?slug=helsinki");
+
+    const iframe = buildIframeSnippet(
+      budgetEmbed,
+      'Helsinki "2025" Budget',
+      380,
+    );
+    expect(iframe).toContain(
+      'src="https://finlandspends.com/en/embed/budget?slug=helsinki"',
+    );
+    expect(iframe).toContain('title="Helsinki &quot;2025&quot; Budget"');
+    expect(iframe).toContain('height="380"');
+    expect(iframe).toContain('loading="lazy"');
+  });
+});
+
+describe("CSV formula-injection neutralization and data serializers", () => {
+  it("neutralizes OWASP CSV formula triggers while preserving numeric cells and RFC 4180 quoting", () => {
+    // Dangerous formula strings get prefixed with a single quote
+    expect(escapeCsvCell("=SUM(A1:A2)")).toBe("'=SUM(A1:A2)");
+    expect(escapeCsvCell("+cmd|' /C calc'!A0")).toBe("'+cmd|' /C calc'!A0");
+    expect(escapeCsvCell("-2+3+cmd|' /C calc'!A0")).toBe(
+      "'-2+3+cmd|' /C calc'!A0",
+    );
+    expect(escapeCsvCell("@SUM(1+1)")).toBe("'@SUM(1+1)");
+    expect(escapeCsvCell("\t=1+1")).toBe("'\t=1+1");
+    expect(escapeCsvCell("\r=1+1")).toBe("\"'\r=1+1\"");
+
+    // Raw finite numbers stay unquoted numeric values
+    expect(escapeCsvCell(-52_814_130)).toBe("-52814130");
+    expect(escapeCsvCell(0)).toBe("0");
+    expect(escapeCsvCell(88.4)).toBe("88.4");
+    expect(escapeCsvCell(Number.NaN)).toBe("");
+
+    // RFC 4180 quoting for commas, quotes, and newlines
+    expect(escapeCsvCell("Helsinki, Finland")).toBe('"Helsinki, Finland"');
+    expect(escapeCsvCell('Say "hei"')).toBe('"Say ""hei"""');
+    expect(escapeCsvCell("Line 1\nLine 2")).toBe('"Line 1\nLine 2"');
+    expect(escapeCsvCell(null)).toBe("");
+    expect(escapeCsvCell(undefined)).toBe("");
+
+    const sample = buildCsv(["Name", "Formula", "Amount"], [
+      ["Helsinki", "=1+1", -100],
+    ]);
+    expect(sample).toBe("Name,Formula,Amount\nHelsinki,'=1+1,-100\n");
+  });
+
+  it("serializes Sankey, Atlas, Budget Detail, Outliers, and Tax Receipt CSVs cleanly", () => {
+    const sankeyCsv = buildSankeyCsv(overview.stateActuals2025, "en");
+    expect(sankeyCsv.split("\n")[0]).toContain("Fiscal Year");
+    expect(sankeyCsv).toContain("Ministry of Finance");
+
+    const helsinki = getJurisdictionBySlug("municipality", "helsinki")!;
+    const atlasCsv = buildAtlasCsv("municipality", [helsinki], "fi");
+    expect(atlasCsv).toContain("Helsinki");
+    expect(atlasCsv).toContain("S13131");
+
+    const detailCsv = buildBudgetDetailCsv(helsinki, "en");
+    expect(detailCsv).toContain("spending");
+    expect(detailCsv).toContain("revenue");
+
+    const outliersCsv = buildOutliersCsv(getOutliersByTier("county"), "en");
+    expect(outliersCsv.trim().split("\n").length).toBe(
+      getOutliersByTier("county").length + 1,
+    );
+    expect(ALL_OUTLIERS.length).toBe(37);
+
+    const receipt = calculateTaxReceipt({
+      grossIncomeEur: 50_000,
+      municipalitySlug: "tampere",
+    });
+    const taxCsv = buildTaxReceiptCsv(receipt, "en");
+    expect(taxCsv).toContain("state_ministry");
+    expect(taxCsv).toContain("county_state_funded");
+    expect(taxCsv).toContain("municipality");
+    expect(taxCsv).toContain("social_security");
   });
 });
 
@@ -206,7 +458,6 @@ describe("Tier-locked compare query sanitization and presets", () => {
 
 describe("Diverging center-zero & zero-anchored bar scale math", () => {
   it("centers zero at 50% and never floors maxAbs at an arbitrary constant", () => {
-    // Small values prove there is no arbitrary constant floor (e.g., 1000 or 1e9)
     const smallMax = computeMaxAbs([-12, 6, 0]);
     expect(smallMax).toBe(12);
 
@@ -219,7 +470,6 @@ describe("Diverging center-zero & zero-anchored bar scale math", () => {
     const zero = computeDivergingBar(0, smallMax);
     expect(zero).toEqual({ direction: "zero", leftPct: 50, widthPct: 0 });
 
-    // All-zero series degrades cleanly without NaN
     expect(computeMaxAbs([0, 0])).toBe(0);
     expect(computeDivergingBar(0, 0)).toEqual({
       direction: "zero",
@@ -280,13 +530,11 @@ describe("Diverging center-zero & zero-anchored bar scale math", () => {
       expect(inLayout.bands.length).toBe(sankey.inflows.length);
       expect(outLayout.bands.length).toBe(sankey.outflows.length);
 
-      // Total ribbon thickness at center spine matches stackHeight within rounding tolerance
       const inThickness = inLayout.bands.reduce((s, b) => s + b.thickness, 0);
       const outThickness = outLayout.bands.reduce((s, b) => s + b.thickness, 0);
       expect(inThickness).toBeCloseTo(286, 1);
       expect(outThickness).toBeCloseTo(286, 1);
 
-      // Adjacent label slots never overlap
       for (const layout of [inLayout, outLayout]) {
         for (let i = 1; i < layout.bands.length; i++) {
           const prevBottom =

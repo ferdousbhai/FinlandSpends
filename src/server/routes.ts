@@ -7,13 +7,21 @@ import {
   type JurisdictionBudget,
   type Locale,
 } from "@/data";
+import { ALL_OUTLIERS, getOutlierById } from "@/data/outliers";
+import { SEARCH_INDEX_STATS } from "@/data/search";
+import { TAX_RATES_2025 } from "@/data/tax";
 import { getJurisdictionByUniqueSlug } from "./api";
 import { CANONICAL_ORIGIN } from "./constants";
 
 export type MatchedPageRoute =
   | { kind: "home"; locale: Locale }
+  | { kind: "leads"; locale: Locale }
   | { kind: "compare"; locale: Locale }
+  | { kind: "tax"; locale: Locale }
+  | { kind: "search"; locale: Locale }
   | { kind: "embed-compare"; locale: Locale }
+  | { kind: "embed-outlier"; locale: Locale }
+  | { kind: "embed-budget"; locale: Locale }
   | { kind: "methodology"; locale: Locale }
   | { kind: "budget"; locale: Locale; jurisdiction: JurisdictionBudget }
   | { kind: "not-found"; locale: Locale };
@@ -31,6 +39,8 @@ export interface PageMeta {
     fi: string;
     xDefault: string;
   };
+  rssFeedUrl?: string;
+  rssFeedTitle?: string;
   ogType: "website" | "article";
   ogUrl: string;
   ogImageUrl: string;
@@ -66,20 +76,34 @@ export function matchPageRoute(pathname: string): MatchedPageRoute {
     return { kind: "home", locale };
   }
 
-  if (segments.length === 2 && segments[1] === "compare") {
-    return { kind: "compare", locale };
+  if (segments.length === 2) {
+    switch (segments[1]) {
+      case "leads":
+        return { kind: "leads", locale };
+      case "compare":
+        return { kind: "compare", locale };
+      case "tax":
+        return { kind: "tax", locale };
+      case "search":
+        return { kind: "search", locale };
+      case "methodology":
+        return { kind: "methodology", locale };
+      default:
+        return { kind: "not-found", locale };
+    }
   }
 
-  if (segments.length === 2 && segments[1] === "methodology") {
-    return { kind: "methodology", locale };
-  }
-
-  if (
-    segments.length === 3 &&
-    segments[1] === "embed" &&
-    segments[2] === "compare"
-  ) {
-    return { kind: "embed-compare", locale };
+  if (segments.length === 3 && segments[1] === "embed") {
+    switch (segments[2]) {
+      case "compare":
+        return { kind: "embed-compare", locale };
+      case "outlier":
+        return { kind: "embed-outlier", locale };
+      case "budget":
+        return { kind: "embed-budget", locale };
+      default:
+        return { kind: "not-found", locale };
+    }
   }
 
   if (segments.length === 3 && segments[1] === "budget") {
@@ -100,7 +124,7 @@ export function matchPageRoute(pathname: string): MatchedPageRoute {
 }
 
 /**
- * If a request path ends with a trailing slash (e.g. /en/ or /fi/compare/) AND
+ * If a request path ends with a trailing slash (e.g. /en/ or /fi/leads/) AND
  * stripping trailing slashes resolves to a valid canonical page route, return the
  * canonical stripped pathname. Returns null for root "/" and invalid paths.
  */
@@ -125,15 +149,28 @@ function ogImageForJurisdiction(
   return `${CANONICAL_ORIGIN}/og/${locale}.png`;
 }
 
-export function buildPageMeta(match: MatchedPageRoute): PageMeta {
+export function buildPageMeta(
+  match: MatchedPageRoute,
+  searchParams?: URLSearchParams,
+): PageMeta {
   const { locale } = match;
   const isFi = locale === "fi";
+  const rssFeedUrl = `${CANONICAL_ORIGIN}/feeds/outliers.xml?lang=${locale}`;
+  const rssFeedTitle = isFi
+    ? "Finland Spends: Julkisen talouden poikkeamat (RSS)"
+    : "Finland Spends: Official Fiscal Outliers (RSS)";
 
   if (match.kind === "home") {
     const enUrl = `${CANONICAL_ORIGIN}/en`;
     const fiUrl = `${CANONICAL_ORIGIN}/fi`;
-    const ggSpend = formatEur(overview.generalGovConsolidatedSpendingEur, locale);
-    const stateSpend = formatEur(overview.stateActuals2025.totalSpendingEur, locale);
+    const ggSpend = formatEur(
+      overview.generalGovConsolidatedSpendingEur,
+      locale,
+    );
+    const stateSpend = formatEur(
+      overview.stateActuals2025.totalSpendingEur,
+      locale,
+    );
     const debtPct = formatPct(overview.generalGovEdpDebtPctGdp, locale);
 
     return {
@@ -149,6 +186,8 @@ export function buildPageMeta(match: MatchedPageRoute): PageMeta {
       robots: "index, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
       alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
+      rssFeedUrl,
+      rssFeedTitle,
       ogType: "website",
       ogUrl: isFi ? fiUrl : enUrl,
       ogImageUrl: `${CANONICAL_ORIGIN}/og/${locale}.png`,
@@ -164,11 +203,128 @@ export function buildPageMeta(match: MatchedPageRoute): PageMeta {
         description: isFi
           ? "Kaksikielinen Suomen julkisen talouden avoimen datan palvelu."
           : "Bilingual explorer of official Finnish public spending across four government tiers.",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${CANONICAL_ORIGIN}/${locale}/search?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
         publisher: {
           "@type": "Organization",
           name: "Finland Spends",
           url: CANONICAL_ORIGIN,
         },
+      },
+    };
+  }
+
+  if (match.kind === "leads") {
+    const enUrl = `${CANONICAL_ORIGIN}/en/leads`;
+    const fiUrl = `${CANONICAL_ORIGIN}/fi/leads`;
+    const count = ALL_OUTLIERS.length;
+
+    return {
+      locale,
+      status: 200,
+      isEmbed: false,
+      title: isFi
+        ? "Julkisen talouden poikkeamat — Finland Spends"
+        : "Finnish Fiscal Outliers & Leads — Finland Spends",
+      description: isFi
+        ? `${count} lähteistettyä budjettipoikkeamaa neljällä erillisellä hallintotasolla: alijäämät, velka- ja korkopaineet sekä asukaskohtaiset erot vuoden 2025 virallisesta datasta.`
+        : `${count} source-cited fiscal outliers computed strictly within Finland's 4 separate government tiers: audited deficits, debt pressures, per-capita gaps, and service-mix shifts (FY 2025).`,
+      robots: "index, follow",
+      canonicalUrl: isFi ? fiUrl : enUrl,
+      alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
+      rssFeedUrl,
+      rssFeedTitle,
+      ogType: "website",
+      ogUrl: isFi ? fiUrl : enUrl,
+      ogImageUrl: `${CANONICAL_ORIGIN}/og/leads-${locale}.png`,
+      ogImageAlt: isFi
+        ? "Finland Spends — Julkisen talouden poikkeamat 2025"
+        : "Finland Spends — Official Fiscal Outliers FY 2025",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: isFi
+          ? "Julkisen talouden poikkeamat"
+          : "Finnish Fiscal Outliers & Leads",
+        url: isFi ? fiUrl : enUrl,
+        inLanguage: locale,
+        numberOfItems: count,
+      },
+    };
+  }
+
+  if (match.kind === "tax") {
+    const enUrl = `${CANONICAL_ORIGIN}/en/tax`;
+    const fiUrl = `${CANONICAL_ORIGIN}/fi/tax`;
+    const muniCount = TAX_RATES_2025.municipalities.length;
+
+    return {
+      locale,
+      status: 200,
+      isEmbed: false,
+      title: isFi
+        ? "Suomalaisen veronmaksajan kuitti (2025) — Finland Spends"
+        : "Finnish Taxpayer Receipt (2025) — Finland Spends",
+      description: isFi
+        ? `Laske vuoden 2025 virallinen verokuitti Finlex-säädösten ja ${muniCount} kunnan veroprosenttien perusteella: katso mihin eurosi menevät valtiossa, kunnassa, hyvinvointialueella ja sosiaaliturvassa.`
+        : `Calculate your official 2025 Finnish taxpayer receipt using Finlex statutes and ${muniCount} municipal tax rates to see where your euros go across State ministries, your city, state-funded county care, and social security.`,
+      robots: "index, follow",
+      canonicalUrl: isFi ? fiUrl : enUrl,
+      alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
+      ogType: "website",
+      ogUrl: isFi ? fiUrl : enUrl,
+      ogImageUrl: `${CANONICAL_ORIGIN}/og/tax-${locale}.png`,
+      ogImageAlt: isFi
+        ? "Finland Spends — Suomalaisen veronmaksajan kuitti 2025"
+        : "Finland Spends — 2025 Finnish Taxpayer Receipt",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: isFi
+          ? "Suomalaisen veronmaksajan kuitti 2025"
+          : "Finnish Taxpayer Receipt 2025",
+        url: isFi ? fiUrl : enUrl,
+        inLanguage: locale,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Any",
+      },
+    };
+  }
+
+  if (match.kind === "search") {
+    const enUrl = `${CANONICAL_ORIGIN}/en/search`;
+    const fiUrl = `${CANONICAL_ORIGIN}/fi/search`;
+
+    return {
+      locale,
+      status: 200,
+      isEmbed: false,
+      title: isFi
+        ? "Hae julkisia menoja — Finland Spends"
+        : "Search Finnish Public Spending — Finland Spends",
+      description: isFi
+        ? `Kaksikielinen haku ${SEARCH_INDEX_STATS.total} kohteesta: 61 julkisyhteisöä, 15 ministeriötä, 10 COFOG-tehtäväluokkaa, palveluluokat ja 37 budjettipoikkeamaa.`
+        : `Bilingual EN/FI search across ${SEARCH_INDEX_STATS.total} indexed items: 61 jurisdictions, 15 State ministries, 10 COFOG functions, service categories, and 37 fiscal outliers.`,
+      robots: "index, follow",
+      canonicalUrl: isFi ? fiUrl : enUrl,
+      alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
+      ogType: "website",
+      ogUrl: isFi ? fiUrl : enUrl,
+      ogImageUrl: `${CANONICAL_ORIGIN}/og/${locale}.png`,
+      ogImageAlt: isFi
+        ? "Finland Spends — Julkisen talouden haku"
+        : "Finland Spends — Public Spending Search",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "SearchResultsPage",
+        name: isFi
+          ? "Hae Suomen julkisia menoja"
+          : "Search Finnish Public Spending",
+        url: isFi ? fiUrl : enUrl,
+        inLanguage: locale,
       },
     };
   }
@@ -232,6 +388,83 @@ export function buildPageMeta(match: MatchedPageRoute): PageMeta {
     };
   }
 
+  if (match.kind === "embed-outlier") {
+    const enUrl = `${CANONICAL_ORIGIN}/en/leads`;
+    const fiUrl = `${CANONICAL_ORIGIN}/fi/leads`;
+    const idParam = searchParams?.get("id")?.trim();
+    const outlier = idParam ? getOutlierById(idParam) : undefined;
+    return {
+      locale,
+      status: 200,
+      isEmbed: true,
+      title: outlier
+        ? `${outlier.title[locale]} — Finland Spends`
+        : isFi
+          ? "Upotettava budjettipoikkeama — Finland Spends"
+          : "Embedded Fiscal Outlier — Finland Spends",
+      description: outlier
+        ? outlier.summary[locale]
+        : isFi
+          ? "Upotettava Finland Spends -poikkeamakortti virallisesta vuoden 2025 tilinpäätösdatasta."
+          : "Embeddable Finland Spends fiscal outlier card from official FY 2025 public accounts.",
+      robots: "noindex, follow",
+      canonicalUrl: isFi ? fiUrl : enUrl,
+      alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
+      ogType: "article",
+      ogUrl: isFi ? fiUrl : enUrl,
+      ogImageUrl: `${CANONICAL_ORIGIN}/og/leads-${locale}.png`,
+      ogImageAlt: isFi
+        ? "Finland Spends — Julkisen talouden poikkeama"
+        : "Finland Spends — Fiscal Outlier Card",
+    };
+  }
+
+  if (match.kind === "embed-budget") {
+    const slugParam = (
+      searchParams?.get("slug") ?? searchParams?.get("id")
+    )?.trim();
+    const jurisdiction = slugParam
+      ? getJurisdictionByUniqueSlug(slugParam)
+      : undefined;
+    const enUrl = jurisdiction
+      ? `${CANONICAL_ORIGIN}/en/budget/${jurisdiction.slug}`
+      : `${CANONICAL_ORIGIN}/en`;
+    const fiUrl = jurisdiction
+      ? `${CANONICAL_ORIGIN}/fi/budget/${jurisdiction.slug}`
+      : `${CANONICAL_ORIGIN}/fi`;
+
+    return {
+      locale,
+      status: 200,
+      isEmbed: true,
+      title: jurisdiction
+        ? isFi
+          ? `${jurisdiction.name.fi} (${jurisdiction.fiscalYear}) — Upotus — Finland Spends`
+          : `${jurisdiction.name.en} Budget (${jurisdiction.fiscalYear}) — Embed — Finland Spends`
+        : isFi
+          ? "Upotettava budjettikortti — Finland Spends"
+          : "Embedded Budget Summary — Finland Spends",
+      description: jurisdiction
+        ? isFi
+          ? `${jurisdiction.name.fi}: menot ${formatEur(jurisdiction.totalSpendingEur, "fi")} (${formatPerCapita(jurisdiction.perCapitaEur, "fi")}), tulos ${formatEur(jurisdiction.fiscalBalanceEur, "fi", { signed: true })}.`
+          : `${jurisdiction.name.en}: ${formatEur(jurisdiction.totalSpendingEur, "en")} spending (${formatPerCapita(jurisdiction.perCapitaEur, "en")}/person), ${formatEur(jurisdiction.fiscalBalanceEur, "en", { signed: true })} balance.`
+        : isFi
+          ? "Upotettava Finland Spends -budjettikortti virallisesta vuoden 2025 tilinpäätösdatasta."
+          : "Embeddable Finland Spends budget summary card from official FY 2025 public accounts.",
+      robots: "noindex, follow",
+      canonicalUrl: isFi ? fiUrl : enUrl,
+      alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
+      ogType: "article",
+      ogUrl: isFi ? fiUrl : enUrl,
+      ogImageUrl: jurisdiction
+        ? ogImageForJurisdiction(jurisdiction, locale)
+        : `${CANONICAL_ORIGIN}/og/${locale}.png`,
+      ogImageAlt: jurisdiction
+        ? jurisdiction.name[locale]
+        : "Finland Spends",
+    };
+  }
+
   if (match.kind === "methodology") {
     const enUrl = `${CANONICAL_ORIGIN}/en/methodology`;
     const fiUrl = `${CANONICAL_ORIGIN}/fi/methodology`;
@@ -243,8 +476,8 @@ export function buildPageMeta(match: MatchedPageRoute): PageMeta {
         ? "Menetelmät ja viralliset lähteet — Finland Spends"
         : "Methodology & Official Sources — Finland Spends",
       description: isFi
-        ? "Neljän hallintotason erottelu, vuoden 2023 sote-uudistuksen katkos, viralliset Tilastokeskuksen ja Valtiokonttorin lähteet sekä julkinen JSON-rajapinta."
-        : "Four-tier accounting methodology, 2023 sote reform discontinuity notes, official Statistics Finland and State Treasury sources, and public JSON API.",
+        ? "Neljän hallintotason erottelu, vuoden 2023 sote-uudistuksen katkos, viralliset Tilastokeskuksen, Valtiokonttorin ja Finlexin lähteet sekä julkinen API, RSS ja MCP."
+        : "Four-tier accounting methodology, 2023 sote reform discontinuity notes, official Statistics Finland, State Treasury, and Finlex sources, plus REST API, RSS, and MCP.",
       robots: "index, follow",
       canonicalUrl: isFi ? fiUrl : enUrl,
       alternates: { en: enUrl, fi: fiUrl, xDefault: enUrl },
@@ -392,6 +625,11 @@ export function renderHeadTags(meta: PageMeta): string {
       `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(meta.alternates.xDefault)}" />`,
     );
   }
+  if (meta.rssFeedUrl && meta.rssFeedTitle) {
+    tags.push(
+      `<link rel="alternate" type="application/rss+xml" title="${escapeHtmlAttr(meta.rssFeedTitle)}" href="${escapeHtmlAttr(meta.rssFeedUrl)}" />`,
+    );
+  }
 
   tags.push(
     `<meta property="og:type" content="${meta.ogType}" />`,
@@ -459,7 +697,6 @@ function rewriteHtmlString(html: string, meta: PageMeta): string {
     });
   }
 
-  // Strip replaceable SEO/icon tags before injecting authoritative per-route head tags
   out = out.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "");
   out = out.replace(
     /<meta\b[^>]*\b(?:name\s*=\s*["'](?:description|robots|theme-color|twitter:[^"']+)["']|property\s*=\s*["']og:[^"']+["'])[^>]*\/?>/gi,

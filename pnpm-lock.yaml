@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/inter':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource-variable/newsreader':
+        specifier: ^6.0.1
+        version: 6.0.1
       lucide-react:
         specifier: ^0.483.0
         version: 0.483.0(react@19.3.1)
@@ -293,6 +299,12 @@ packages:
     version: 1.5.0
     engines: {node: '>=20'}
     hasBin: true
+
+  '@fontsource-variable/inter@6.0.1':
+    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
+
+  '@fontsource-variable/newsreader@6.0.1':
+    resolution: {integrity: sha512-CZwXjo1JrctZ0qmO3KMOqolIWubY6ri8Y4YSp/HFoPPLiZYFObYEe8QOVNtTlTndvYY0dRpPmXP+aaw/nvTs4Q==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1452,6 +1464,10 @@ snapshots:
     optional: true
 
   '@ferdousbhai/slop-detector@https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/fcc91372268e92d5e459173a54d14057704119a6': {}
+
+  '@fontsource-variable/inter@6.0.1': {}
+
+  '@fontsource-variable/newsreader@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 
