@@ -278,7 +278,9 @@ export function ComparePage({ locale }: ComparePageProps) {
                       : "bg-paper-subtle text-subtle"
                   }`}
                 >
-                  {summary.entityCount}
+                  {tierId === "state"
+                    ? t(locale, "compareStateYearsCount")
+                    : summary.entityCount}
                 </span>
               </button>
             );
@@ -605,10 +607,6 @@ export function ComparePage({ locale }: ComparePageProps) {
                   );
                 })}
               </div>
-
-              <p className="mt-3 text-[11px] text-muted">
-                {t(locale, "atlasCenterZeroCaption")}
-              </p>
             </div>
           </section>
 

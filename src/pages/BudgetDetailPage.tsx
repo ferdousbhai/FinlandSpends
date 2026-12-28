@@ -234,7 +234,11 @@ export function BudgetDetailPage({
       <div className="space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
           <AppLink
-            to={`${buildHomePath(locale)}#atlas`}
+            to={
+              j.tier === "state"
+                ? buildHomePath(locale)
+                : `${buildHomePath(locale)}#budgets`
+            }
             className="inline-flex items-center gap-1 hover:text-finnish-blue"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />

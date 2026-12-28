@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUp, Search, X } from "lucide-react";
 import {
-  TIER_ORDER,
   formatEur,
   formatPerCapita,
   formatPopulation,
@@ -29,6 +28,14 @@ type SortColumn =
   | "perCapitaEur"
   | "fiscalBalanceEur"
   | "population";
+
+// Central state (1 entity) already has its full budget flow & breakdown above;
+// keep the peer-ranking table strictly to multi-entity tiers.
+const PEER_TIERS: readonly TierId[] = [
+  "county",
+  "municipality",
+  "social_security",
+];
 
 const TIER_LABEL_KEY: Record<TierId, MessageKey> = {
   state: "tierState",
@@ -175,21 +182,16 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
 
   return (
     <section
-      id="atlas"
-      aria-labelledby="atlas-heading"
+      id="budgets"
+      aria-labelledby="budgets-heading"
       className="fs-card scroll-mt-20 p-4 sm:p-6"
     >
       {/* Editorial header + commanding tier total */}
       <div className="flex flex-col gap-4 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h2 id="atlas-heading" className="fs-display text-xl sm:text-2xl">
-              {t(locale, "atlasHeading")}
-            </h2>
-            <span className="fs-pill fs-mono-code text-muted">
-              {tierSummary.esaSectorCode} · {tierSummary.fiscalYear}
-            </span>
-          </div>
+          <h2 id="budgets-heading" className="fs-display text-xl sm:text-2xl">
+            {t(locale, "atlasHeading")}
+          </h2>
 
           <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <span className="fs-display-figure text-3xl text-ink sm:text-4xl">
@@ -218,13 +220,13 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
         )}
       </div>
 
-      {/* Strict 4-tier tab bar */}
+      {/* Multi-entity peer tier tabs */}
       <div
         role="tablist"
         aria-label={t(locale, "atlasTierLabel")}
         className="fs-tab-bar"
       >
-        {TIER_ORDER.map((tierId) => {
+        {PEER_TIERS.map((tierId) => {
           const summary = getTierSummary(tierId);
           const isActive = tierId === activeTier;
           return (
@@ -251,7 +253,7 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
         })}
       </div>
 
-      {/* Search + center-zero legend + compare selection toolbar */}
+      {/* Search + compare selection toolbar */}
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           {tierItems.length > 2 && (
@@ -280,17 +282,6 @@ export function BudgetAtlas({ locale }: BudgetAtlasProps) {
               )}
             </div>
           )}
-
-          <span className="hidden items-center gap-2 text-xs text-muted lg:inline-flex">
-            <span
-              aria-hidden="true"
-              className="inline-flex items-center gap-1"
-            >
-              <span className="inline-block size-2 rounded-[1px] bg-deficit" />
-              <span className="inline-block size-2 rounded-[1px] bg-surplus" />
-            </span>
-            <span>{t(locale, "atlasCenterZeroCaption")}</span>
-          </span>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2.5 sm:justify-end">

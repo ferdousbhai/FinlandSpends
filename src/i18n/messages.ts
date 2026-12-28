@@ -4,7 +4,7 @@ export const MESSAGES_EN = {
   siteName: "Finland Spends",
 
   // Navigation & Footer
-  navAtlas: "Atlas",
+  navAtlas: "Overview",
   navOutliers: "Outliers",
   navCompare: "Compare",
   navTax: "Tax",
@@ -65,15 +65,15 @@ export const MESSAGES_EN = {
   sankeyResetSelection: "Reset",
   sankeyViewStateDetail: "Open state breakdown",
 
-  // 4-Tier Budget Atlas
-  atlasHeading: "4-tier budget atlas",
+  // Sub-national & social fund budgets table
+  atlasHeading: "Public budgets",
   atlasTierLabel: "Government tier",
   tierState: "State",
   tierCounty: "Counties",
   tierMunicipality: "Municipalities",
   tierSocialSecurity: "Social Security",
-  tierMedianLabel: "Tier median",
-  tierEsaTotalLabel: "ESA total",
+  tierMedianLabel: "Median",
+  tierEsaTotalLabel: "Total",
   tierEntities: "entities",
   tierEntity: "entity",
   atlasSearchPlaceholder: "Filter by name or code...",
@@ -92,7 +92,6 @@ export const MESSAGES_EN = {
     "2023 sote reform: 21 wellbeing counties + Helsinki sote division (HVA90) took over €25B+ of health, social, and rescue services from municipalities on 1 Jan 2023.",
   atlasHelsinkiNoteShort:
     "Helsinki's municipal row excludes its separately reported sote division (HVA90, €3.07B in Counties), keeping per-person city figures comparable with Espoo and Tampere.",
-  atlasCenterZeroCaption: "Zero centered; crimson left = deficit, green right = surplus.",
 
   // Historical chart
   historyHeading: "2020–2025 spending & 2023 sote reform",
@@ -232,6 +231,7 @@ export const MESSAGES_EN = {
   compareCategoryCol: "Category",
   compareShareLabel: "Share",
   compareRankCol: "Tier rank",
+  compareStateYearsCount: "3 yrs",
   compareStateYearsHeading: "Central state across fiscal years",
   compareStateYearsNote:
     "Central government has one entity (S1311). Compare its on-budget actuals and 2026 effective budget below.",
@@ -239,7 +239,7 @@ export const MESSAGES_EN = {
     "Kajaani reports audited economic categories (KKTPA) rather than service classes (KKTPP); unmatched categories are left blank.",
 
   // Budget detail page
-  detailBackToAtlas: "Back to atlas",
+  detailBackToAtlas: "Back to overview",
   detailComparePeers: "Compare with peers",
   detailRankOf: "of",
   detailVsMedian: "tier median",
@@ -320,7 +320,7 @@ export const MESSAGES_EN = {
   notFoundAction: "Return to Finland Spends",
 
   // Document titles
-  docTitleHome: "Finland Spends · Finnish Public Spending Atlas",
+  docTitleHome: "Finland Spends · Finnish Public Spending",
   docTitleLeads: "Fiscal Outliers · Finland Spends",
   docTitleTax: "Finnish Taxpayer Receipt (2025) · Finland Spends",
   docTitleSearch: "Search Finnish Spending · Finland Spends",
@@ -337,7 +337,7 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   siteName: "Suomi kuluttaa",
 
   // Navigation & Footer
-  navAtlas: "Talousatlas",
+  navAtlas: "Yleiskatsaus",
   navOutliers: "Poikkeamat",
   navCompare: "Vertaile",
   navTax: "Verokuitti",
@@ -399,15 +399,15 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   sankeyResetSelection: "Tyhjennä",
   sankeyViewStateDetail: "Avaa valtion erittely",
 
-  // 4-Tier Budget Atlas
-  atlasHeading: "4-tasoinen talousatlas",
+  // Sub-national & social fund budgets table
+  atlasHeading: "Julkiset budjetit",
   atlasTierLabel: "Hallintotaso",
   tierState: "Valtio",
   tierCounty: "Hyvinvointialueet",
   tierMunicipality: "Kunnat",
   tierSocialSecurity: "Sosiaaliturvarahastot",
-  tierMedianLabel: "Tason mediaani",
-  tierEsaTotalLabel: "EKT-yhteensä",
+  tierMedianLabel: "Mediaani",
+  tierEsaTotalLabel: "Yhteensä",
   tierEntities: "toimijaa",
   tierEntity: "toimija",
   atlasSearchPlaceholder: "Suodata nimellä tai koodilla...",
@@ -426,8 +426,6 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
     "Vuoden 2023 sote-uudistus: 21 hyvinvointialuetta ja Helsingin sotepe-toimiala (HVA90) ottivat 1.1.2023 kunnilta yli 25 mrd. € sote- ja pelastusmenot.",
   atlasHelsinkiNoteShort:
     "Helsingin kuntarivi ei sisällä erikseen raportoitua sotepe-toimialaa (HVA90, 3,07 mrd. € Hyvinvointialueet-välilehdellä), joten asukaskohtaiset kuntamenot ovat vertailukelpoisia Espooseen ja Tampereeseen.",
-  atlasCenterZeroCaption:
-    "Nollakohta keskellä; punainen vasemmalle = alijäämä, vihreä oikealle = ylijäämä.",
 
   // Historical chart
   historyHeading: "Menokehitys 2020–2025 ja vuoden 2023 sote-uudistus",
@@ -567,6 +565,7 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   compareCategoryCol: "Menoluokka",
   compareShareLabel: "Osuus",
   compareRankCol: "Sijoitus tasolla",
+  compareStateYearsCount: "3 v",
   compareStateYearsHeading: "Valtion budjettitalous vuosittain",
   compareStateYearsNote:
     "Valtionhallinnossa on yksi toimija (S1311). Alla verrataan vuosien 2024–2025 toteumia ja vuoden 2026 talousarviota.",
@@ -574,7 +573,7 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
     "Kajaanin tiedot perustuvat tilinpäätöksen kululajeihin (KKTPA) palveluluokkien (KKTPP) sijaan; puuttuvat rivit jätetään tyhjiksi.",
 
   // Budget detail page
-  detailBackToAtlas: "Takaisin talousatlakseen",
+  detailBackToAtlas: "Takaisin yleiskatsaukseen",
   detailComparePeers: "Vertaile verrokkeihin",
   detailRankOf: "/",
   detailVsMedian: "tason mediaani",
@@ -656,7 +655,7 @@ export const MESSAGES_FI: Record<MessageKey, string> = {
   notFoundAction: "Palaa etusivulle",
 
   // Document titles
-  docTitleHome: "Suomi kuluttaa · Suomen julkisen talouden atlas",
+  docTitleHome: "Suomi kuluttaa · Suomen julkiset menot",
   docTitleLeads: "Talouspoikkeamat · Suomi kuluttaa",
   docTitleTax: "Verokuitti 2025 · Suomi kuluttaa",
   docTitleSearch: "Hae julkisia menoja · Suomi kuluttaa",
