@@ -1,0 +1,2005 @@
+{
+  "generatedAt": "2026-12-28T06:37:10.276Z",
+  "latestActualYear": 2025,
+  "latestBudgetYear": 2026,
+  "population": 5652881,
+  "generalGovConsolidatedSpendingEur": 161771000000,
+  "generalGovConsolidatedRevenueEur": 151072000000,
+  "generalGovBalanceEur": -10699000000,
+  "generalGovPerCapitaEur": 28617,
+  "generalGovEdpDebtEur": 249225000000,
+  "generalGovEdpDebtPctGdp": 88.4,
+  "generalGovBalancePctGdp": -3.8,
+  "generalGovCofog": [
+    {
+      "code": "G10",
+      "slug": "social-protection",
+      "name": {
+        "en": "Social protection",
+        "fi": "Sosiaaliturva"
+      },
+      "amountEur": 73437000000,
+      "sharePct": 45.4,
+      "perCapitaEur": 12991
+    },
+    {
+      "code": "G07",
+      "slug": "health",
+      "name": {
+        "en": "Health",
+        "fi": "Terveydenhuolto"
+      },
+      "amountEur": 21870000000,
+      "sharePct": 13.52,
+      "perCapitaEur": 3869
+    },
+    {
+      "code": "G01",
+      "slug": "general-public-services",
+      "name": {
+        "en": "General public services",
+        "fi": "Yleinen julkishallinto"
+      },
+      "amountEur": 19986000000,
+      "sharePct": 12.35,
+      "perCapitaEur": 3536
+    },
+    {
+      "code": "G09",
+      "slug": "education",
+      "name": {
+        "en": "Education",
+        "fi": "Koulutus"
+      },
+      "amountEur": 17544000000,
+      "sharePct": 10.84,
+      "perCapitaEur": 3104
+    },
+    {
+      "code": "G04",
+      "slug": "economic-affairs",
+      "name": {
+        "en": "Economic affairs",
+        "fi": "Elinkeinoelämän edistäminen"
+      },
+      "amountEur": 13571000000,
+      "sharePct": 8.39,
+      "perCapitaEur": 2401
+    },
+    {
+      "code": "G02",
+      "slug": "defence",
+      "name": {
+        "en": "Defence",
+        "fi": "Puolustus"
+      },
+      "amountEur": 4990000000,
+      "sharePct": 3.08,
+      "perCapitaEur": 883
+    },
+    {
+      "code": "G08",
+      "slug": "recreation-culture-religion",
+      "name": {
+        "en": "Recreation, culture and religion",
+        "fi": "Vapaa-aika, kulttuuri ja uskonto"
+      },
+      "amountEur": 4593000000,
+      "sharePct": 2.84,
+      "perCapitaEur": 813
+    },
+    {
+      "code": "G03",
+      "slug": "public-order-and-safety",
+      "name": {
+        "en": "Public order and safety",
+        "fi": "Yleinen järjestys ja turvallisuus"
+      },
+      "amountEur": 3884000000,
+      "sharePct": 2.4,
+      "perCapitaEur": 687
+    },
+    {
+      "code": "G06",
+      "slug": "housing-and-community",
+      "name": {
+        "en": "Housing and community amenities",
+        "fi": "Asuminen ja yhdyskunnat"
+      },
+      "amountEur": 1245000000,
+      "sharePct": 0.77,
+      "perCapitaEur": 220
+    },
+    {
+      "code": "G05",
+      "slug": "environmental-protection",
+      "name": {
+        "en": "Environmental protection",
+        "fi": "Ympäristönsuojelu"
+      },
+      "amountEur": 651000000,
+      "sharePct": 0.4,
+      "perCapitaEur": 115
+    }
+  ],
+  "stateActuals2025": {
+    "fiscalYear": 2025,
+    "kind": "actual",
+    "totalRevenueExclBorrowingEur": 76605985060,
+    "totalSpendingEur": 89395809685,
+    "fiscalBalanceEur": -12789824625,
+    "netBorrowingEur": 16428186852,
+    "debtInterestEur": 3012684899,
+    "ministries": [
+      {
+        "code": "28",
+        "slug": "finance",
+        "name": {
+          "en": "Ministry of Finance",
+          "fi": "Valtiovarainministeriö"
+        },
+        "amountEur": 40300588105,
+        "sharePct": 45.08,
+        "perCapitaEur": 7129
+      },
+      {
+        "code": "33",
+        "slug": "social-affairs-and-health",
+        "name": {
+          "en": "Ministry of Social Affairs and Health",
+          "fi": "Sosiaali- ja terveysministeriö"
+        },
+        "amountEur": 15331931937,
+        "sharePct": 17.15,
+        "perCapitaEur": 2712
+      },
+      {
+        "code": "29",
+        "slug": "education-and-culture",
+        "name": {
+          "en": "Ministry of Education and Culture",
+          "fi": "Opetus- ja kulttuuriministeriö"
+        },
+        "amountEur": 8601419593,
+        "sharePct": 9.62,
+        "perCapitaEur": 1522
+      },
+      {
+        "code": "27",
+        "slug": "defence",
+        "name": {
+          "en": "Ministry of Defence",
+          "fi": "Puolustusministeriö"
+        },
+        "amountEur": 6422338150,
+        "sharePct": 7.18,
+        "perCapitaEur": 1136
+      },
+      {
+        "code": "31",
+        "slug": "transport-and-communications",
+        "name": {
+          "en": "Ministry of Transport and Communications",
+          "fi": "Liikenne- ja viestintäministeriö"
+        },
+        "amountEur": 3697629259,
+        "sharePct": 4.14,
+        "perCapitaEur": 654
+      },
+      {
+        "code": "32",
+        "slug": "economic-affairs-and-employment",
+        "name": {
+          "en": "Ministry of Economic Affairs and Employment",
+          "fi": "Työ- ja elinkeinoministeriö"
+        },
+        "amountEur": 3043289363,
+        "sharePct": 3.4,
+        "perCapitaEur": 538
+      },
+      {
+        "code": "36",
+        "slug": "debt-interest",
+        "name": {
+          "en": "Interest on Central Government Debt",
+          "fi": "Valtionvelan korot"
+        },
+        "amountEur": 3012684899,
+        "sharePct": 3.37,
+        "perCapitaEur": 533
+      },
+      {
+        "code": "26",
+        "slug": "interior",
+        "name": {
+          "en": "Ministry of the Interior",
+          "fi": "Sisäministeriö"
+        },
+        "amountEur": 2727102833,
+        "sharePct": 3.05,
+        "perCapitaEur": 482
+      },
+      {
+        "code": "30",
+        "slug": "agriculture-and-forestry",
+        "name": {
+          "en": "Ministry of Agriculture and Forestry",
+          "fi": "Maa- ja metsätalousministeriö"
+        },
+        "amountEur": 2686276184,
+        "sharePct": 3,
+        "perCapitaEur": 475
+      },
+      {
+        "code": "24",
+        "slug": "foreign-affairs",
+        "name": {
+          "en": "Ministry for Foreign Affairs",
+          "fi": "Ulkoministeriö"
+        },
+        "amountEur": 1250399330,
+        "sharePct": 1.4,
+        "perCapitaEur": 221
+      },
+      {
+        "code": "25",
+        "slug": "justice",
+        "name": {
+          "en": "Ministry of Justice",
+          "fi": "Oikeusministeriö"
+        },
+        "amountEur": 1234094684,
+        "sharePct": 1.38,
+        "perCapitaEur": 218
+      },
+      {
+        "code": "23",
+        "slug": "prime-ministers-office",
+        "name": {
+          "en": "Prime Minister's Office",
+          "fi": "Valtioneuvoston kanslia"
+        },
+        "amountEur": 544688528,
+        "sharePct": 0.61,
+        "perCapitaEur": 96
+      },
+      {
+        "code": "35",
+        "slug": "environment",
+        "name": {
+          "en": "Ministry of the Environment",
+          "fi": "Ympäristöministeriö"
+        },
+        "amountEur": 356140104,
+        "sharePct": 0.4,
+        "perCapitaEur": 63
+      },
+      {
+        "code": "21",
+        "slug": "parliament",
+        "name": {
+          "en": "Parliament",
+          "fi": "Eduskunta"
+        },
+        "amountEur": 139891984,
+        "sharePct": 0.16,
+        "perCapitaEur": 25
+      },
+      {
+        "code": "22",
+        "slug": "president",
+        "name": {
+          "en": "Office of the President",
+          "fi": "Tasavallan presidentti"
+        },
+        "amountEur": 47334732,
+        "sharePct": 0.05,
+        "perCapitaEur": 8
+      }
+    ],
+    "revenues": [
+      {
+        "code": "11.01.01",
+        "slug": "income-capital-tax",
+        "name": {
+          "en": "Earned & capital income taxes",
+          "fi": "Ansio- ja pääomatuloverot"
+        },
+        "amountEur": 26090029048,
+        "sharePct": 34.06,
+        "perCapitaEur": 4615
+      },
+      {
+        "code": "11.04.01",
+        "slug": "vat",
+        "name": {
+          "en": "Value added tax (VAT)",
+          "fi": "Arvonlisävero"
+        },
+        "amountEur": 22609940770,
+        "sharePct": 29.51,
+        "perCapitaEur": 4000
+      },
+      {
+        "code": "12",
+        "slug": "misc-eu-revenue",
+        "name": {
+          "en": "EU transfers & miscellaneous revenue",
+          "fi": "EU-tulot ja sekalaiset tulot"
+        },
+        "amountEur": 7879600942,
+        "sharePct": 10.29,
+        "perCapitaEur": 1394
+      },
+      {
+        "code": "11.08",
+        "slug": "excise-duties",
+        "name": {
+          "en": "Excise duties (energy, alcohol, tobacco)",
+          "fi": "Valmisteverot (energia, alkoholi, tupakka)"
+        },
+        "amountEur": 6516396125,
+        "sharePct": 8.51,
+        "perCapitaEur": 1153
+      },
+      {
+        "code": "11.01.02",
+        "slug": "corporate-tax",
+        "name": {
+          "en": "Corporate income tax",
+          "fi": "Yhteisövero"
+        },
+        "amountEur": 5387751808,
+        "sharePct": 7.03,
+        "perCapitaEur": 953
+      },
+      {
+        "code": "11.other",
+        "slug": "other-direct-turnover-taxes",
+        "name": {
+          "en": "Inheritance, insurance & other taxes",
+          "fi": "Perintö-, vakuutusmaksu- ja muut verot"
+        },
+        "amountEur": 2938223038,
+        "sharePct": 3.84,
+        "perCapitaEur": 520
+      },
+      {
+        "code": "13",
+        "slug": "dividends-interest-sales",
+        "name": {
+          "en": "Dividends, share sales & interest income",
+          "fi": "Osinko-, myynti- ja korkotulot"
+        },
+        "amountEur": 2846421314,
+        "sharePct": 3.72,
+        "perCapitaEur": 504
+      },
+      {
+        "code": "11.10",
+        "slug": "vehicle-transfer-other-taxes",
+        "name": {
+          "en": "Vehicle, transfer & car taxes",
+          "fi": "Ajoneuvo-, varainsiirto- ja autoverot"
+        },
+        "amountEur": 2075019848,
+        "sharePct": 2.71,
+        "perCapitaEur": 367
+      },
+      {
+        "code": "15.01",
+        "slug": "loan-repayments",
+        "name": {
+          "en": "Loan repayments to the state",
+          "fi": "Valtiolle takaisin maksettavat lainat"
+        },
+        "amountEur": 262602167,
+        "sharePct": 0.34,
+        "perCapitaEur": 46
+      }
+    ],
+    "sankey": {
+      "fiscalYear": 2025,
+      "kind": "actual",
+      "population": 5652881,
+      "totalRevenueEur": 76605985060,
+      "totalSpendingEur": 89395809685,
+      "fiscalBalanceEur": -12789824625,
+      "scaleTotalEur": 89395809685,
+      "inflows": [
+        {
+          "id": "in-income-capital-tax",
+          "code": "11.01.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Earned & capital income taxes",
+            "fi": "Ansio- ja pääomatuloverot"
+          },
+          "amountEur": 26090029048,
+          "sharePct": 29.18,
+          "perCapitaEur": 4615
+        },
+        {
+          "id": "in-vat",
+          "code": "11.04.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Value added tax (VAT)",
+            "fi": "Arvonlisävero"
+          },
+          "amountEur": 22609940770,
+          "sharePct": 25.29,
+          "perCapitaEur": 4000
+        },
+        {
+          "id": "in-misc-eu-revenue",
+          "code": "12",
+          "kind": "revenue",
+          "name": {
+            "en": "EU transfers & miscellaneous revenue",
+            "fi": "EU-tulot ja sekalaiset tulot"
+          },
+          "amountEur": 7879600942,
+          "sharePct": 8.81,
+          "perCapitaEur": 1394
+        },
+        {
+          "id": "in-excise-duties",
+          "code": "11.08",
+          "kind": "revenue",
+          "name": {
+            "en": "Excise duties (energy, alcohol, tobacco)",
+            "fi": "Valmisteverot (energia, alkoholi, tupakka)"
+          },
+          "amountEur": 6516396125,
+          "sharePct": 7.29,
+          "perCapitaEur": 1153
+        },
+        {
+          "id": "in-corporate-tax",
+          "code": "11.01.02",
+          "kind": "revenue",
+          "name": {
+            "en": "Corporate income tax",
+            "fi": "Yhteisövero"
+          },
+          "amountEur": 5387751808,
+          "sharePct": 6.03,
+          "perCapitaEur": 953
+        },
+        {
+          "id": "in-other-direct-turnover-taxes",
+          "code": "11.other",
+          "kind": "revenue",
+          "name": {
+            "en": "Inheritance, insurance & other taxes",
+            "fi": "Perintö-, vakuutusmaksu- ja muut verot"
+          },
+          "amountEur": 2938223038,
+          "sharePct": 3.29,
+          "perCapitaEur": 520
+        },
+        {
+          "id": "in-dividends-interest-sales",
+          "code": "13",
+          "kind": "revenue",
+          "name": {
+            "en": "Dividends, share sales & interest income",
+            "fi": "Osinko-, myynti- ja korkotulot"
+          },
+          "amountEur": 2846421314,
+          "sharePct": 3.18,
+          "perCapitaEur": 504
+        },
+        {
+          "id": "in-vehicle-transfer-other-taxes",
+          "code": "11.10",
+          "kind": "revenue",
+          "name": {
+            "en": "Vehicle, transfer & car taxes",
+            "fi": "Ajoneuvo-, varainsiirto- ja autoverot"
+          },
+          "amountEur": 2075019848,
+          "sharePct": 2.32,
+          "perCapitaEur": 367
+        },
+        {
+          "id": "in-loan-repayments",
+          "code": "15.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Loan repayments to the state",
+            "fi": "Valtiolle takaisin maksettavat lainat"
+          },
+          "amountEur": 262602167,
+          "sharePct": 0.29,
+          "perCapitaEur": 46
+        },
+        {
+          "id": "in-deficit",
+          "code": "DEFICIT",
+          "kind": "deficit",
+          "name": {
+            "en": "Deficit (net borrowing)",
+            "fi": "Alijäämä (nettolainanotto)"
+          },
+          "amountEur": 12789824625,
+          "sharePct": 14.31,
+          "perCapitaEur": 2263
+        }
+      ],
+      "outflows": [
+        {
+          "id": "out-finance",
+          "code": "28",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Finance",
+            "fi": "Valtiovarainministeriö"
+          },
+          "amountEur": 40300588105,
+          "sharePct": 45.08,
+          "perCapitaEur": 7129
+        },
+        {
+          "id": "out-social-affairs-and-health",
+          "code": "33",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Social Affairs and Health",
+            "fi": "Sosiaali- ja terveysministeriö"
+          },
+          "amountEur": 15331931937,
+          "sharePct": 17.15,
+          "perCapitaEur": 2712
+        },
+        {
+          "id": "out-education-and-culture",
+          "code": "29",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Education and Culture",
+            "fi": "Opetus- ja kulttuuriministeriö"
+          },
+          "amountEur": 8601419593,
+          "sharePct": 9.62,
+          "perCapitaEur": 1522
+        },
+        {
+          "id": "out-defence",
+          "code": "27",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Defence",
+            "fi": "Puolustusministeriö"
+          },
+          "amountEur": 6422338150,
+          "sharePct": 7.18,
+          "perCapitaEur": 1136
+        },
+        {
+          "id": "out-transport-and-communications",
+          "code": "31",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Transport and Communications",
+            "fi": "Liikenne- ja viestintäministeriö"
+          },
+          "amountEur": 3697629259,
+          "sharePct": 4.14,
+          "perCapitaEur": 654
+        },
+        {
+          "id": "out-economic-affairs-and-employment",
+          "code": "32",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Economic Affairs and Employment",
+            "fi": "Työ- ja elinkeinoministeriö"
+          },
+          "amountEur": 3043289363,
+          "sharePct": 3.4,
+          "perCapitaEur": 538
+        },
+        {
+          "id": "out-debt-interest",
+          "code": "36",
+          "kind": "spending",
+          "name": {
+            "en": "Interest on Central Government Debt",
+            "fi": "Valtionvelan korot"
+          },
+          "amountEur": 3012684899,
+          "sharePct": 3.37,
+          "perCapitaEur": 533
+        },
+        {
+          "id": "out-interior",
+          "code": "26",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of the Interior",
+            "fi": "Sisäministeriö"
+          },
+          "amountEur": 2727102833,
+          "sharePct": 3.05,
+          "perCapitaEur": 482
+        },
+        {
+          "id": "out-agriculture-and-forestry",
+          "code": "30",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Agriculture and Forestry",
+            "fi": "Maa- ja metsätalousministeriö"
+          },
+          "amountEur": 2686276184,
+          "sharePct": 3,
+          "perCapitaEur": 475
+        },
+        {
+          "id": "out-foreign-affairs",
+          "code": "24",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry for Foreign Affairs",
+            "fi": "Ulkoministeriö"
+          },
+          "amountEur": 1250399330,
+          "sharePct": 1.4,
+          "perCapitaEur": 221
+        },
+        {
+          "id": "out-justice",
+          "code": "25",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Justice",
+            "fi": "Oikeusministeriö"
+          },
+          "amountEur": 1234094684,
+          "sharePct": 1.38,
+          "perCapitaEur": 218
+        },
+        {
+          "id": "out-prime-ministers-office",
+          "code": "23",
+          "kind": "spending",
+          "name": {
+            "en": "Prime Minister's Office",
+            "fi": "Valtioneuvoston kanslia"
+          },
+          "amountEur": 544688528,
+          "sharePct": 0.61,
+          "perCapitaEur": 96
+        },
+        {
+          "id": "out-environment",
+          "code": "35",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of the Environment",
+            "fi": "Ympäristöministeriö"
+          },
+          "amountEur": 356140104,
+          "sharePct": 0.4,
+          "perCapitaEur": 63
+        },
+        {
+          "id": "out-parliament",
+          "code": "21",
+          "kind": "spending",
+          "name": {
+            "en": "Parliament",
+            "fi": "Eduskunta"
+          },
+          "amountEur": 139891984,
+          "sharePct": 0.16,
+          "perCapitaEur": 25
+        },
+        {
+          "id": "out-president",
+          "code": "22",
+          "kind": "spending",
+          "name": {
+            "en": "Office of the President",
+            "fi": "Tasavallan presidentti"
+          },
+          "amountEur": 47334732,
+          "sharePct": 0.05,
+          "perCapitaEur": 8
+        }
+      ]
+    }
+  },
+  "stateActuals2024": {
+    "fiscalYear": 2024,
+    "kind": "actual",
+    "totalRevenueExclBorrowingEur": 74572697770,
+    "totalSpendingEur": 86763948884,
+    "fiscalBalanceEur": -12191251114,
+    "netBorrowingEur": 12133274864,
+    "debtInterestEur": 3206420745,
+    "ministries": [
+      {
+        "code": "28",
+        "slug": "finance",
+        "name": {
+          "en": "Ministry of Finance",
+          "fi": "Valtiovarainministeriö"
+        },
+        "amountEur": 37789235208,
+        "sharePct": 43.55,
+        "perCapitaEur": 6705
+      },
+      {
+        "code": "33",
+        "slug": "social-affairs-and-health",
+        "name": {
+          "en": "Ministry of Social Affairs and Health",
+          "fi": "Sosiaali- ja terveysministeriö"
+        },
+        "amountEur": 16217923172,
+        "sharePct": 18.69,
+        "perCapitaEur": 2878
+      },
+      {
+        "code": "29",
+        "slug": "education-and-culture",
+        "name": {
+          "en": "Ministry of Education and Culture",
+          "fi": "Opetus- ja kulttuuriministeriö"
+        },
+        "amountEur": 8077786581,
+        "sharePct": 9.31,
+        "perCapitaEur": 1433
+      },
+      {
+        "code": "27",
+        "slug": "defence",
+        "name": {
+          "en": "Ministry of Defence",
+          "fi": "Puolustusministeriö"
+        },
+        "amountEur": 5564555422,
+        "sharePct": 6.41,
+        "perCapitaEur": 987
+      },
+      {
+        "code": "31",
+        "slug": "transport-and-communications",
+        "name": {
+          "en": "Ministry of Transport and Communications",
+          "fi": "Liikenne- ja viestintäministeriö"
+        },
+        "amountEur": 4004548830,
+        "sharePct": 4.62,
+        "perCapitaEur": 711
+      },
+      {
+        "code": "32",
+        "slug": "economic-affairs-and-employment",
+        "name": {
+          "en": "Ministry of Economic Affairs and Employment",
+          "fi": "Työ- ja elinkeinoministeriö"
+        },
+        "amountEur": 3386931589,
+        "sharePct": 3.9,
+        "perCapitaEur": 601
+      },
+      {
+        "code": "36",
+        "slug": "debt-interest",
+        "name": {
+          "en": "Interest on Central Government Debt",
+          "fi": "Valtionvelan korot"
+        },
+        "amountEur": 3206420745,
+        "sharePct": 3.7,
+        "perCapitaEur": 569
+      },
+      {
+        "code": "30",
+        "slug": "agriculture-and-forestry",
+        "name": {
+          "en": "Ministry of Agriculture and Forestry",
+          "fi": "Maa- ja metsätalousministeriö"
+        },
+        "amountEur": 2812132233,
+        "sharePct": 3.24,
+        "perCapitaEur": 499
+      },
+      {
+        "code": "26",
+        "slug": "interior",
+        "name": {
+          "en": "Ministry of the Interior",
+          "fi": "Sisäministeriö"
+        },
+        "amountEur": 2466323944,
+        "sharePct": 2.84,
+        "perCapitaEur": 438
+      },
+      {
+        "code": "25",
+        "slug": "justice",
+        "name": {
+          "en": "Ministry of Justice",
+          "fi": "Oikeusministeriö"
+        },
+        "amountEur": 1228855860,
+        "sharePct": 1.42,
+        "perCapitaEur": 218
+      },
+      {
+        "code": "24",
+        "slug": "foreign-affairs",
+        "name": {
+          "en": "Ministry for Foreign Affairs",
+          "fi": "Ulkoministeriö"
+        },
+        "amountEur": 1209434745,
+        "sharePct": 1.39,
+        "perCapitaEur": 215
+      },
+      {
+        "code": "35",
+        "slug": "environment",
+        "name": {
+          "en": "Ministry of the Environment",
+          "fi": "Ympäristöministeriö"
+        },
+        "amountEur": 340094270,
+        "sharePct": 0.39,
+        "perCapitaEur": 60
+      },
+      {
+        "code": "23",
+        "slug": "prime-ministers-office",
+        "name": {
+          "en": "Prime Minister's Office",
+          "fi": "Valtioneuvoston kanslia"
+        },
+        "amountEur": 271616715,
+        "sharePct": 0.31,
+        "perCapitaEur": 48
+      },
+      {
+        "code": "21",
+        "slug": "parliament",
+        "name": {
+          "en": "Parliament",
+          "fi": "Eduskunta"
+        },
+        "amountEur": 140423201,
+        "sharePct": 0.16,
+        "perCapitaEur": 25
+      },
+      {
+        "code": "22",
+        "slug": "president",
+        "name": {
+          "en": "Office of the President",
+          "fi": "Tasavallan presidentti"
+        },
+        "amountEur": 47666369,
+        "sharePct": 0.05,
+        "perCapitaEur": 8
+      }
+    ],
+    "revenues": [
+      {
+        "code": "11.01.01",
+        "slug": "income-capital-tax",
+        "name": {
+          "en": "Earned & capital income taxes",
+          "fi": "Ansio- ja pääomatuloverot"
+        },
+        "amountEur": 25677724023,
+        "sharePct": 34.43,
+        "perCapitaEur": 4556
+      },
+      {
+        "code": "11.04.01",
+        "slug": "vat",
+        "name": {
+          "en": "Value added tax (VAT)",
+          "fi": "Arvonlisävero"
+        },
+        "amountEur": 21558029290,
+        "sharePct": 28.91,
+        "perCapitaEur": 3825
+      },
+      {
+        "code": "12",
+        "slug": "misc-eu-revenue",
+        "name": {
+          "en": "EU transfers & miscellaneous revenue",
+          "fi": "EU-tulot ja sekalaiset tulot"
+        },
+        "amountEur": 7760173543,
+        "sharePct": 10.41,
+        "perCapitaEur": 1377
+      },
+      {
+        "code": "11.08",
+        "slug": "excise-duties",
+        "name": {
+          "en": "Excise duties (energy, alcohol, tobacco)",
+          "fi": "Valmisteverot (energia, alkoholi, tupakka)"
+        },
+        "amountEur": 6832942941,
+        "sharePct": 9.16,
+        "perCapitaEur": 1212
+      },
+      {
+        "code": "11.01.02",
+        "slug": "corporate-tax",
+        "name": {
+          "en": "Corporate income tax",
+          "fi": "Yhteisövero"
+        },
+        "amountEur": 5428942812,
+        "sharePct": 7.28,
+        "perCapitaEur": 963
+      },
+      {
+        "code": "11.other",
+        "slug": "other-direct-turnover-taxes",
+        "name": {
+          "en": "Inheritance, insurance & other taxes",
+          "fi": "Perintö-, vakuutusmaksu- ja muut verot"
+        },
+        "amountEur": 2887231584,
+        "sharePct": 3.87,
+        "perCapitaEur": 512
+      },
+      {
+        "code": "13",
+        "slug": "dividends-interest-sales",
+        "name": {
+          "en": "Dividends, share sales & interest income",
+          "fi": "Osinko-, myynti- ja korkotulot"
+        },
+        "amountEur": 2141238826,
+        "sharePct": 2.87,
+        "perCapitaEur": 380
+      },
+      {
+        "code": "11.10",
+        "slug": "vehicle-transfer-other-taxes",
+        "name": {
+          "en": "Vehicle, transfer & car taxes",
+          "fi": "Ajoneuvo-, varainsiirto- ja autoverot"
+        },
+        "amountEur": 2057454341,
+        "sharePct": 2.76,
+        "perCapitaEur": 365
+      },
+      {
+        "code": "15.01",
+        "slug": "loan-repayments",
+        "name": {
+          "en": "Loan repayments to the state",
+          "fi": "Valtiolle takaisin maksettavat lainat"
+        },
+        "amountEur": 228960410,
+        "sharePct": 0.31,
+        "perCapitaEur": 41
+      }
+    ],
+    "sankey": {
+      "fiscalYear": 2024,
+      "kind": "actual",
+      "population": 5635971,
+      "totalRevenueEur": 74572697770,
+      "totalSpendingEur": 86763948884,
+      "fiscalBalanceEur": -12191251114,
+      "scaleTotalEur": 86763948884,
+      "inflows": [
+        {
+          "id": "in-income-capital-tax",
+          "code": "11.01.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Earned & capital income taxes",
+            "fi": "Ansio- ja pääomatuloverot"
+          },
+          "amountEur": 25677724023,
+          "sharePct": 29.59,
+          "perCapitaEur": 4556
+        },
+        {
+          "id": "in-vat",
+          "code": "11.04.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Value added tax (VAT)",
+            "fi": "Arvonlisävero"
+          },
+          "amountEur": 21558029290,
+          "sharePct": 24.85,
+          "perCapitaEur": 3825
+        },
+        {
+          "id": "in-misc-eu-revenue",
+          "code": "12",
+          "kind": "revenue",
+          "name": {
+            "en": "EU transfers & miscellaneous revenue",
+            "fi": "EU-tulot ja sekalaiset tulot"
+          },
+          "amountEur": 7760173543,
+          "sharePct": 8.94,
+          "perCapitaEur": 1377
+        },
+        {
+          "id": "in-excise-duties",
+          "code": "11.08",
+          "kind": "revenue",
+          "name": {
+            "en": "Excise duties (energy, alcohol, tobacco)",
+            "fi": "Valmisteverot (energia, alkoholi, tupakka)"
+          },
+          "amountEur": 6832942941,
+          "sharePct": 7.88,
+          "perCapitaEur": 1212
+        },
+        {
+          "id": "in-corporate-tax",
+          "code": "11.01.02",
+          "kind": "revenue",
+          "name": {
+            "en": "Corporate income tax",
+            "fi": "Yhteisövero"
+          },
+          "amountEur": 5428942812,
+          "sharePct": 6.26,
+          "perCapitaEur": 963
+        },
+        {
+          "id": "in-other-direct-turnover-taxes",
+          "code": "11.other",
+          "kind": "revenue",
+          "name": {
+            "en": "Inheritance, insurance & other taxes",
+            "fi": "Perintö-, vakuutusmaksu- ja muut verot"
+          },
+          "amountEur": 2887231584,
+          "sharePct": 3.33,
+          "perCapitaEur": 512
+        },
+        {
+          "id": "in-dividends-interest-sales",
+          "code": "13",
+          "kind": "revenue",
+          "name": {
+            "en": "Dividends, share sales & interest income",
+            "fi": "Osinko-, myynti- ja korkotulot"
+          },
+          "amountEur": 2141238826,
+          "sharePct": 2.47,
+          "perCapitaEur": 380
+        },
+        {
+          "id": "in-vehicle-transfer-other-taxes",
+          "code": "11.10",
+          "kind": "revenue",
+          "name": {
+            "en": "Vehicle, transfer & car taxes",
+            "fi": "Ajoneuvo-, varainsiirto- ja autoverot"
+          },
+          "amountEur": 2057454341,
+          "sharePct": 2.37,
+          "perCapitaEur": 365
+        },
+        {
+          "id": "in-loan-repayments",
+          "code": "15.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Loan repayments to the state",
+            "fi": "Valtiolle takaisin maksettavat lainat"
+          },
+          "amountEur": 228960410,
+          "sharePct": 0.26,
+          "perCapitaEur": 41
+        },
+        {
+          "id": "in-deficit",
+          "code": "DEFICIT",
+          "kind": "deficit",
+          "name": {
+            "en": "Deficit (net borrowing)",
+            "fi": "Alijäämä (nettolainanotto)"
+          },
+          "amountEur": 12191251114,
+          "sharePct": 14.05,
+          "perCapitaEur": 2163
+        }
+      ],
+      "outflows": [
+        {
+          "id": "out-finance",
+          "code": "28",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Finance",
+            "fi": "Valtiovarainministeriö"
+          },
+          "amountEur": 37789235208,
+          "sharePct": 43.55,
+          "perCapitaEur": 6705
+        },
+        {
+          "id": "out-social-affairs-and-health",
+          "code": "33",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Social Affairs and Health",
+            "fi": "Sosiaali- ja terveysministeriö"
+          },
+          "amountEur": 16217923172,
+          "sharePct": 18.69,
+          "perCapitaEur": 2878
+        },
+        {
+          "id": "out-education-and-culture",
+          "code": "29",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Education and Culture",
+            "fi": "Opetus- ja kulttuuriministeriö"
+          },
+          "amountEur": 8077786581,
+          "sharePct": 9.31,
+          "perCapitaEur": 1433
+        },
+        {
+          "id": "out-defence",
+          "code": "27",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Defence",
+            "fi": "Puolustusministeriö"
+          },
+          "amountEur": 5564555422,
+          "sharePct": 6.41,
+          "perCapitaEur": 987
+        },
+        {
+          "id": "out-transport-and-communications",
+          "code": "31",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Transport and Communications",
+            "fi": "Liikenne- ja viestintäministeriö"
+          },
+          "amountEur": 4004548830,
+          "sharePct": 4.62,
+          "perCapitaEur": 711
+        },
+        {
+          "id": "out-economic-affairs-and-employment",
+          "code": "32",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Economic Affairs and Employment",
+            "fi": "Työ- ja elinkeinoministeriö"
+          },
+          "amountEur": 3386931589,
+          "sharePct": 3.9,
+          "perCapitaEur": 601
+        },
+        {
+          "id": "out-debt-interest",
+          "code": "36",
+          "kind": "spending",
+          "name": {
+            "en": "Interest on Central Government Debt",
+            "fi": "Valtionvelan korot"
+          },
+          "amountEur": 3206420745,
+          "sharePct": 3.7,
+          "perCapitaEur": 569
+        },
+        {
+          "id": "out-agriculture-and-forestry",
+          "code": "30",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Agriculture and Forestry",
+            "fi": "Maa- ja metsätalousministeriö"
+          },
+          "amountEur": 2812132233,
+          "sharePct": 3.24,
+          "perCapitaEur": 499
+        },
+        {
+          "id": "out-interior",
+          "code": "26",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of the Interior",
+            "fi": "Sisäministeriö"
+          },
+          "amountEur": 2466323944,
+          "sharePct": 2.84,
+          "perCapitaEur": 438
+        },
+        {
+          "id": "out-justice",
+          "code": "25",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Justice",
+            "fi": "Oikeusministeriö"
+          },
+          "amountEur": 1228855860,
+          "sharePct": 1.42,
+          "perCapitaEur": 218
+        },
+        {
+          "id": "out-foreign-affairs",
+          "code": "24",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry for Foreign Affairs",
+            "fi": "Ulkoministeriö"
+          },
+          "amountEur": 1209434745,
+          "sharePct": 1.39,
+          "perCapitaEur": 215
+        },
+        {
+          "id": "out-environment",
+          "code": "35",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of the Environment",
+            "fi": "Ympäristöministeriö"
+          },
+          "amountEur": 340094270,
+          "sharePct": 0.39,
+          "perCapitaEur": 60
+        },
+        {
+          "id": "out-prime-ministers-office",
+          "code": "23",
+          "kind": "spending",
+          "name": {
+            "en": "Prime Minister's Office",
+            "fi": "Valtioneuvoston kanslia"
+          },
+          "amountEur": 271616715,
+          "sharePct": 0.31,
+          "perCapitaEur": 48
+        },
+        {
+          "id": "out-parliament",
+          "code": "21",
+          "kind": "spending",
+          "name": {
+            "en": "Parliament",
+            "fi": "Eduskunta"
+          },
+          "amountEur": 140423201,
+          "sharePct": 0.16,
+          "perCapitaEur": 25
+        },
+        {
+          "id": "out-president",
+          "code": "22",
+          "kind": "spending",
+          "name": {
+            "en": "Office of the President",
+            "fi": "Tasavallan presidentti"
+          },
+          "amountEur": 47666369,
+          "sharePct": 0.05,
+          "perCapitaEur": 8
+        }
+      ]
+    }
+  },
+  "stateBudget2026": {
+    "fiscalYear": 2026,
+    "kind": "budget",
+    "totalRevenueExclBorrowingEur": 81222085000,
+    "totalSpendingEur": 91836719000,
+    "fiscalBalanceEur": -10614634000,
+    "netBorrowingEur": 10614634000,
+    "debtInterestEur": 3546941000,
+    "ministries": [
+      {
+        "code": "28",
+        "slug": "finance",
+        "name": {
+          "en": "Ministry of Finance",
+          "fi": "Valtiovarainministeriö"
+        },
+        "amountEur": 42253386000,
+        "sharePct": 46.01,
+        "perCapitaEur": 7475
+      },
+      {
+        "code": "33",
+        "slug": "social-affairs-and-health",
+        "name": {
+          "en": "Ministry of Social Affairs and Health",
+          "fi": "Sosiaali- ja terveysministeriö"
+        },
+        "amountEur": 14709639000,
+        "sharePct": 16.02,
+        "perCapitaEur": 2602
+      },
+      {
+        "code": "29",
+        "slug": "education-and-culture",
+        "name": {
+          "en": "Ministry of Education and Culture",
+          "fi": "Opetus- ja kulttuuriministeriö"
+        },
+        "amountEur": 9010779000,
+        "sharePct": 9.81,
+        "perCapitaEur": 1594
+      },
+      {
+        "code": "27",
+        "slug": "defence",
+        "name": {
+          "en": "Ministry of Defence",
+          "fi": "Puolustusministeriö"
+        },
+        "amountEur": 6660962000,
+        "sharePct": 7.25,
+        "perCapitaEur": 1178
+      },
+      {
+        "code": "31",
+        "slug": "transport-and-communications",
+        "name": {
+          "en": "Ministry of Transport and Communications",
+          "fi": "Liikenne- ja viestintäministeriö"
+        },
+        "amountEur": 3995258000,
+        "sharePct": 4.35,
+        "perCapitaEur": 707
+      },
+      {
+        "code": "36",
+        "slug": "debt-interest",
+        "name": {
+          "en": "Interest on Central Government Debt",
+          "fi": "Valtionvelan korot"
+        },
+        "amountEur": 3546941000,
+        "sharePct": 3.86,
+        "perCapitaEur": 627
+      },
+      {
+        "code": "32",
+        "slug": "economic-affairs-and-employment",
+        "name": {
+          "en": "Ministry of Economic Affairs and Employment",
+          "fi": "Työ- ja elinkeinoministeriö"
+        },
+        "amountEur": 3432259000,
+        "sharePct": 3.74,
+        "perCapitaEur": 607
+      },
+      {
+        "code": "30",
+        "slug": "agriculture-and-forestry",
+        "name": {
+          "en": "Ministry of Agriculture and Forestry",
+          "fi": "Maa- ja metsätalousministeriö"
+        },
+        "amountEur": 2586154000,
+        "sharePct": 2.82,
+        "perCapitaEur": 457
+      },
+      {
+        "code": "26",
+        "slug": "interior",
+        "name": {
+          "en": "Ministry of the Interior",
+          "fi": "Sisäministeriö"
+        },
+        "amountEur": 2270877000,
+        "sharePct": 2.47,
+        "perCapitaEur": 402
+      },
+      {
+        "code": "25",
+        "slug": "justice",
+        "name": {
+          "en": "Ministry of Justice",
+          "fi": "Oikeusministeriö"
+        },
+        "amountEur": 1288793000,
+        "sharePct": 1.4,
+        "perCapitaEur": 228
+      },
+      {
+        "code": "24",
+        "slug": "foreign-affairs",
+        "name": {
+          "en": "Ministry for Foreign Affairs",
+          "fi": "Ulkoministeriö"
+        },
+        "amountEur": 1161416000,
+        "sharePct": 1.26,
+        "perCapitaEur": 205
+      },
+      {
+        "code": "35",
+        "slug": "environment",
+        "name": {
+          "en": "Ministry of the Environment",
+          "fi": "Ympäristöministeriö"
+        },
+        "amountEur": 494340000,
+        "sharePct": 0.54,
+        "perCapitaEur": 87
+      },
+      {
+        "code": "23",
+        "slug": "prime-ministers-office",
+        "name": {
+          "en": "Prime Minister's Office",
+          "fi": "Valtioneuvoston kanslia"
+        },
+        "amountEur": 246130000,
+        "sharePct": 0.27,
+        "perCapitaEur": 44
+      },
+      {
+        "code": "21",
+        "slug": "parliament",
+        "name": {
+          "en": "Parliament",
+          "fi": "Eduskunta"
+        },
+        "amountEur": 149350000,
+        "sharePct": 0.16,
+        "perCapitaEur": 26
+      },
+      {
+        "code": "22",
+        "slug": "president",
+        "name": {
+          "en": "Office of the President",
+          "fi": "Tasavallan presidentti"
+        },
+        "amountEur": 30435000,
+        "sharePct": 0.03,
+        "perCapitaEur": 5
+      }
+    ],
+    "revenues": [
+      {
+        "code": "11.01.01",
+        "slug": "income-capital-tax",
+        "name": {
+          "en": "Earned & capital income taxes",
+          "fi": "Ansio- ja pääomatuloverot"
+        },
+        "amountEur": 26167000000,
+        "sharePct": 32.22,
+        "perCapitaEur": 4629
+      },
+      {
+        "code": "11.04.01",
+        "slug": "vat",
+        "name": {
+          "en": "Value added tax (VAT)",
+          "fi": "Arvonlisävero"
+        },
+        "amountEur": 23829000000,
+        "sharePct": 29.34,
+        "perCapitaEur": 4215
+      },
+      {
+        "code": "12",
+        "slug": "misc-eu-revenue",
+        "name": {
+          "en": "EU transfers & miscellaneous revenue",
+          "fi": "EU-tulot ja sekalaiset tulot"
+        },
+        "amountEur": 10645929000,
+        "sharePct": 13.11,
+        "perCapitaEur": 1883
+      },
+      {
+        "code": "11.08",
+        "slug": "excise-duties",
+        "name": {
+          "en": "Excise duties (energy, alcohol, tobacco)",
+          "fi": "Valmisteverot (energia, alkoholi, tupakka)"
+        },
+        "amountEur": 6530000000,
+        "sharePct": 8.04,
+        "perCapitaEur": 1155
+      },
+      {
+        "code": "11.01.02",
+        "slug": "corporate-tax",
+        "name": {
+          "en": "Corporate income tax",
+          "fi": "Yhteisövero"
+        },
+        "amountEur": 6004000000,
+        "sharePct": 7.39,
+        "perCapitaEur": 1062
+      },
+      {
+        "code": "11.other",
+        "slug": "other-direct-turnover-taxes",
+        "name": {
+          "en": "Inheritance, insurance & other taxes",
+          "fi": "Perintö-, vakuutusmaksu- ja muut verot"
+        },
+        "amountEur": 3806173000,
+        "sharePct": 4.69,
+        "perCapitaEur": 673
+      },
+      {
+        "code": "11.10",
+        "slug": "vehicle-transfer-other-taxes",
+        "name": {
+          "en": "Vehicle, transfer & car taxes",
+          "fi": "Ajoneuvo-, varainsiirto- ja autoverot"
+        },
+        "amountEur": 2117000000,
+        "sharePct": 2.61,
+        "perCapitaEur": 374
+      },
+      {
+        "code": "13",
+        "slug": "dividends-interest-sales",
+        "name": {
+          "en": "Dividends, share sales & interest income",
+          "fi": "Osinko-, myynti- ja korkotulot"
+        },
+        "amountEur": 2052102000,
+        "sharePct": 2.53,
+        "perCapitaEur": 363
+      },
+      {
+        "code": "15.01",
+        "slug": "loan-repayments",
+        "name": {
+          "en": "Loan repayments to the state",
+          "fi": "Valtiolle takaisin maksettavat lainat"
+        },
+        "amountEur": 70881000,
+        "sharePct": 0.09,
+        "perCapitaEur": 13
+      }
+    ],
+    "sankey": {
+      "fiscalYear": 2026,
+      "kind": "budget",
+      "population": 5652881,
+      "totalRevenueEur": 81222085000,
+      "totalSpendingEur": 91836719000,
+      "fiscalBalanceEur": -10614634000,
+      "scaleTotalEur": 91836719000,
+      "inflows": [
+        {
+          "id": "in-income-capital-tax",
+          "code": "11.01.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Earned & capital income taxes",
+            "fi": "Ansio- ja pääomatuloverot"
+          },
+          "amountEur": 26167000000,
+          "sharePct": 28.49,
+          "perCapitaEur": 4629
+        },
+        {
+          "id": "in-vat",
+          "code": "11.04.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Value added tax (VAT)",
+            "fi": "Arvonlisävero"
+          },
+          "amountEur": 23829000000,
+          "sharePct": 25.95,
+          "perCapitaEur": 4215
+        },
+        {
+          "id": "in-misc-eu-revenue",
+          "code": "12",
+          "kind": "revenue",
+          "name": {
+            "en": "EU transfers & miscellaneous revenue",
+            "fi": "EU-tulot ja sekalaiset tulot"
+          },
+          "amountEur": 10645929000,
+          "sharePct": 11.59,
+          "perCapitaEur": 1883
+        },
+        {
+          "id": "in-excise-duties",
+          "code": "11.08",
+          "kind": "revenue",
+          "name": {
+            "en": "Excise duties (energy, alcohol, tobacco)",
+            "fi": "Valmisteverot (energia, alkoholi, tupakka)"
+          },
+          "amountEur": 6530000000,
+          "sharePct": 7.11,
+          "perCapitaEur": 1155
+        },
+        {
+          "id": "in-corporate-tax",
+          "code": "11.01.02",
+          "kind": "revenue",
+          "name": {
+            "en": "Corporate income tax",
+            "fi": "Yhteisövero"
+          },
+          "amountEur": 6004000000,
+          "sharePct": 6.54,
+          "perCapitaEur": 1062
+        },
+        {
+          "id": "in-other-direct-turnover-taxes",
+          "code": "11.other",
+          "kind": "revenue",
+          "name": {
+            "en": "Inheritance, insurance & other taxes",
+            "fi": "Perintö-, vakuutusmaksu- ja muut verot"
+          },
+          "amountEur": 3806173000,
+          "sharePct": 4.14,
+          "perCapitaEur": 673
+        },
+        {
+          "id": "in-vehicle-transfer-other-taxes",
+          "code": "11.10",
+          "kind": "revenue",
+          "name": {
+            "en": "Vehicle, transfer & car taxes",
+            "fi": "Ajoneuvo-, varainsiirto- ja autoverot"
+          },
+          "amountEur": 2117000000,
+          "sharePct": 2.31,
+          "perCapitaEur": 374
+        },
+        {
+          "id": "in-dividends-interest-sales",
+          "code": "13",
+          "kind": "revenue",
+          "name": {
+            "en": "Dividends, share sales & interest income",
+            "fi": "Osinko-, myynti- ja korkotulot"
+          },
+          "amountEur": 2052102000,
+          "sharePct": 2.23,
+          "perCapitaEur": 363
+        },
+        {
+          "id": "in-loan-repayments",
+          "code": "15.01",
+          "kind": "revenue",
+          "name": {
+            "en": "Loan repayments to the state",
+            "fi": "Valtiolle takaisin maksettavat lainat"
+          },
+          "amountEur": 70881000,
+          "sharePct": 0.08,
+          "perCapitaEur": 13
+        },
+        {
+          "id": "in-deficit",
+          "code": "DEFICIT",
+          "kind": "deficit",
+          "name": {
+            "en": "Deficit (net borrowing)",
+            "fi": "Alijäämä (nettolainanotto)"
+          },
+          "amountEur": 10614634000,
+          "sharePct": 11.56,
+          "perCapitaEur": 1878
+        }
+      ],
+      "outflows": [
+        {
+          "id": "out-finance",
+          "code": "28",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Finance",
+            "fi": "Valtiovarainministeriö"
+          },
+          "amountEur": 42253386000,
+          "sharePct": 46.01,
+          "perCapitaEur": 7475
+        },
+        {
+          "id": "out-social-affairs-and-health",
+          "code": "33",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Social Affairs and Health",
+            "fi": "Sosiaali- ja terveysministeriö"
+          },
+          "amountEur": 14709639000,
+          "sharePct": 16.02,
+          "perCapitaEur": 2602
+        },
+        {
+          "id": "out-education-and-culture",
+          "code": "29",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Education and Culture",
+            "fi": "Opetus- ja kulttuuriministeriö"
+          },
+          "amountEur": 9010779000,
+          "sharePct": 9.81,
+          "perCapitaEur": 1594
+        },
+        {
+          "id": "out-defence",
+          "code": "27",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Defence",
+            "fi": "Puolustusministeriö"
+          },
+          "amountEur": 6660962000,
+          "sharePct": 7.25,
+          "perCapitaEur": 1178
+        },
+        {
+          "id": "out-transport-and-communications",
+          "code": "31",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Transport and Communications",
+            "fi": "Liikenne- ja viestintäministeriö"
+          },
+          "amountEur": 3995258000,
+          "sharePct": 4.35,
+          "perCapitaEur": 707
+        },
+        {
+          "id": "out-debt-interest",
+          "code": "36",
+          "kind": "spending",
+          "name": {
+            "en": "Interest on Central Government Debt",
+            "fi": "Valtionvelan korot"
+          },
+          "amountEur": 3546941000,
+          "sharePct": 3.86,
+          "perCapitaEur": 627
+        },
+        {
+          "id": "out-economic-affairs-and-employment",
+          "code": "32",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Economic Affairs and Employment",
+            "fi": "Työ- ja elinkeinoministeriö"
+          },
+          "amountEur": 3432259000,
+          "sharePct": 3.74,
+          "perCapitaEur": 607
+        },
+        {
+          "id": "out-agriculture-and-forestry",
+          "code": "30",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Agriculture and Forestry",
+            "fi": "Maa- ja metsätalousministeriö"
+          },
+          "amountEur": 2586154000,
+          "sharePct": 2.82,
+          "perCapitaEur": 457
+        },
+        {
+          "id": "out-interior",
+          "code": "26",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of the Interior",
+            "fi": "Sisäministeriö"
+          },
+          "amountEur": 2270877000,
+          "sharePct": 2.47,
+          "perCapitaEur": 402
+        },
+        {
+          "id": "out-justice",
+          "code": "25",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of Justice",
+            "fi": "Oikeusministeriö"
+          },
+          "amountEur": 1288793000,
+          "sharePct": 1.4,
+          "perCapitaEur": 228
+        },
+        {
+          "id": "out-foreign-affairs",
+          "code": "24",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry for Foreign Affairs",
+            "fi": "Ulkoministeriö"
+          },
+          "amountEur": 1161416000,
+          "sharePct": 1.26,
+          "perCapitaEur": 205
+        },
+        {
+          "id": "out-environment",
+          "code": "35",
+          "kind": "spending",
+          "name": {
+            "en": "Ministry of the Environment",
+            "fi": "Ympäristöministeriö"
+          },
+          "amountEur": 494340000,
+          "sharePct": 0.54,
+          "perCapitaEur": 87
+        },
+        {
+          "id": "out-prime-ministers-office",
+          "code": "23",
+          "kind": "spending",
+          "name": {
+            "en": "Prime Minister's Office",
+            "fi": "Valtioneuvoston kanslia"
+          },
+          "amountEur": 246130000,
+          "sharePct": 0.27,
+          "perCapitaEur": 44
+        },
+        {
+          "id": "out-parliament",
+          "code": "21",
+          "kind": "spending",
+          "name": {
+            "en": "Parliament",
+            "fi": "Eduskunta"
+          },
+          "amountEur": 149350000,
+          "sharePct": 0.16,
+          "perCapitaEur": 26
+        },
+        {
+          "id": "out-president",
+          "code": "22",
+          "kind": "spending",
+          "name": {
+            "en": "Office of the President",
+            "fi": "Tasavallan presidentti"
+          },
+          "amountEur": 30435000,
+          "sharePct": 0.03,
+          "perCapitaEur": 5
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "year": 2020,
+      "population": 5533793,
+      "generalGovConsolidatedSpendingEur": 133447000000,
+      "generalGovConsolidatedRevenueEur": 120365000000,
+      "generalGovBalanceEur": -13082000000,
+      "generalGovEdpDebtEur": 178040000000,
+      "generalGovEdpDebtPctGdp": 75.3,
+      "generalGovBalancePctGdp": -5.5,
+      "stateSpendingEur": 69754000000,
+      "stateBalanceEur": -13026000000,
+      "stateEdpDebtEur": 144232000000,
+      "stateBudgetaryDebtEur": 124833000000,
+      "stateDebtInterestEur": 903000000,
+      "countiesSpendingEur": 0,
+      "municipalitiesSpendingEur": 52191000000,
+      "socialSecuritySpendingEur": 49174000000
+    },
+    {
+      "year": 2021,
+      "population": 5548241,
+      "generalGovConsolidatedSpendingEur": 137103000000,
+      "generalGovConsolidatedRevenueEur": 130505000000,
+      "generalGovBalanceEur": -6598000000,
+      "generalGovEdpDebtEur": 181911000000,
+      "generalGovEdpDebtPctGdp": 73.1,
+      "generalGovBalancePctGdp": -2.7,
+      "stateSpendingEur": 69554000000,
+      "stateBalanceEur": -8188000000,
+      "stateEdpDebtEur": 148248000000,
+      "stateBudgetaryDebtEur": 128696000000,
+      "stateDebtInterestEur": 788000000,
+      "countiesSpendingEur": 0,
+      "municipalitiesSpendingEur": 54748000000,
+      "socialSecuritySpendingEur": 49885000000
+    },
+    {
+      "year": 2022,
+      "population": 5563970,
+      "generalGovConsolidatedSpendingEur": 140085000000,
+      "generalGovConsolidatedRevenueEur": 139608000000,
+      "generalGovBalanceEur": -477000000,
+      "generalGovEdpDebtEur": 196844000000,
+      "generalGovEdpDebtPctGdp": 74.1,
+      "generalGovBalancePctGdp": -0.2,
+      "stateSpendingEur": 70351000000,
+      "stateBalanceEur": -3598000000,
+      "stateEdpDebtEur": 160668000000,
+      "stateBudgetaryDebtEur": 141628000000,
+      "stateDebtInterestEur": 840000000,
+      "countiesSpendingEur": 0,
+      "municipalitiesSpendingEur": 56841000000,
+      "socialSecuritySpendingEur": 50217000000
+    },
+    {
+      "year": 2023,
+      "population": 5603851,
+      "generalGovConsolidatedSpendingEur": 152878000000,
+      "generalGovConsolidatedRevenueEur": 144809000000,
+      "generalGovBalanceEur": -8069000000,
+      "generalGovEdpDebtEur": 210542000000,
+      "generalGovEdpDebtPctGdp": 77.2,
+      "generalGovBalancePctGdp": -3,
+      "stateSpendingEur": 90036000000,
+      "stateBalanceEur": -9191000000,
+      "stateEdpDebtEur": 175054000000,
+      "stateBudgetaryDebtEur": 156172000000,
+      "stateDebtInterestEur": 2323000000,
+      "countiesSpendingEur": 29660000000,
+      "municipalitiesSpendingEur": 33871000000,
+      "socialSecuritySpendingEur": 53370000000
+    },
+    {
+      "year": 2024,
+      "population": 5635971,
+      "generalGovConsolidatedSpendingEur": 159790000000,
+      "generalGovConsolidatedRevenueEur": 147513000000,
+      "generalGovBalanceEur": -12277000000,
+      "generalGovEdpDebtEur": 227752000000,
+      "generalGovEdpDebtPctGdp": 82.5,
+      "generalGovBalancePctGdp": -4.4,
+      "stateSpendingEur": 92912000000,
+      "stateBalanceEur": -10235000000,
+      "stateEdpDebtEur": 189752000000,
+      "stateBudgetaryDebtEur": 169414000000,
+      "stateDebtInterestEur": 3206000000,
+      "countiesSpendingEur": 30833000000,
+      "municipalitiesSpendingEur": 34611000000,
+      "socialSecuritySpendingEur": 56641000000
+    },
+    {
+      "year": 2025,
+      "population": 5652881,
+      "generalGovConsolidatedSpendingEur": 161771000000,
+      "generalGovConsolidatedRevenueEur": 151072000000,
+      "generalGovBalanceEur": -10699000000,
+      "generalGovEdpDebtEur": 249225000000,
+      "generalGovEdpDebtPctGdp": 88.4,
+      "generalGovBalancePctGdp": -3.8,
+      "stateSpendingEur": 95791000000,
+      "stateBalanceEur": -11773000000,
+      "stateEdpDebtEur": 209385000000,
+      "stateBudgetaryDebtEur": 187673000000,
+      "stateDebtInterestEur": 3013000000,
+      "countiesSpendingEur": 31216000000,
+      "municipalitiesSpendingEur": 35723000000,
+      "socialSecuritySpendingEur": 57183000000
+    }
+  ]
+}

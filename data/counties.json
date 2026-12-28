@@ -1,0 +1,2540 @@
+[
+  {
+    "id": "county-helsinki-sote",
+    "slug": "helsinki-sote",
+    "tier": "county",
+    "officialCode": "HVA90",
+    "businessId": "0201256-6",
+    "name": {
+      "en": "City of Helsinki (Social, Health & Rescue Division)",
+      "fi": "Helsingin kaupunki (sosiaali-, terveys- ja pelastustoimi)"
+    },
+    "shortName": {
+      "en": "Helsinki (Health & Social)",
+      "fi": "Helsinki (sotepe)"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 694392,
+    "totalSpendingEur": 3074326806,
+    "totalRevenueEur": 3237852110,
+    "fiscalBalanceEur": 168802610,
+    "perCapitaEur": 4427,
+    "revenuePerCapitaEur": 4663,
+    "balancePerCapitaEur": 243,
+    "annualMarginEur": 174366772,
+    "grossDebtEur": 0,
+    "debtPerCapitaEur": 0,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 3010046171,
+        "sharePct": 97.91,
+        "perCapitaEur": 4335
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 58126962,
+        "sharePct": 1.89,
+        "perCapitaEur": 84
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 6153673,
+        "sharePct": 0.2,
+        "perCapitaEur": 9
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 2951167485,
+        "sharePct": 91.15,
+        "perCapitaEur": 4250
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 286684625,
+        "sharePct": 8.85,
+        "perCapitaEur": 413
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 1747658000,
+      "socialCareOperatingEur": 1643894000,
+      "soteTotalOperatingEur": 3391553000,
+      "auditedSurplusDeficitEur": 168802610,
+      "accumulatedSurplusDeficitEur": 226692450,
+      "operatingIncomeEur": 286684625,
+      "depreciationsEur": 8119455
+    },
+    "notes": [
+      {
+        "en": "Under the 2023 sote reform, the City of Helsinki organizes healthcare, social welfare, and rescue services as a legally separated division rather than a separate county. Figures here cover Helsinki's sote & rescue division only.",
+        "fi": "Vuoden 2023 sote-uudistuksessa Helsingin kaupunki järjestää sosiaali-, terveys- ja pelastuspalvelut erillisenä toimialana ilman erillistä hyvinvointialuetta. Luvut koskevat vain Helsingin sotepe-toimialaa."
+      }
+    ],
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-pirkanmaa",
+    "slug": "pirkanmaa",
+    "tier": "county",
+    "officialCode": "HVA08",
+    "businessId": "3221308-6",
+    "name": {
+      "en": "Pirkanmaa wellbeing services county",
+      "fi": "Pirkanmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Pirkanmaa",
+      "fi": "Pirkanmaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 548910,
+    "totalSpendingEur": 2872488122,
+    "totalRevenueEur": 3032497455,
+    "fiscalBalanceEur": 125316970,
+    "perCapitaEur": 5233,
+    "revenuePerCapitaEur": 5525,
+    "balancePerCapitaEur": 228,
+    "annualMarginEur": 170999771,
+    "grossDebtEur": 506960530,
+    "debtPerCapitaEur": 924,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 2195254751,
+        "sharePct": 76.42,
+        "perCapitaEur": 3999
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 626920035,
+        "sharePct": 21.82,
+        "perCapitaEur": 1142
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 36681064,
+        "sharePct": 1.28,
+        "perCapitaEur": 67
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 13632272,
+        "sharePct": 0.47,
+        "perCapitaEur": 25
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 2508873524,
+        "sharePct": 82.73,
+        "perCapitaEur": 4571
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 523623931,
+        "sharePct": 17.27,
+        "perCapitaEur": 954
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 1782352000,
+      "socialCareOperatingEur": 1092887000,
+      "soteTotalOperatingEur": 2875240000,
+      "auditedSurplusDeficitEur": 125316970,
+      "accumulatedSurplusDeficitEur": -67686340,
+      "operatingIncomeEur": 523623931,
+      "depreciationsEur": 46506418
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-southwest-finland",
+    "slug": "southwest-finland",
+    "tier": "county",
+    "officialCode": "HVA05",
+    "businessId": "3221065-1",
+    "name": {
+      "en": "Southwest Finland wellbeing services county",
+      "fi": "Varsinais-Suomen hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Southwest Finland",
+      "fi": "Varsinais-Suomi"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 497800,
+    "totalSpendingEur": 2575538780,
+    "totalRevenueEur": 2745185590,
+    "fiscalBalanceEur": 120847930,
+    "perCapitaEur": 5174,
+    "revenuePerCapitaEur": 5515,
+    "balancePerCapitaEur": 243,
+    "annualMarginEur": 167453159,
+    "grossDebtEur": 426247920,
+    "debtPerCapitaEur": 856,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 1901595381,
+        "sharePct": 73.83,
+        "perCapitaEur": 3820
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 645245583,
+        "sharePct": 25.05,
+        "perCapitaEur": 1296
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 28225787,
+        "sharePct": 1.1,
+        "perCapitaEur": 57
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 472029,
+        "sharePct": 0.02,
+        "perCapitaEur": 1
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 2331400570,
+        "sharePct": 84.93,
+        "perCapitaEur": 4683
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 413785020,
+        "sharePct": 15.07,
+        "perCapitaEur": 831
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 1435509000,
+      "socialCareOperatingEur": 1098941000,
+      "soteTotalOperatingEur": 2534451000,
+      "auditedSurplusDeficitEur": 120847930,
+      "accumulatedSurplusDeficitEur": -138019870,
+      "operatingIncomeEur": 413785020,
+      "depreciationsEur": 52497241
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-north-ostrobothnia",
+    "slug": "north-ostrobothnia",
+    "tier": "county",
+    "officialCode": "HVA19",
+    "businessId": "3221326-2",
+    "name": {
+      "en": "North Ostrobothnia wellbeing services county",
+      "fi": "Pohjois-Pohjanmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "North Ostrobothnia",
+      "fi": "Pohjois-Pohjanmaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 417939,
+    "totalSpendingEur": 2208046641,
+    "totalRevenueEur": 2333968085,
+    "fiscalBalanceEur": 57271500,
+    "perCapitaEur": 5283,
+    "revenuePerCapitaEur": 5584,
+    "balancePerCapitaEur": 137,
+    "annualMarginEur": 114352471,
+    "grossDebtEur": 959800040,
+    "debtPerCapitaEur": 2297,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 1693301881,
+        "sharePct": 76.69,
+        "perCapitaEur": 4052
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 477922625,
+        "sharePct": 21.64,
+        "perCapitaEur": 1144
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 31512136,
+        "sharePct": 1.43,
+        "perCapitaEur": 75
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 5309999,
+        "sharePct": 0.24,
+        "perCapitaEur": 13
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 1980334067,
+        "sharePct": 84.85,
+        "perCapitaEur": 4738
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 353634018,
+        "sharePct": 15.15,
+        "perCapitaEur": 846
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 1370480000,
+      "socialCareOperatingEur": 837205000,
+      "soteTotalOperatingEur": 2207685000,
+      "auditedSurplusDeficitEur": 57271500,
+      "accumulatedSurplusDeficitEur": -76561240,
+      "operatingIncomeEur": 353634018,
+      "depreciationsEur": 62924658
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-west-uusimaa",
+    "slug": "west-uusimaa",
+    "tier": "county",
+    "officialCode": "HVA03",
+    "businessId": "3221347-3",
+    "name": {
+      "en": "West Uusimaa wellbeing services county",
+      "fi": "Länsi-Uudenmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "West Uusimaa",
+      "fi": "Länsi-Uusimaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 506379,
+    "totalSpendingEur": 2005723203,
+    "totalRevenueEur": 2138777581,
+    "fiscalBalanceEur": 127934200,
+    "perCapitaEur": 3961,
+    "revenuePerCapitaEur": 4224,
+    "balancePerCapitaEur": 253,
+    "annualMarginEur": 136627411,
+    "grossDebtEur": 985180,
+    "debtPerCapitaEur": 2,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 1568419587,
+        "sharePct": 78.2,
+        "perCapitaEur": 3097
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 406569706,
+        "sharePct": 20.27,
+        "perCapitaEur": 803
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 30733910,
+        "sharePct": 1.53,
+        "perCapitaEur": 61
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 1954281794,
+        "sharePct": 91.37,
+        "perCapitaEur": 3859
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 184495787,
+        "sharePct": 8.63,
+        "perCapitaEur": 364
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 1121205000,
+      "socialCareOperatingEur": 836987000,
+      "soteTotalOperatingEur": 1958192000,
+      "auditedSurplusDeficitEur": 127934200,
+      "accumulatedSurplusDeficitEur": 2720190,
+      "operatingIncomeEur": 184495787,
+      "depreciationsEur": 4317223
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-north-savo",
+    "slug": "north-savo",
+    "tier": "county",
+    "officialCode": "HVA13",
+    "businessId": "3221316-6",
+    "name": {
+      "en": "North Savo wellbeing services county",
+      "fi": "Pohjois-Savon hyvinvointialue"
+    },
+    "shortName": {
+      "en": "North Savo",
+      "fi": "Pohjois-Savo"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 248512,
+    "totalSpendingEur": 1539546751,
+    "totalRevenueEur": 1578951151,
+    "fiscalBalanceEur": 5305670,
+    "perCapitaEur": 6195,
+    "revenuePerCapitaEur": 6354,
+    "balancePerCapitaEur": 21,
+    "annualMarginEur": 33245833,
+    "grossDebtEur": 549724600,
+    "debtPerCapitaEur": 2212,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 1241710031,
+        "sharePct": 80.65,
+        "perCapitaEur": 4997
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 273523420,
+        "sharePct": 17.77,
+        "perCapitaEur": 1101
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 23503373,
+        "sharePct": 1.53,
+        "perCapitaEur": 95
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 809927,
+        "sharePct": 0.05,
+        "perCapitaEur": 3
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 1289048742,
+        "sharePct": 81.64,
+        "perCapitaEur": 5187
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 289902409,
+        "sharePct": 18.36,
+        "perCapitaEur": 1167
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 1081857000,
+      "socialCareOperatingEur": 623404000,
+      "soteTotalOperatingEur": 1705261000,
+      "auditedSurplusDeficitEur": 5305670,
+      "accumulatedSurplusDeficitEur": -123166890,
+      "operatingIncomeEur": 289902409,
+      "depreciationsEur": 29318000
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-central-finland",
+    "slug": "central-finland",
+    "tier": "county",
+    "officialCode": "HVA15",
+    "businessId": "3221318-2",
+    "name": {
+      "en": "Central Finland wellbeing services county",
+      "fi": "Keski-Suomen hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Central Finland",
+      "fi": "Keski-Suomi"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 273731,
+    "totalSpendingEur": 1486834903,
+    "totalRevenueEur": 1451748771,
+    "fiscalBalanceEur": -52814130,
+    "perCapitaEur": 5432,
+    "revenuePerCapitaEur": 5304,
+    "balancePerCapitaEur": -193,
+    "annualMarginEur": -43277661,
+    "grossDebtEur": 610350350,
+    "debtPerCapitaEur": 2230,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 1171187669,
+        "sharePct": 78.77,
+        "perCapitaEur": 4279
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 285843407,
+        "sharePct": 19.22,
+        "perCapitaEur": 1044
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 25554288,
+        "sharePct": 1.72,
+        "perCapitaEur": 93
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 4249539,
+        "sharePct": 0.29,
+        "perCapitaEur": 16
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 1271292089,
+        "sharePct": 87.57,
+        "perCapitaEur": 4644
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 180456682,
+        "sharePct": 12.43,
+        "perCapitaEur": 659
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 831198000,
+      "socialCareOperatingEur": 646582000,
+      "soteTotalOperatingEur": 1477780000,
+      "auditedSurplusDeficitEur": -52814130,
+      "accumulatedSurplusDeficitEur": -308042160,
+      "operatingIncomeEur": 180456682,
+      "depreciationsEur": 29111404
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-vantaa-and-kerava",
+    "slug": "vantaa-and-kerava",
+    "tier": "county",
+    "officialCode": "HVA04",
+    "businessId": "3221356-1",
+    "name": {
+      "en": "Vantaa and Kerava wellbeing services county",
+      "fi": "Vantaan ja Keravan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Vantaa & Kerava",
+      "fi": "Vantaa ja Kerava"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 291723,
+    "totalSpendingEur": 1236051241,
+    "totalRevenueEur": 1337251454,
+    "fiscalBalanceEur": 107134050,
+    "perCapitaEur": 4237,
+    "revenuePerCapitaEur": 4584,
+    "balancePerCapitaEur": 367,
+    "annualMarginEur": 101842943,
+    "grossDebtEur": 27858650,
+    "debtPerCapitaEur": 95,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 1143067991,
+        "sharePct": 92.48,
+        "perCapitaEur": 3918
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 57203004,
+        "sharePct": 4.63,
+        "perCapitaEur": 196
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 35780246,
+        "sharePct": 2.89,
+        "perCapitaEur": 123
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 1201112246,
+        "sharePct": 89.82,
+        "perCapitaEur": 4117
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 136139208,
+        "sharePct": 10.18,
+        "perCapitaEur": 467
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 644479000,
+      "socialCareOperatingEur": 537399000,
+      "soteTotalOperatingEur": 1181878000,
+      "auditedSurplusDeficitEur": 107134050,
+      "accumulatedSurplusDeficitEur": -53642450,
+      "operatingIncomeEur": 136139208,
+      "depreciationsEur": 3078000
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-satakunta",
+    "slug": "satakunta",
+    "tier": "county",
+    "officialCode": "HVA06",
+    "businessId": "3221304-3",
+    "name": {
+      "en": "Satakunta wellbeing services county",
+      "fi": "Satakunnan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Satakunta",
+      "fi": "Satakunta"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 210112,
+    "totalSpendingEur": 1171200767,
+    "totalRevenueEur": 1224338759,
+    "fiscalBalanceEur": 42785260,
+    "perCapitaEur": 5574,
+    "revenuePerCapitaEur": 5827,
+    "balancePerCapitaEur": 204,
+    "annualMarginEur": 54009894,
+    "grossDebtEur": 100511580,
+    "debtPerCapitaEur": 478,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 901427504,
+        "sharePct": 76.97,
+        "perCapitaEur": 4290
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 249065102,
+        "sharePct": 21.27,
+        "perCapitaEur": 1185
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 20406797,
+        "sharePct": 1.74,
+        "perCapitaEur": 97
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 301364,
+        "sharePct": 0.03,
+        "perCapitaEur": 1
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 1071083939,
+        "sharePct": 87.48,
+        "perCapitaEur": 5098
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 153254820,
+        "sharePct": 12.52,
+        "perCapitaEur": 729
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 703522000,
+      "socialCareOperatingEur": 525858000,
+      "soteTotalOperatingEur": 1229381000,
+      "auditedSurplusDeficitEur": 42785260,
+      "accumulatedSurplusDeficitEur": -49913270,
+      "operatingIncomeEur": 153254820,
+      "depreciationsEur": 16920762
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-lapland",
+    "slug": "lapland",
+    "tier": "county",
+    "officialCode": "HVA21",
+    "businessId": "3221332-6",
+    "name": {
+      "en": "Lapland wellbeing services county",
+      "fi": "Lapin hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Lapland",
+      "fi": "Lappi"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 176215,
+    "totalSpendingEur": 1154158000,
+    "totalRevenueEur": 1168018513,
+    "fiscalBalanceEur": 4158630,
+    "perCapitaEur": 6550,
+    "revenuePerCapitaEur": 6628,
+    "balancePerCapitaEur": 24,
+    "annualMarginEur": 8432513,
+    "grossDebtEur": 347382320,
+    "debtPerCapitaEur": 1971,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 911798908,
+        "sharePct": 79,
+        "perCapitaEur": 5174
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 220508981,
+        "sharePct": 19.11,
+        "perCapitaEur": 1251
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 21422196,
+        "sharePct": 1.86,
+        "perCapitaEur": 122
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 427915,
+        "sharePct": 0.04,
+        "perCapitaEur": 2
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 1009198513,
+        "sharePct": 86.4,
+        "perCapitaEur": 5727
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 158820000,
+        "sharePct": 13.6,
+        "perCapitaEur": 901
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 651352000,
+      "socialCareOperatingEur": 482435000,
+      "soteTotalOperatingEur": 1133787000,
+      "auditedSurplusDeficitEur": 4158630,
+      "accumulatedSurplusDeficitEur": -173259240,
+      "operatingIncomeEur": 158820000,
+      "depreciationsEur": 21353000
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-south-ostrobothnia",
+    "slug": "south-ostrobothnia",
+    "tier": "county",
+    "officialCode": "HVA16",
+    "businessId": "3221323-8",
+    "name": {
+      "en": "South Ostrobothnia wellbeing services county",
+      "fi": "Etelä-Pohjanmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "South Ostrobothnia",
+      "fi": "Etelä-Pohjanmaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 189474,
+    "totalSpendingEur": 1112962606,
+    "totalRevenueEur": 1110747475,
+    "fiscalBalanceEur": -16589260,
+    "perCapitaEur": 5874,
+    "revenuePerCapitaEur": 5862,
+    "balancePerCapitaEur": -88,
+    "annualMarginEur": -4058751,
+    "grossDebtEur": 195186180,
+    "debtPerCapitaEur": 1030,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 813132036,
+        "sharePct": 73.06,
+        "perCapitaEur": 4292
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 279573921,
+        "sharePct": 25.12,
+        "perCapitaEur": 1476
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 16436599,
+        "sharePct": 1.48,
+        "perCapitaEur": 87
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 3820050,
+        "sharePct": 0.34,
+        "perCapitaEur": 20
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 964908484,
+        "sharePct": 86.87,
+        "perCapitaEur": 5093
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 145838991,
+        "sharePct": 13.13,
+        "perCapitaEur": 770
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 621016000,
+      "socialCareOperatingEur": 490407000,
+      "soteTotalOperatingEur": 1111422000,
+      "auditedSurplusDeficitEur": -16589260,
+      "accumulatedSurplusDeficitEur": -121254400,
+      "operatingIncomeEur": 145838991,
+      "depreciationsEur": 22619614
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-paijat-hame",
+    "slug": "paijat-hame",
+    "tier": "county",
+    "officialCode": "HVA09",
+    "businessId": "3221309-4",
+    "name": {
+      "en": "Päijät-Häme wellbeing services county",
+      "fi": "Päijät-Hämeen hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Päijät-Häme",
+      "fi": "Päijät-Häme"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 204522,
+    "totalSpendingEur": 1100750741,
+    "totalRevenueEur": 1109630795,
+    "fiscalBalanceEur": -8874130,
+    "perCapitaEur": 5382,
+    "revenuePerCapitaEur": 5425,
+    "balancePerCapitaEur": -43,
+    "annualMarginEur": 12106773,
+    "grossDebtEur": 229760840,
+    "debtPerCapitaEur": 1123,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 927892959,
+        "sharePct": 84.3,
+        "perCapitaEur": 4537
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 155375144,
+        "sharePct": 14.12,
+        "perCapitaEur": 760
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 16789080,
+        "sharePct": 1.53,
+        "perCapitaEur": 82
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 693558,
+        "sharePct": 0.06,
+        "perCapitaEur": 3
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 955002023,
+        "sharePct": 86.06,
+        "perCapitaEur": 4669
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 154628772,
+        "sharePct": 13.94,
+        "perCapitaEur": 756
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 675760000,
+      "socialCareOperatingEur": 437258000,
+      "soteTotalOperatingEur": 1113017000,
+      "auditedSurplusDeficitEur": -8874130,
+      "accumulatedSurplusDeficitEur": -90150700,
+      "operatingIncomeEur": 154628772,
+      "depreciationsEur": 21022937
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-kymenlaakso",
+    "slug": "kymenlaakso",
+    "tier": "county",
+    "officialCode": "HVA10",
+    "businessId": "3221311-5",
+    "name": {
+      "en": "Kymenlaakso wellbeing services county",
+      "fi": "Kymenlaakson hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Kymenlaakso",
+      "fi": "Kymenlaakso"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 156198,
+    "totalSpendingEur": 1031022490,
+    "totalRevenueEur": 1017373525,
+    "fiscalBalanceEur": -10904450,
+    "perCapitaEur": 6601,
+    "revenuePerCapitaEur": 6513,
+    "balancePerCapitaEur": -70,
+    "annualMarginEur": -9470101,
+    "grossDebtEur": 163403030,
+    "debtPerCapitaEur": 1046,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 909546429,
+        "sharePct": 88.22,
+        "perCapitaEur": 5823
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 103372493,
+        "sharePct": 10.03,
+        "perCapitaEur": 662
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 17231934,
+        "sharePct": 1.67,
+        "perCapitaEur": 110
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 871634,
+        "sharePct": 0.08,
+        "perCapitaEur": 6
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 893465315,
+        "sharePct": 87.82,
+        "perCapitaEur": 5720
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 123908210,
+        "sharePct": 12.18,
+        "perCapitaEur": 793
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 572098000,
+      "socialCareOperatingEur": 432307000,
+      "soteTotalOperatingEur": 1004405000,
+      "auditedSurplusDeficitEur": -10904450,
+      "accumulatedSurplusDeficitEur": -104417900,
+      "operatingIncomeEur": 123908210,
+      "depreciationsEur": 2823024
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-north-karelia",
+    "slug": "north-karelia",
+    "tier": "county",
+    "officialCode": "HVA14",
+    "businessId": "3221317-4",
+    "name": {
+      "en": "North Karelia wellbeing services county",
+      "fi": "Pohjois-Karjalan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "North Karelia",
+      "fi": "Pohjois-Karjala"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 161418,
+    "totalSpendingEur": 950695151,
+    "totalRevenueEur": 978335835,
+    "fiscalBalanceEur": 11660810,
+    "perCapitaEur": 5890,
+    "revenuePerCapitaEur": 6061,
+    "balancePerCapitaEur": 72,
+    "annualMarginEur": 27811998,
+    "grossDebtEur": 245052660,
+    "debtPerCapitaEur": 1518,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 713431617,
+        "sharePct": 75.04,
+        "perCapitaEur": 4420
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 217504651,
+        "sharePct": 22.88,
+        "perCapitaEur": 1347
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 14558240,
+        "sharePct": 1.53,
+        "perCapitaEur": 90
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 5200643,
+        "sharePct": 0.55,
+        "perCapitaEur": 32
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 840051388,
+        "sharePct": 85.87,
+        "perCapitaEur": 5204
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 138284447,
+        "sharePct": 14.13,
+        "perCapitaEur": 857
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 516104000,
+      "socialCareOperatingEur": 424651000,
+      "soteTotalOperatingEur": 940755000,
+      "auditedSurplusDeficitEur": 11660810,
+      "accumulatedSurplusDeficitEur": -58435210,
+      "operatingIncomeEur": 138284447,
+      "depreciationsEur": 18290148
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-central-uusimaa",
+    "slug": "central-uusimaa",
+    "tier": "county",
+    "officialCode": "HVA02",
+    "businessId": "3221340-6",
+    "name": {
+      "en": "Central Uusimaa wellbeing services county",
+      "fi": "Keski-Uudenmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Central Uusimaa",
+      "fi": "Keski-Uusimaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 207551,
+    "totalSpendingEur": 930058911,
+    "totalRevenueEur": 941757540,
+    "fiscalBalanceEur": 8251420,
+    "perCapitaEur": 4481,
+    "revenuePerCapitaEur": 4537,
+    "balancePerCapitaEur": 40,
+    "annualMarginEur": 11885885,
+    "grossDebtEur": 90440430,
+    "debtPerCapitaEur": 436,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 804782865,
+        "sharePct": 86.53,
+        "perCapitaEur": 3878
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 108162046,
+        "sharePct": 11.63,
+        "perCapitaEur": 521
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 17114000,
+        "sharePct": 1.84,
+        "perCapitaEur": 82
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 860229995,
+        "sharePct": 91.34,
+        "perCapitaEur": 4145
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 81527545,
+        "sharePct": 8.66,
+        "perCapitaEur": 393
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 582458000,
+      "socialCareOperatingEur": 398311000,
+      "soteTotalOperatingEur": 980770000,
+      "auditedSurplusDeficitEur": 8251420,
+      "accumulatedSurplusDeficitEur": -124896120,
+      "operatingIncomeEur": 81527545,
+      "depreciationsEur": 3643323
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-ostrobothnia",
+    "slug": "ostrobothnia",
+    "tier": "county",
+    "officialCode": "HVA17",
+    "businessId": "3221324-6",
+    "name": {
+      "en": "Ostrobothnia wellbeing services county",
+      "fi": "Pohjanmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Ostrobothnia",
+      "fi": "Pohjanmaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 179555,
+    "totalSpendingEur": 920377344,
+    "totalRevenueEur": 953534109,
+    "fiscalBalanceEur": 17067730,
+    "perCapitaEur": 5126,
+    "revenuePerCapitaEur": 5311,
+    "balancePerCapitaEur": 95,
+    "annualMarginEur": 32852852,
+    "grossDebtEur": 189595020,
+    "debtPerCapitaEur": 1056,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 796632443,
+        "sharePct": 86.55,
+        "perCapitaEur": 4437
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 105836938,
+        "sharePct": 11.5,
+        "perCapitaEur": 589
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 17907963,
+        "sharePct": 1.95,
+        "perCapitaEur": 100
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 843208376,
+        "sharePct": 88.43,
+        "perCapitaEur": 4696
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 110325733,
+        "sharePct": 11.57,
+        "perCapitaEur": 614
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 544179000,
+      "socialCareOperatingEur": 370169000,
+      "soteTotalOperatingEur": 914348000,
+      "auditedSurplusDeficitEur": 17067730,
+      "accumulatedSurplusDeficitEur": -48418980,
+      "operatingIncomeEur": 110325733,
+      "depreciationsEur": 18040745
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-south-savo",
+    "slug": "south-savo",
+    "tier": "county",
+    "officialCode": "HVA12",
+    "businessId": "3221315-8",
+    "name": {
+      "en": "South Savo wellbeing services county",
+      "fi": "Etelä-Savon hyvinvointialue"
+    },
+    "shortName": {
+      "en": "South Savo",
+      "fi": "Etelä-Savo"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 128144,
+    "totalSpendingEur": 907571627,
+    "totalRevenueEur": 925266160,
+    "fiscalBalanceEur": 2704170,
+    "perCapitaEur": 7082,
+    "revenuePerCapitaEur": 7221,
+    "balancePerCapitaEur": 21,
+    "annualMarginEur": 16403419,
+    "grossDebtEur": 173119960,
+    "debtPerCapitaEur": 1351,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 754130169,
+        "sharePct": 83.09,
+        "perCapitaEur": 5885
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 140571190,
+        "sharePct": 15.49,
+        "perCapitaEur": 1097
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 12856618,
+        "sharePct": 1.42,
+        "perCapitaEur": 100
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 13650,
+        "sharePct": 0,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 757573076,
+        "sharePct": 81.88,
+        "perCapitaEur": 5912
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 167693084,
+        "sharePct": 18.12,
+        "perCapitaEur": 1309
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 538844000,
+      "socialCareOperatingEur": 405402000,
+      "soteTotalOperatingEur": 944246000,
+      "auditedSurplusDeficitEur": 2704170,
+      "accumulatedSurplusDeficitEur": -73937920,
+      "operatingIncomeEur": 167693084,
+      "depreciationsEur": 14138941
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-kanta-hame",
+    "slug": "kanta-hame",
+    "tier": "county",
+    "officialCode": "HVA07",
+    "businessId": "3221307-8",
+    "name": {
+      "en": "Kanta-Häme wellbeing services county",
+      "fi": "Kanta-Hämeen hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Kanta-Häme",
+      "fi": "Kanta-Häme"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 168957,
+    "totalSpendingEur": 893683835,
+    "totalRevenueEur": 934623458,
+    "fiscalBalanceEur": 23887240,
+    "perCapitaEur": 5289,
+    "revenuePerCapitaEur": 5532,
+    "balancePerCapitaEur": 141,
+    "annualMarginEur": 32971490,
+    "grossDebtEur": 464798910,
+    "debtPerCapitaEur": 2751,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 739513544,
+        "sharePct": 82.75,
+        "perCapitaEur": 4377
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 140516616,
+        "sharePct": 15.72,
+        "perCapitaEur": 832
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 13652556,
+        "sharePct": 1.53,
+        "perCapitaEur": 81
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 1119,
+        "sharePct": 0,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 804329722,
+        "sharePct": 86.06,
+        "perCapitaEur": 4761
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 130293736,
+        "sharePct": 13.94,
+        "perCapitaEur": 771
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 487239000,
+      "socialCareOperatingEur": 405812000,
+      "soteTotalOperatingEur": 893051000,
+      "auditedSurplusDeficitEur": 23887240,
+      "accumulatedSurplusDeficitEur": -85314480,
+      "operatingIncomeEur": 130293736,
+      "depreciationsEur": 6621384
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-south-karelia",
+    "slug": "south-karelia",
+    "tier": "county",
+    "officialCode": "HVA11",
+    "businessId": "3221313-1",
+    "name": {
+      "en": "South Karelia wellbeing services county",
+      "fi": "Etelä-Karjalan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "South Karelia",
+      "fi": "Etelä-Karjala"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 124238,
+    "totalSpendingEur": 692840847,
+    "totalRevenueEur": 691022259,
+    "fiscalBalanceEur": -12001430,
+    "perCapitaEur": 5577,
+    "revenuePerCapitaEur": 5562,
+    "balancePerCapitaEur": -97,
+    "annualMarginEur": -1786482,
+    "grossDebtEur": 127583840,
+    "debtPerCapitaEur": 1027,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 611931444,
+        "sharePct": 88.32,
+        "perCapitaEur": 4925
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 64775239,
+        "sharePct": 9.35,
+        "perCapitaEur": 521
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 15526812,
+        "sharePct": 2.24,
+        "perCapitaEur": 125
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 607352,
+        "sharePct": 0.09,
+        "perCapitaEur": 5
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 605456147,
+        "sharePct": 87.62,
+        "perCapitaEur": 4873
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 85566112,
+        "sharePct": 12.38,
+        "perCapitaEur": 689
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 435078000,
+      "socialCareOperatingEur": 266755000,
+      "soteTotalOperatingEur": 701834000,
+      "auditedSurplusDeficitEur": -12001430,
+      "accumulatedSurplusDeficitEur": -84685270,
+      "operatingIncomeEur": 85566112,
+      "depreciationsEur": 10264189
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-east-uusimaa",
+    "slug": "east-uusimaa",
+    "tier": "county",
+    "officialCode": "HVA01",
+    "businessId": "3221339-3",
+    "name": {
+      "en": "East Uusimaa wellbeing services county",
+      "fi": "Itä-Uudenmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "East Uusimaa",
+      "fi": "Itä-Uusimaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 99584,
+    "totalSpendingEur": 491659428,
+    "totalRevenueEur": 481616071,
+    "fiscalBalanceEur": -12776200,
+    "perCapitaEur": 4937,
+    "revenuePerCapitaEur": 4836,
+    "balancePerCapitaEur": -128,
+    "annualMarginEur": -11142902,
+    "grossDebtEur": 86200000,
+    "debtPerCapitaEur": 866,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 419072361,
+        "sharePct": 85.24,
+        "perCapitaEur": 4208
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 62764055,
+        "sharePct": 12.77,
+        "perCapitaEur": 630
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 9823012,
+        "sharePct": 2,
+        "perCapitaEur": 99
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 425398039,
+        "sharePct": 88.33,
+        "perCapitaEur": 4272
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 56218032,
+        "sharePct": 11.67,
+        "perCapitaEur": 565
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 267949000,
+      "socialCareOperatingEur": 207629000,
+      "soteTotalOperatingEur": 475578000,
+      "auditedSurplusDeficitEur": -12776200,
+      "accumulatedSurplusDeficitEur": -97767470,
+      "operatingIncomeEur": 56218032,
+      "depreciationsEur": 920129
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-kainuu",
+    "slug": "kainuu",
+    "tier": "county",
+    "officialCode": "HVA20",
+    "businessId": "3221331-8",
+    "name": {
+      "en": "Kainuu wellbeing services county",
+      "fi": "Kainuun hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Kainuu",
+      "fi": "Kainuu"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 69193,
+    "totalSpendingEur": 451253674,
+    "totalRevenueEur": 466882756,
+    "fiscalBalanceEur": 6195340,
+    "perCapitaEur": 6522,
+    "revenuePerCapitaEur": 6748,
+    "balancePerCapitaEur": 90,
+    "annualMarginEur": 14951809,
+    "grossDebtEur": 142062790,
+    "debtPerCapitaEur": 2053,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 384136597,
+        "sharePct": 85.13,
+        "perCapitaEur": 5552
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 57859281,
+        "sharePct": 12.82,
+        "perCapitaEur": 836
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 9257796,
+        "sharePct": 2.05,
+        "perCapitaEur": 134
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 403909394,
+        "sharePct": 86.51,
+        "perCapitaEur": 5837
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 62973362,
+        "sharePct": 13.49,
+        "perCapitaEur": 910
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 310416000,
+      "socialCareOperatingEur": 166974000,
+      "soteTotalOperatingEur": 477389000,
+      "auditedSurplusDeficitEur": 6195340,
+      "accumulatedSurplusDeficitEur": -24038900,
+      "operatingIncomeEur": 62973362,
+      "depreciationsEur": 11204023
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-central-ostrobothnia",
+    "slug": "central-ostrobothnia",
+    "tier": "county",
+    "officialCode": "HVA18",
+    "businessId": "3221325-4",
+    "name": {
+      "en": "Central Ostrobothnia wellbeing services county",
+      "fi": "Keski-Pohjanmaan hyvinvointialue"
+    },
+    "shortName": {
+      "en": "Central Ostrobothnia",
+      "fi": "Keski-Pohjanmaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury HTTPA sector financial statement + Sotkanet audited county surplus & loans (operating expenditure basis)",
+      "fi": "Valtiokonttorin HTTPA toimialakohtainen tilinpäätös + Sotkanet tilikauden tulos ja lainakanta (toimintakulut)"
+    },
+    "population": 67498,
+    "totalSpendingEur": 406023565,
+    "totalRevenueEur": 425821926,
+    "fiscalBalanceEur": 9730900,
+    "perCapitaEur": 6015,
+    "revenuePerCapitaEur": 6309,
+    "balancePerCapitaEur": 144,
+    "annualMarginEur": 18518387,
+    "grossDebtEur": 72524120,
+    "debtPerCapitaEur": 1074,
+    "spendingBreakdown": [
+      {
+        "code": "H-SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare",
+          "fi": "Sosiaali- ja terveydenhuolto"
+        },
+        "amountEur": 319951768,
+        "sharePct": 78.8,
+        "perCapitaEur": 4740
+      },
+      {
+        "code": "H-ADM",
+        "slug": "administration-and-support",
+        "name": {
+          "en": "Administration & support services",
+          "fi": "Hallinto- ja tukipalvelut"
+        },
+        "amountEur": 78876832,
+        "sharePct": 19.43,
+        "perCapitaEur": 1169
+      },
+      {
+        "code": "H-RES",
+        "slug": "rescue-services",
+        "name": {
+          "en": "Rescue services",
+          "fi": "Pelastustoimi"
+        },
+        "amountEur": 6415366,
+        "sharePct": 1.58,
+        "perCapitaEur": 95
+      },
+      {
+        "code": "H-OTH",
+        "slug": "other-county-services",
+        "name": {
+          "en": "Other & unallocated items",
+          "fi": "Muu toiminta ja kohdistamattomat erät"
+        },
+        "amountEur": 779599,
+        "sharePct": 0.19,
+        "perCapitaEur": 12
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "STATE-FUND",
+        "slug": "central-government-funding",
+        "name": {
+          "en": "Central government funding",
+          "fi": "Valtion rahoitus"
+        },
+        "amountEur": 333390550,
+        "sharePct": 78.29,
+        "perCapitaEur": 4939
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees, sales & operating income",
+          "fi": "Asiakasmaksut, myynti ja toimintatuotot"
+        },
+        "amountEur": 92431376,
+        "sharePct": 21.71,
+        "perCapitaEur": 1369
+      }
+    ],
+    "officialSubmetrics": {
+      "healthcareOperatingEur": 243174000,
+      "socialCareOperatingEur": 161036000,
+      "soteTotalOperatingEur": 404210000,
+      "auditedSurplusDeficitEur": 9730900,
+      "accumulatedSurplusDeficitEur": -27588670,
+      "operatingIncomeEur": 92431376,
+      "depreciationsEur": 9238387
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-httpa",
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "county-aland",
+    "slug": "aland",
+    "tier": "county",
+    "officialCode": "HVA91",
+    "name": {
+      "en": "Åland (Healthcare & Social Services)",
+      "fi": "Ahvenanmaa (sosiaali- ja terveydenhuolto)"
+    },
+    "shortName": {
+      "en": "Åland",
+      "fi": "Ahvenanmaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury / THL Sotkanet operating expenditure (autonomous province outside mainland county framework)",
+      "fi": "Valtiokonttori / THL Sotkanet käyttökustannukset (itsehallinnollinen maakunta manner-Suomen hyvinvointialuelain ulkopuolella)"
+    },
+    "population": 30836,
+    "totalSpendingEur": 85530000,
+    "totalRevenueEur": 85530000,
+    "fiscalBalanceEur": 0,
+    "perCapitaEur": 2774,
+    "revenuePerCapitaEur": 2774,
+    "balancePerCapitaEur": 0,
+    "spendingBreakdown": [
+      {
+        "code": "SOTE",
+        "slug": "healthcare-and-social-welfare",
+        "name": {
+          "en": "Healthcare & social welfare services",
+          "fi": "Sosiaali- ja terveydenhuoltopalvelut"
+        },
+        "amountEur": 85530000,
+        "sharePct": 100,
+        "perCapitaEur": 2774
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "PROV-FUND",
+        "slug": "provincial-net-funding",
+        "name": {
+          "en": "Provincial & municipal net funding (implied)",
+          "fi": "Maakunnan ja kuntien nettorahoitus (laskennallinen)"
+        },
+        "amountEur": 73321000,
+        "sharePct": 85.73,
+        "perCapitaEur": 2378
+      },
+      {
+        "code": "OP-INC",
+        "slug": "operating-income",
+        "name": {
+          "en": "Client fees & operating income",
+          "fi": "Asiakasmaksut ja toimintatuotot"
+        },
+        "amountEur": 12209000,
+        "sharePct": 14.27,
+        "perCapitaEur": 396
+      }
+    ],
+    "officialSubmetrics": {
+      "soteTotalOperatingEur": 85530000,
+      "operatingIncomeEur": 12209000
+    },
+    "notes": [
+      {
+        "en": "Åland is an autonomous province whose healthcare (ÅHS) and social services are organized outside the 2023 mainland wellbeing services county reform. Standalone county surplus/deficit and county loan metrics are not applicable.",
+        "fi": "Ahvenanmaa on itsehallinnollinen maakunta, jonka terveydenhuolto (ÅHS) ja sosiaalipalvelut järjestetään vuoden 2023 hyvinvointialueuudistuksen ulkopuolella. Hyvinvointialueen yli-/alijäämää ja lainakantaa ei raportoida."
+      }
+    ],
+    "sourceIds": [
+      "thl-sotkanet-valtiokonttori",
+      "statfin-vaerak-11ra",
+      "statfin-jmete-12a6"
+    ]
+  }
+]

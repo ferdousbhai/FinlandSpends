@@ -1,0 +1,246 @@
+[
+  {
+    "id": "social-employment-pensions",
+    "slug": "employment-pensions",
+    "tier": "social_security",
+    "officialCode": "S13141",
+    "name": {
+      "en": "Employment Pension Schemes",
+      "fi": "Työeläkelaitokset"
+    },
+    "shortName": {
+      "en": "Employment Pensions",
+      "fi": "Työeläkelaitokset"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "Statistics Finland ESA 2010 National Accounts (non-consolidated sub-sector actuals)",
+      "fi": "Tilastokeskuksen kansantalouden tilinpito EKT 2010 (alasektorin sulauttamattomat toteumat)"
+    },
+    "population": 5652881,
+    "totalSpendingEur": 36293000000,
+    "totalRevenueEur": 38722000000,
+    "fiscalBalanceEur": 2429000000,
+    "perCapitaEur": 6420,
+    "revenuePerCapitaEur": 6850,
+    "balancePerCapitaEur": 430,
+    "debtInterestEur": 78000000,
+    "debtInterestShareOfRevenuePct": 0.2,
+    "spendingBreakdown": [
+      {
+        "code": "G10",
+        "slug": "social-protection",
+        "name": {
+          "en": "Social protection",
+          "fi": "Sosiaaliturva"
+        },
+        "amountEur": 36081000000,
+        "sharePct": 99.42,
+        "perCapitaEur": 6383
+      },
+      {
+        "code": "G01",
+        "slug": "general-public-services",
+        "name": {
+          "en": "General public services",
+          "fi": "Yleinen julkishallinto"
+        },
+        "amountEur": 212000000,
+        "sharePct": 0.58,
+        "perCapitaEur": 38
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "D61R",
+        "slug": "social-security-contributions",
+        "name": {
+          "en": "Social security & pension contributions",
+          "fi": "Sosiaaliturva- ja eläkemaksut"
+        },
+        "amountEur": 28193000000,
+        "sharePct": 72.81,
+        "perCapitaEur": 4987
+      },
+      {
+        "code": "D4RU",
+        "slug": "investment-property-income",
+        "name": {
+          "en": "Investment & property income",
+          "fi": "Omaisuus- ja sijoitustulot"
+        },
+        "amountEur": 6472000000,
+        "sharePct": 16.71,
+        "perCapitaEur": 1145
+      },
+      {
+        "code": "D73RS13",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Transfers from central government",
+          "fi": "Siirrot valtionhallinnolta"
+        },
+        "amountEur": 3168000000,
+        "sharePct": 8.18,
+        "perCapitaEur": 560
+      },
+      {
+        "code": "OTHER-REV",
+        "slug": "other-operating-revenue",
+        "name": {
+          "en": "Output & other transfers",
+          "fi": "Tuotos ja muut tulonsiirrot"
+        },
+        "amountEur": 889000000,
+        "sharePct": 2.3,
+        "perCapitaEur": 157
+      }
+    ],
+    "notes": [
+      {
+        "en": "Mandatory earnings-related pension institutions (Keva, Ilmarinen, Varma, Elo, Veritas, etc.) classified inside general government under ESA 2010. Pension fund surpluses (+€2.4B in 2025) partially offset central government deficits in Finland's consolidated EU fiscal balance.",
+        "fi": "Lakisääteiset työeläkelaitokset (Keva, Ilmarinen, Varma, Elo, Veritas ym.) luokitellaan EKT 2010 -tilinpidossa julkisyhteisöihin. Työeläkerahastojen ylijäämä (+2,4 mrd. € vuonna 2025) tasapainottaa osittain valtion alijäämää julkisen talouden kokonaisjäämässä."
+      }
+    ],
+    "sourceIds": [
+      "statfin-jmete-12a6",
+      "statfin-ntp-15ah",
+      "statfin-jali-122g",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "social-kela-and-other-funds",
+    "slug": "kela-and-other-funds",
+    "tier": "social_security",
+    "officialCode": "S13149",
+    "name": {
+      "en": "Other Social Security Funds (Kela & Employment Fund)",
+      "fi": "Muut sosiaaliturvarahastot (Kela ja Työllisyysrahasto)"
+    },
+    "shortName": {
+      "en": "Kela & Other Funds",
+      "fi": "Kela ja muut rahastot"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "Statistics Finland ESA 2010 National Accounts (non-consolidated sub-sector actuals)",
+      "fi": "Tilastokeskuksen kansantalouden tilinpito EKT 2010 (alasektorin sulauttamattomat toteumat)"
+    },
+    "population": 5652881,
+    "totalSpendingEur": 20890000000,
+    "totalRevenueEur": 20167000000,
+    "fiscalBalanceEur": -723000000,
+    "perCapitaEur": 3695,
+    "revenuePerCapitaEur": 3568,
+    "balancePerCapitaEur": -128,
+    "debtInterestEur": 3000000,
+    "debtInterestShareOfRevenuePct": 0.01,
+    "spendingBreakdown": [
+      {
+        "code": "G10",
+        "slug": "social-protection",
+        "name": {
+          "en": "Social protection",
+          "fi": "Sosiaaliturva"
+        },
+        "amountEur": 16203000000,
+        "sharePct": 77.56,
+        "perCapitaEur": 2866
+      },
+      {
+        "code": "G07",
+        "slug": "health",
+        "name": {
+          "en": "Health",
+          "fi": "Terveydenhuolto"
+        },
+        "amountEur": 3676000000,
+        "sharePct": 17.6,
+        "perCapitaEur": 650
+      },
+      {
+        "code": "G09",
+        "slug": "education",
+        "name": {
+          "en": "Education",
+          "fi": "Koulutus"
+        },
+        "amountEur": 1008000000,
+        "sharePct": 4.83,
+        "perCapitaEur": 178
+      },
+      {
+        "code": "G01",
+        "slug": "general-public-services",
+        "name": {
+          "en": "General public services",
+          "fi": "Yleinen julkishallinto"
+        },
+        "amountEur": 3000000,
+        "sharePct": 0.01,
+        "perCapitaEur": 1
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "D73RS13",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Transfers from central government",
+          "fi": "Siirrot valtionhallinnolta"
+        },
+        "amountEur": 13973000000,
+        "sharePct": 69.29,
+        "perCapitaEur": 2472
+      },
+      {
+        "code": "D61R",
+        "slug": "social-security-contributions",
+        "name": {
+          "en": "Social security & pension contributions",
+          "fi": "Sosiaaliturva- ja eläkemaksut"
+        },
+        "amountEur": 5927000000,
+        "sharePct": 29.39,
+        "perCapitaEur": 1048
+      },
+      {
+        "code": "OTHER-REV",
+        "slug": "other-operating-revenue",
+        "name": {
+          "en": "Output & other transfers",
+          "fi": "Tuotos ja muut tulonsiirrot"
+        },
+        "amountEur": 157000000,
+        "sharePct": 0.78,
+        "perCapitaEur": 28
+      },
+      {
+        "code": "D4RU",
+        "slug": "investment-property-income",
+        "name": {
+          "en": "Investment & property income",
+          "fi": "Omaisuus- ja sijoitustulot"
+        },
+        "amountEur": 110000000,
+        "sharePct": 0.55,
+        "perCapitaEur": 19
+      }
+    ],
+    "notes": [
+      {
+        "en": "Includes the Social Insurance Institution of Finland (Kela — national pensions, sickness insurance, student aid, housing allowance, basic social assistance) and the Employment Fund (earnings-related unemployment insurance).",
+        "fi": "Sisältää Kansaneläkelaitoksen (Kela: kansaneläkkeet, sairausvakuutus, opintotuki, asumistuki, perustoimeentulotuki) sekä Työllisyysrahaston (ansiosidonnainen työttömyysturva)."
+      }
+    ],
+    "sourceIds": [
+      "statfin-jmete-12a6",
+      "statfin-ntp-15ah",
+      "statfin-jali-122g",
+      "statfin-vaerak-11ra"
+    ]
+  }
+]

@@ -1,0 +1,5417 @@
+[
+  {
+    "id": "municipality-helsinki",
+    "slug": "helsinki",
+    "tier": "municipality",
+    "officialCode": "KU091",
+    "businessId": "0201256-6",
+    "name": {
+      "en": "Helsinki",
+      "fi": "Helsinki"
+    },
+    "shortName": {
+      "en": "Helsinki",
+      "fi": "Helsinki"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 694392,
+    "totalSpendingEur": 3266369354,
+    "totalRevenueEur": 3564091007,
+    "fiscalBalanceEur": 138648510,
+    "perCapitaEur": 4704,
+    "revenuePerCapitaEur": 5133,
+    "balancePerCapitaEur": 200,
+    "annualMarginEur": 539330503,
+    "grossDebtEur": 1142900184,
+    "debtPerCapitaEur": 1646,
+    "debtInterestEur": 32784312,
+    "debtInterestShareOfRevenuePct": 0.92,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 1175375228,
+        "sharePct": 35.98,
+        "perCapitaEur": 1693
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 792436409,
+        "sharePct": 24.26,
+        "perCapitaEur": 1141
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 744524514,
+        "sharePct": 22.79,
+        "perCapitaEur": 1072
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 295143070,
+        "sharePct": 9.04,
+        "perCapitaEur": 425
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 227525062,
+        "sharePct": 6.97,
+        "perCapitaEur": 328
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 22611518,
+        "sharePct": 0.69,
+        "perCapitaEur": 33
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 8753553,
+        "sharePct": 0.27,
+        "perCapitaEur": 13
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 1849642839,
+        "sharePct": 51.9,
+        "perCapitaEur": 2664
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 1287378432,
+        "sharePct": 36.12,
+        "perCapitaEur": 1854
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 427069736,
+        "sharePct": 11.98,
+        "perCapitaEur": 615
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 1849642839,
+      "centralGovernmentTransfersEur": 427069736,
+      "operatingIncomeEur": 1287378432,
+      "depreciationsEur": 392557465
+    },
+    "notes": [
+      {
+        "en": "Helsinki's standalone municipal report (KKTPA) covers municipal services excluding its separately reported social, health, and rescue division (HVA90, €3.07B in Tier 2), keeping per-capita municipal spending directly comparable with other Finnish cities.",
+        "fi": "Helsingin kunnan tilinpäätösraportti (KKTPA) kattaa kuntapalvelut ilman erikseen raportoitavaa sosiaali-, terveys- ja pelastustoimialaa (HVA90, 3,07 mrd. € hyvinvointialuetasolla), joten asukaskohtaiset kuntamenot ovat vertailukelpoisia muihin kaupunkeihin."
+      }
+    ],
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-espoo",
+    "slug": "espoo",
+    "tier": "municipality",
+    "officialCode": "KU049",
+    "businessId": "0101263-6",
+    "name": {
+      "en": "Espoo",
+      "fi": "Espoo"
+    },
+    "shortName": {
+      "en": "Espoo",
+      "fi": "Espoo"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 325716,
+    "totalSpendingEur": 1423113594,
+    "totalRevenueEur": 1657464457,
+    "fiscalBalanceEur": 122830237,
+    "perCapitaEur": 4369,
+    "revenuePerCapitaEur": 5089,
+    "balancePerCapitaEur": 377,
+    "annualMarginEur": 312176778,
+    "grossDebtEur": 858162676,
+    "debtPerCapitaEur": 2635,
+    "debtInterestEur": 6204233,
+    "debtInterestShareOfRevenuePct": 0.37,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 621574075,
+        "sharePct": 43.68,
+        "perCapitaEur": 1908
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 314323983,
+        "sharePct": 22.09,
+        "perCapitaEur": 965
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 300783244,
+        "sharePct": 21.14,
+        "perCapitaEur": 923
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 93388532,
+        "sharePct": 6.56,
+        "perCapitaEur": 287
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 86624189,
+        "sharePct": 6.09,
+        "perCapitaEur": 266
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 6265603,
+        "sharePct": 0.44,
+        "perCapitaEur": 19
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 153968,
+        "sharePct": 0.01,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 832060431,
+        "sharePct": 50.2,
+        "perCapitaEur": 2555
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 455256756,
+        "sharePct": 27.47,
+        "perCapitaEur": 1398
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 370147270,
+        "sharePct": 22.33,
+        "perCapitaEur": 1136
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 832060431,
+      "centralGovernmentTransfersEur": 455256756,
+      "operatingIncomeEur": 370147270,
+      "depreciationsEur": 205114134
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-tampere",
+    "slug": "tampere",
+    "tier": "municipality",
+    "officialCode": "KU837",
+    "businessId": "0211675-2",
+    "name": {
+      "en": "Tampere",
+      "fi": "Tampere"
+    },
+    "shortName": {
+      "en": "Tampere",
+      "fi": "Tampere"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 263337,
+    "totalSpendingEur": 1068046389,
+    "totalRevenueEur": 1148007406,
+    "fiscalBalanceEur": -31832444,
+    "perCapitaEur": 4056,
+    "revenuePerCapitaEur": 4359,
+    "balancePerCapitaEur": -121,
+    "annualMarginEur": 106051948,
+    "grossDebtEur": 1020137220,
+    "debtPerCapitaEur": 3874,
+    "debtInterestEur": 23057730,
+    "debtInterestShareOfRevenuePct": 2.01,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 491226098,
+        "sharePct": 45.99,
+        "perCapitaEur": 1865
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 197235308,
+        "sharePct": 18.47,
+        "perCapitaEur": 749
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 157667635,
+        "sharePct": 14.76,
+        "perCapitaEur": 599
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 129299786,
+        "sharePct": 12.11,
+        "perCapitaEur": 491
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 87269995,
+        "sharePct": 8.17,
+        "perCapitaEur": 331
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 5277141,
+        "sharePct": 0.49,
+        "perCapitaEur": 20
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 70426,
+        "sharePct": 0.01,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 641154614,
+        "sharePct": 55.85,
+        "perCapitaEur": 2435
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 381186384,
+        "sharePct": 33.2,
+        "perCapitaEur": 1448
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 125666408,
+        "sharePct": 10.95,
+        "perCapitaEur": 477
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 641154614,
+      "centralGovernmentTransfersEur": 125666408,
+      "operatingIncomeEur": 381186384,
+      "depreciationsEur": 138829023
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-vantaa",
+    "slug": "vantaa",
+    "tier": "municipality",
+    "officialCode": "KU092",
+    "businessId": "0124610-9",
+    "name": {
+      "en": "Vantaa",
+      "fi": "Vantaa"
+    },
+    "shortName": {
+      "en": "Vantaa",
+      "fi": "Vantaa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 252956,
+    "totalSpendingEur": 935868871,
+    "totalRevenueEur": 957970139,
+    "fiscalBalanceEur": -82574531,
+    "perCapitaEur": 3700,
+    "revenuePerCapitaEur": 3787,
+    "balancePerCapitaEur": -326,
+    "annualMarginEur": 34998212,
+    "grossDebtEur": 1059667551,
+    "debtPerCapitaEur": 4189,
+    "debtInterestEur": 20697079,
+    "debtInterestShareOfRevenuePct": 2.16,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 476022619,
+        "sharePct": 50.86,
+        "perCapitaEur": 1882
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 195997177,
+        "sharePct": 20.94,
+        "perCapitaEur": 775
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 112606043,
+        "sharePct": 12.03,
+        "perCapitaEur": 445
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 80918664,
+        "sharePct": 8.65,
+        "perCapitaEur": 320
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 49087675,
+        "sharePct": 5.25,
+        "perCapitaEur": 194
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 17224278,
+        "sharePct": 1.84,
+        "perCapitaEur": 68
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 4012415,
+        "sharePct": 0.43,
+        "perCapitaEur": 16
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 568699274,
+        "sharePct": 59.37,
+        "perCapitaEur": 2248
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 237853270,
+        "sharePct": 24.83,
+        "perCapitaEur": 940
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 151417595,
+        "sharePct": 15.81,
+        "perCapitaEur": 599
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 568699274,
+      "centralGovernmentTransfersEur": 237853270,
+      "operatingIncomeEur": 151417595,
+      "depreciationsEur": 115500000
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-turku",
+    "slug": "turku",
+    "tier": "municipality",
+    "officialCode": "KU853",
+    "businessId": "0204819-8",
+    "name": {
+      "en": "Turku",
+      "fi": "Turku"
+    },
+    "shortName": {
+      "en": "Turku",
+      "fi": "Turku"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 209633,
+    "totalSpendingEur": 825966338,
+    "totalRevenueEur": 842012386,
+    "fiscalBalanceEur": -6148237,
+    "perCapitaEur": 3940,
+    "revenuePerCapitaEur": 4017,
+    "balancePerCapitaEur": -29,
+    "annualMarginEur": 49853800,
+    "grossDebtEur": 1120817707,
+    "debtPerCapitaEur": 5347,
+    "debtInterestEur": 17467638,
+    "debtInterestShareOfRevenuePct": 2.07,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 330952237,
+        "sharePct": 40.07,
+        "perCapitaEur": 1579
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 204972482,
+        "sharePct": 24.82,
+        "perCapitaEur": 978
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 128499443,
+        "sharePct": 15.56,
+        "perCapitaEur": 613
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 96000142,
+        "sharePct": 11.62,
+        "perCapitaEur": 458
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 63914572,
+        "sharePct": 7.74,
+        "perCapitaEur": 305
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1603899,
+        "sharePct": 0.19,
+        "perCapitaEur": 8
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 23563,
+        "sharePct": 0,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 490588528,
+        "sharePct": 58.26,
+        "perCapitaEur": 2340
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 244791333,
+        "sharePct": 29.07,
+        "perCapitaEur": 1168
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 106632525,
+        "sharePct": 12.66,
+        "perCapitaEur": 509
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 490588528,
+      "centralGovernmentTransfersEur": 106632525,
+      "operatingIncomeEur": 244791333,
+      "depreciationsEur": 57704965
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-oulu",
+    "slug": "oulu",
+    "tier": "municipality",
+    "officialCode": "KU564",
+    "businessId": "0187690-1",
+    "name": {
+      "en": "Oulu",
+      "fi": "Oulu"
+    },
+    "shortName": {
+      "en": "Oulu",
+      "fi": "Oulu"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 217469,
+    "totalSpendingEur": 800346721,
+    "totalRevenueEur": 852906834,
+    "fiscalBalanceEur": -18772414,
+    "perCapitaEur": 3680,
+    "revenuePerCapitaEur": 3922,
+    "balancePerCapitaEur": -86,
+    "annualMarginEur": 76704016,
+    "grossDebtEur": 745652220,
+    "debtPerCapitaEur": 3429,
+    "debtInterestEur": 14245736,
+    "debtInterestShareOfRevenuePct": 1.67,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 382702299,
+        "sharePct": 47.82,
+        "perCapitaEur": 1760
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 153020744,
+        "sharePct": 19.12,
+        "perCapitaEur": 704
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 116162464,
+        "sharePct": 14.51,
+        "perCapitaEur": 534
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 86961669,
+        "sharePct": 10.87,
+        "perCapitaEur": 400
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 57547646,
+        "sharePct": 7.19,
+        "perCapitaEur": 265
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 3577251,
+        "sharePct": 0.45,
+        "perCapitaEur": 16
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 374648,
+        "sharePct": 0.05,
+        "perCapitaEur": 2
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 508940146,
+        "sharePct": 59.67,
+        "perCapitaEur": 2340
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 201818572,
+        "sharePct": 23.66,
+        "perCapitaEur": 928
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 142148116,
+        "sharePct": 16.67,
+        "perCapitaEur": 654
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 508940146,
+      "centralGovernmentTransfersEur": 142148116,
+      "operatingIncomeEur": 201818572,
+      "depreciationsEur": 97004845
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-jyvaskyla",
+    "slug": "jyvaskyla",
+    "tier": "municipality",
+    "officialCode": "KU179",
+    "businessId": "0174666-4",
+    "name": {
+      "en": "Jyväskylä",
+      "fi": "Jyväskylä"
+    },
+    "shortName": {
+      "en": "Jyväskylä",
+      "fi": "Jyväskylä"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 149895,
+    "totalSpendingEur": 453103731,
+    "totalRevenueEur": 484626367,
+    "fiscalBalanceEur": -8999371,
+    "perCapitaEur": 3023,
+    "revenuePerCapitaEur": 3233,
+    "balancePerCapitaEur": -60,
+    "annualMarginEur": 49806321,
+    "grossDebtEur": 388072324,
+    "debtPerCapitaEur": 2589,
+    "debtInterestEur": 7454962,
+    "debtInterestShareOfRevenuePct": 1.54,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 197746950,
+        "sharePct": 43.64,
+        "perCapitaEur": 1319
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 91070424,
+        "sharePct": 20.1,
+        "perCapitaEur": 608
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 65691792,
+        "sharePct": 14.5,
+        "perCapitaEur": 438
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 57066875,
+        "sharePct": 12.59,
+        "perCapitaEur": 381
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 38653834,
+        "sharePct": 8.53,
+        "perCapitaEur": 258
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1986454,
+        "sharePct": 0.44,
+        "perCapitaEur": 13
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 887402,
+        "sharePct": 0.2,
+        "perCapitaEur": 6
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 338012313,
+        "sharePct": 69.75,
+        "perCapitaEur": 2255
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 97908620,
+        "sharePct": 20.2,
+        "perCapitaEur": 653
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 48705434,
+        "sharePct": 10.05,
+        "perCapitaEur": 325
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 338012313,
+      "centralGovernmentTransfersEur": 48705434,
+      "operatingIncomeEur": 97908620,
+      "depreciationsEur": 59146133
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-lahti",
+    "slug": "lahti",
+    "tier": "municipality",
+    "officialCode": "KU398",
+    "businessId": "0149669-3",
+    "name": {
+      "en": "Lahti",
+      "fi": "Lahti"
+    },
+    "shortName": {
+      "en": "Lahti",
+      "fi": "Lahti"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 121832,
+    "totalSpendingEur": 438554142,
+    "totalRevenueEur": 475023800,
+    "fiscalBalanceEur": -10830710,
+    "perCapitaEur": 3600,
+    "revenuePerCapitaEur": 3899,
+    "balancePerCapitaEur": -89,
+    "annualMarginEur": 42820535,
+    "grossDebtEur": 673816252,
+    "debtPerCapitaEur": 5531,
+    "debtInterestEur": 15557802,
+    "debtInterestShareOfRevenuePct": 3.28,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 189926577,
+        "sharePct": 43.31,
+        "perCapitaEur": 1559
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 92383960,
+        "sharePct": 21.07,
+        "perCapitaEur": 758
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 55603396,
+        "sharePct": 12.68,
+        "perCapitaEur": 456
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 54102450,
+        "sharePct": 12.34,
+        "perCapitaEur": 444
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 45775132,
+        "sharePct": 10.44,
+        "perCapitaEur": 376
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 762627,
+        "sharePct": 0.17,
+        "perCapitaEur": 6
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 286330351,
+        "sharePct": 60.28,
+        "perCapitaEur": 2350
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 99885871,
+        "sharePct": 21.03,
+        "perCapitaEur": 820
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 88807578,
+        "sharePct": 18.7,
+        "perCapitaEur": 729
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 286330351,
+      "centralGovernmentTransfersEur": 88807578,
+      "operatingIncomeEur": 99885871,
+      "depreciationsEur": 54387391
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kuopio",
+    "slug": "kuopio",
+    "tier": "municipality",
+    "officialCode": "KU297",
+    "businessId": "0171450-7",
+    "name": {
+      "en": "Kuopio",
+      "fi": "Kuopio"
+    },
+    "shortName": {
+      "en": "Kuopio",
+      "fi": "Kuopio"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 126572,
+    "totalSpendingEur": 419627979,
+    "totalRevenueEur": 462297507,
+    "fiscalBalanceEur": -2783542,
+    "perCapitaEur": 3315,
+    "revenuePerCapitaEur": 3652,
+    "balancePerCapitaEur": -22,
+    "annualMarginEur": 54907841,
+    "grossDebtEur": 600834584,
+    "debtPerCapitaEur": 4747,
+    "debtInterestEur": 10048032,
+    "debtInterestShareOfRevenuePct": 2.17,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 200908939,
+        "sharePct": 47.88,
+        "perCapitaEur": 1587
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 92374041,
+        "sharePct": 22.01,
+        "perCapitaEur": 730
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 53995553,
+        "sharePct": 12.87,
+        "perCapitaEur": 427
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 35348145,
+        "sharePct": 8.42,
+        "perCapitaEur": 279
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 33633394,
+        "sharePct": 8.02,
+        "perCapitaEur": 266
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 3294123,
+        "sharePct": 0.79,
+        "perCapitaEur": 26
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 73784,
+        "sharePct": 0.02,
+        "perCapitaEur": 1
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 301722578,
+        "sharePct": 65.27,
+        "perCapitaEur": 2384
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 113865558,
+        "sharePct": 24.63,
+        "perCapitaEur": 900
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 46709371,
+        "sharePct": 10.1,
+        "perCapitaEur": 369
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 301722578,
+      "centralGovernmentTransfersEur": 46709371,
+      "operatingIncomeEur": 113865558,
+      "depreciationsEur": 57694487
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-pori",
+    "slug": "pori",
+    "tier": "municipality",
+    "officialCode": "KU609",
+    "businessId": "0137323-9",
+    "name": {
+      "en": "Pori",
+      "fi": "Pori"
+    },
+    "shortName": {
+      "en": "Pori",
+      "fi": "Pori"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 83010,
+    "totalSpendingEur": 311328107,
+    "totalRevenueEur": 334110192,
+    "fiscalBalanceEur": 4514102,
+    "perCapitaEur": 3750,
+    "revenuePerCapitaEur": 4025,
+    "balancePerCapitaEur": 54,
+    "annualMarginEur": 37060590,
+    "grossDebtEur": 293239139,
+    "debtPerCapitaEur": 3533,
+    "debtInterestEur": 5083529,
+    "debtInterestShareOfRevenuePct": 1.52,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 108804454,
+        "sharePct": 34.95,
+        "perCapitaEur": 1311
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 79115596,
+        "sharePct": 25.41,
+        "perCapitaEur": 953
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 68636362,
+        "sharePct": 22.05,
+        "perCapitaEur": 827
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 32581592,
+        "sharePct": 10.47,
+        "perCapitaEur": 393
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 21112653,
+        "sharePct": 6.78,
+        "perCapitaEur": 254
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 599479,
+        "sharePct": 0.19,
+        "perCapitaEur": 7
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 477971,
+        "sharePct": 0.15,
+        "perCapitaEur": 6
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 197900131,
+        "sharePct": 59.23,
+        "perCapitaEur": 2384
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 114701386,
+        "sharePct": 34.33,
+        "perCapitaEur": 1382
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 21508675,
+        "sharePct": 6.44,
+        "perCapitaEur": 259
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 197900131,
+      "centralGovernmentTransfersEur": 21508675,
+      "operatingIncomeEur": 114701386,
+      "depreciationsEur": 32682786
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-vaasa",
+    "slug": "vaasa",
+    "tier": "municipality",
+    "officialCode": "KU905",
+    "businessId": "0209602-6",
+    "name": {
+      "en": "Vaasa",
+      "fi": "Vaasa"
+    },
+    "shortName": {
+      "en": "Vaasa",
+      "fi": "Vaasa"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 71209,
+    "totalSpendingEur": 285010429,
+    "totalRevenueEur": 322463293,
+    "fiscalBalanceEur": 15146745,
+    "perCapitaEur": 4002,
+    "revenuePerCapitaEur": 4528,
+    "balancePerCapitaEur": 213,
+    "annualMarginEur": 51787445,
+    "grossDebtEur": 342975397,
+    "debtPerCapitaEur": 4816,
+    "debtInterestEur": 5700000,
+    "debtInterestShareOfRevenuePct": 1.77,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 148212043,
+        "sharePct": 52,
+        "perCapitaEur": 2081
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 55076341,
+        "sharePct": 19.32,
+        "perCapitaEur": 773
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 37083924,
+        "sharePct": 13.01,
+        "perCapitaEur": 521
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 22298391,
+        "sharePct": 7.82,
+        "perCapitaEur": 313
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 20444516,
+        "sharePct": 7.17,
+        "perCapitaEur": 287
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1895214,
+        "sharePct": 0.66,
+        "perCapitaEur": 27
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 181210254,
+        "sharePct": 56.2,
+        "perCapitaEur": 2545
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 84594591,
+        "sharePct": 26.23,
+        "perCapitaEur": 1188
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 56658448,
+        "sharePct": 17.57,
+        "perCapitaEur": 796
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 181210254,
+      "centralGovernmentTransfersEur": 56658448,
+      "operatingIncomeEur": 84594591,
+      "depreciationsEur": 36640700
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-joensuu",
+    "slug": "joensuu",
+    "tier": "municipality",
+    "officialCode": "KU167",
+    "businessId": "0242746-2",
+    "name": {
+      "en": "Joensuu",
+      "fi": "Joensuu"
+    },
+    "shortName": {
+      "en": "Joensuu",
+      "fi": "Joensuu"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 79129,
+    "totalSpendingEur": 279362629,
+    "totalRevenueEur": 311183551,
+    "fiscalBalanceEur": 2506272,
+    "perCapitaEur": 3530,
+    "revenuePerCapitaEur": 3933,
+    "balancePerCapitaEur": 32,
+    "annualMarginEur": 38193487,
+    "grossDebtEur": 246453001,
+    "debtPerCapitaEur": 3115,
+    "debtInterestEur": 4782211,
+    "debtInterestShareOfRevenuePct": 1.54,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 124620333,
+        "sharePct": 44.61,
+        "perCapitaEur": 1575
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 53547490,
+        "sharePct": 19.17,
+        "perCapitaEur": 677
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 42223035,
+        "sharePct": 15.11,
+        "perCapitaEur": 534
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 39857184,
+        "sharePct": 14.27,
+        "perCapitaEur": 504
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 18812297,
+        "sharePct": 6.73,
+        "perCapitaEur": 238
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 166934,
+        "sharePct": 0.06,
+        "perCapitaEur": 2
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 135356,
+        "sharePct": 0.05,
+        "perCapitaEur": 2
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 166782627,
+        "sharePct": 53.6,
+        "perCapitaEur": 2108
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 91550479,
+        "sharePct": 29.42,
+        "perCapitaEur": 1157
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 52850445,
+        "sharePct": 16.98,
+        "perCapitaEur": 668
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 166782627,
+      "centralGovernmentTransfersEur": 52850445,
+      "operatingIncomeEur": 91550479,
+      "depreciationsEur": 37055057
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kouvola",
+    "slug": "kouvola",
+    "tier": "municipality",
+    "officialCode": "KU286",
+    "businessId": "0161075-9",
+    "name": {
+      "en": "Kouvola",
+      "fi": "Kouvola"
+    },
+    "shortName": {
+      "en": "Kouvola",
+      "fi": "Kouvola"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 77625,
+    "totalSpendingEur": 237647815,
+    "totalRevenueEur": 246286510,
+    "fiscalBalanceEur": -4470558,
+    "perCapitaEur": 3061,
+    "revenuePerCapitaEur": 3173,
+    "balancePerCapitaEur": -58,
+    "annualMarginEur": 17934384,
+    "grossDebtEur": 330217460,
+    "debtPerCapitaEur": 4254,
+    "debtInterestEur": 6728510,
+    "debtInterestShareOfRevenuePct": 2.73,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 111460565,
+        "sharePct": 46.9,
+        "perCapitaEur": 1436
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 66894674,
+        "sharePct": 28.15,
+        "perCapitaEur": 862
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 24472978,
+        "sharePct": 10.3,
+        "perCapitaEur": 315
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 20540548,
+        "sharePct": 8.64,
+        "perCapitaEur": 265
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 11456010,
+        "sharePct": 4.82,
+        "perCapitaEur": 148
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1549341,
+        "sharePct": 0.65,
+        "perCapitaEur": 20
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 1273699,
+        "sharePct": 0.54,
+        "perCapitaEur": 16
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 202439398,
+        "sharePct": 82.2,
+        "perCapitaEur": 2608
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 42182823,
+        "sharePct": 17.13,
+        "perCapitaEur": 543
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 1664289,
+        "sharePct": 0.68,
+        "perCapitaEur": 21
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 202439398,
+      "centralGovernmentTransfersEur": 1664289,
+      "operatingIncomeEur": 42182823,
+      "depreciationsEur": 28733948
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-seinajoki",
+    "slug": "seinajoki",
+    "tier": "municipality",
+    "officialCode": "KU743",
+    "businessId": "1928736-3",
+    "name": {
+      "en": "Seinäjoki",
+      "fi": "Seinäjoki"
+    },
+    "shortName": {
+      "en": "Seinäjoki",
+      "fi": "Seinäjoki"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 67283,
+    "totalSpendingEur": 231450989,
+    "totalRevenueEur": 250063110,
+    "fiscalBalanceEur": 4351493,
+    "perCapitaEur": 3440,
+    "revenuePerCapitaEur": 3717,
+    "balancePerCapitaEur": 65,
+    "annualMarginEur": 24179879,
+    "grossDebtEur": 373186400,
+    "debtPerCapitaEur": 5547,
+    "debtInterestEur": 8774616,
+    "debtInterestShareOfRevenuePct": 3.51,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 118418670,
+        "sharePct": 51.16,
+        "perCapitaEur": 1760
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 48321935,
+        "sharePct": 20.88,
+        "perCapitaEur": 718
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 25015508,
+        "sharePct": 10.81,
+        "perCapitaEur": 372
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 17656345,
+        "sharePct": 7.63,
+        "perCapitaEur": 262
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 17613951,
+        "sharePct": 7.61,
+        "perCapitaEur": 262
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 4279618,
+        "sharePct": 1.85,
+        "perCapitaEur": 64
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 144962,
+        "sharePct": 0.06,
+        "perCapitaEur": 2
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 178816702,
+        "sharePct": 71.51,
+        "perCapitaEur": 2658
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 39878604,
+        "sharePct": 15.95,
+        "perCapitaEur": 593
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 31367804,
+        "sharePct": 12.54,
+        "perCapitaEur": 466
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 178816702,
+      "centralGovernmentTransfersEur": 31367804,
+      "operatingIncomeEur": 39878604,
+      "depreciationsEur": 19863972
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-lappeenranta",
+    "slug": "lappeenranta",
+    "tier": "municipality",
+    "officialCode": "KU405",
+    "businessId": "0162193-3",
+    "name": {
+      "en": "Lappeenranta",
+      "fi": "Lappeenranta"
+    },
+    "shortName": {
+      "en": "Lappeenranta",
+      "fi": "Lappeenranta"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 73241,
+    "totalSpendingEur": 227149329,
+    "totalRevenueEur": 258010388,
+    "fiscalBalanceEur": 14020361,
+    "perCapitaEur": 3101,
+    "revenuePerCapitaEur": 3523,
+    "balancePerCapitaEur": 191,
+    "annualMarginEur": 41455490,
+    "grossDebtEur": 210291570,
+    "debtPerCapitaEur": 2871,
+    "debtInterestEur": 4416352,
+    "debtInterestShareOfRevenuePct": 1.71,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 106412514,
+        "sharePct": 46.85,
+        "perCapitaEur": 1453
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 33309920,
+        "sharePct": 14.66,
+        "perCapitaEur": 455
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 31848832,
+        "sharePct": 14.02,
+        "perCapitaEur": 435
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 31475807,
+        "sharePct": 13.86,
+        "perCapitaEur": 430
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 22224806,
+        "sharePct": 9.78,
+        "perCapitaEur": 303
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1877450,
+        "sharePct": 0.83,
+        "perCapitaEur": 26
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 178858943,
+        "sharePct": 69.32,
+        "perCapitaEur": 2442
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 48889756,
+        "sharePct": 18.95,
+        "perCapitaEur": 668
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 30261689,
+        "sharePct": 11.73,
+        "perCapitaEur": 413
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 178858943,
+      "centralGovernmentTransfersEur": 30261689,
+      "operatingIncomeEur": 48889756,
+      "depreciationsEur": 27529167
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-rovaniemi",
+    "slug": "rovaniemi",
+    "tier": "municipality",
+    "officialCode": "KU698",
+    "businessId": "1978283-1",
+    "name": {
+      "en": "Rovaniemi",
+      "fi": "Rovaniemi"
+    },
+    "shortName": {
+      "en": "Rovaniemi",
+      "fi": "Rovaniemi"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 66191,
+    "totalSpendingEur": 225089150,
+    "totalRevenueEur": 243345507,
+    "fiscalBalanceEur": 13787995,
+    "perCapitaEur": 3401,
+    "revenuePerCapitaEur": 3676,
+    "balancePerCapitaEur": 208,
+    "annualMarginEur": 27499523,
+    "grossDebtEur": 433827599,
+    "debtPerCapitaEur": 6554,
+    "debtInterestEur": 5174221,
+    "debtInterestShareOfRevenuePct": 2.13,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 115236563,
+        "sharePct": 51.2,
+        "perCapitaEur": 1741
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 54968016,
+        "sharePct": 24.42,
+        "perCapitaEur": 830
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 19252016,
+        "sharePct": 8.55,
+        "perCapitaEur": 291
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 17681272,
+        "sharePct": 7.86,
+        "perCapitaEur": 267
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 17218328,
+        "sharePct": 7.65,
+        "perCapitaEur": 260
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 681208,
+        "sharePct": 0.3,
+        "perCapitaEur": 10
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 51747,
+        "sharePct": 0.02,
+        "perCapitaEur": 1
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 174677214,
+        "sharePct": 71.78,
+        "perCapitaEur": 2639
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 46935270,
+        "sharePct": 19.29,
+        "perCapitaEur": 709
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 21733023,
+        "sharePct": 8.93,
+        "perCapitaEur": 328
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 174677214,
+      "centralGovernmentTransfersEur": 21733023,
+      "operatingIncomeEur": 46935270,
+      "depreciationsEur": 14024404
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-porvoo",
+    "slug": "porvoo",
+    "tier": "municipality",
+    "officialCode": "KU638",
+    "businessId": "1061512-1",
+    "name": {
+      "en": "Porvoo",
+      "fi": "Porvoo"
+    },
+    "shortName": {
+      "en": "Porvoo",
+      "fi": "Porvoo"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 51863,
+    "totalSpendingEur": 215878074,
+    "totalRevenueEur": 267113554,
+    "fiscalBalanceEur": 22911405,
+    "perCapitaEur": 4162,
+    "revenuePerCapitaEur": 5150,
+    "balancePerCapitaEur": 442,
+    "annualMarginEur": 59285314,
+    "grossDebtEur": 49936277,
+    "debtPerCapitaEur": 963,
+    "debtInterestEur": 171320,
+    "debtInterestShareOfRevenuePct": 0.06,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 91955469,
+        "sharePct": 42.6,
+        "perCapitaEur": 1773
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 64346384,
+        "sharePct": 29.81,
+        "perCapitaEur": 1241
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 30815551,
+        "sharePct": 14.27,
+        "perCapitaEur": 594
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 14061878,
+        "sharePct": 6.51,
+        "perCapitaEur": 271
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 13696462,
+        "sharePct": 6.34,
+        "perCapitaEur": 264
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1002330,
+        "sharePct": 0.46,
+        "perCapitaEur": 19
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 158300245,
+        "sharePct": 59.26,
+        "perCapitaEur": 3052
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 57082007,
+        "sharePct": 21.37,
+        "perCapitaEur": 1101
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 51731302,
+        "sharePct": 19.37,
+        "perCapitaEur": 997
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 158300245,
+      "centralGovernmentTransfersEur": 51731302,
+      "operatingIncomeEur": 57082007,
+      "depreciationsEur": 36373910
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-hameenlinna",
+    "slug": "hameenlinna",
+    "tier": "municipality",
+    "officialCode": "KU109",
+    "businessId": "0146921-4",
+    "name": {
+      "en": "Hämeenlinna",
+      "fi": "Hämeenlinna"
+    },
+    "shortName": {
+      "en": "Hämeenlinna",
+      "fi": "Hämeenlinna"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 68614,
+    "totalSpendingEur": 215539219,
+    "totalRevenueEur": 243759098,
+    "fiscalBalanceEur": 10496859,
+    "perCapitaEur": 3141,
+    "revenuePerCapitaEur": 3553,
+    "balancePerCapitaEur": 153,
+    "annualMarginEur": 37354932,
+    "grossDebtEur": 279144550,
+    "debtPerCapitaEur": 4068,
+    "debtInterestEur": 4049459,
+    "debtInterestShareOfRevenuePct": 1.66,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 93033540,
+        "sharePct": 43.16,
+        "perCapitaEur": 1356
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 52209943,
+        "sharePct": 24.22,
+        "perCapitaEur": 761
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 27901466,
+        "sharePct": 12.94,
+        "perCapitaEur": 407
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 21802898,
+        "sharePct": 10.12,
+        "perCapitaEur": 318
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 17800996,
+        "sharePct": 8.26,
+        "perCapitaEur": 259
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 2076124,
+        "sharePct": 0.96,
+        "perCapitaEur": 30
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 714252,
+        "sharePct": 0.33,
+        "perCapitaEur": 10
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 178980310,
+        "sharePct": 73.43,
+        "perCapitaEur": 2609
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 47597673,
+        "sharePct": 19.53,
+        "perCapitaEur": 694
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 17181115,
+        "sharePct": 7.05,
+        "perCapitaEur": 250
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 178980310,
+      "centralGovernmentTransfersEur": 17181115,
+      "operatingIncomeEur": 47597673,
+      "depreciationsEur": 27054098
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-mikkeli",
+    "slug": "mikkeli",
+    "tier": "municipality",
+    "officialCode": "KU491",
+    "businessId": "0165116-3",
+    "name": {
+      "en": "Mikkeli",
+      "fi": "Mikkeli"
+    },
+    "shortName": {
+      "en": "Mikkeli",
+      "fi": "Mikkeli"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 51551,
+    "totalSpendingEur": 189417158,
+    "totalRevenueEur": 210929928,
+    "fiscalBalanceEur": 4947777,
+    "perCapitaEur": 3674,
+    "revenuePerCapitaEur": 4092,
+    "balancePerCapitaEur": 96,
+    "annualMarginEur": 25683871,
+    "grossDebtEur": 208878437,
+    "debtPerCapitaEur": 4052,
+    "debtInterestEur": 3241296,
+    "debtInterestShareOfRevenuePct": 1.54,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 81281341,
+        "sharePct": 42.91,
+        "perCapitaEur": 1577
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 35814878,
+        "sharePct": 18.91,
+        "perCapitaEur": 695
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 32585714,
+        "sharePct": 17.2,
+        "perCapitaEur": 632
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 18055414,
+        "sharePct": 9.53,
+        "perCapitaEur": 350
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 13133020,
+        "sharePct": 6.93,
+        "perCapitaEur": 255
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 8546791,
+        "sharePct": 4.51,
+        "perCapitaEur": 166
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 139072414,
+        "sharePct": 65.93,
+        "perCapitaEur": 2698
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 57840506,
+        "sharePct": 27.42,
+        "perCapitaEur": 1122
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 14017008,
+        "sharePct": 6.65,
+        "perCapitaEur": 272
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 139072414,
+      "centralGovernmentTransfersEur": 14017008,
+      "operatingIncomeEur": 57840506,
+      "depreciationsEur": 20896251
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kokkola",
+    "slug": "kokkola",
+    "tier": "municipality",
+    "officialCode": "KU272",
+    "businessId": "0179377-8",
+    "name": {
+      "en": "Kokkola",
+      "fi": "Kokkola"
+    },
+    "shortName": {
+      "en": "Kokkola",
+      "fi": "Kokkola"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 48338,
+    "totalSpendingEur": 182122950,
+    "totalRevenueEur": 199911283,
+    "fiscalBalanceEur": 4307209,
+    "perCapitaEur": 3768,
+    "revenuePerCapitaEur": 4136,
+    "balancePerCapitaEur": 89,
+    "annualMarginEur": 21646430,
+    "grossDebtEur": 278759958,
+    "debtPerCapitaEur": 5767,
+    "debtInterestEur": 3386133,
+    "debtInterestShareOfRevenuePct": 1.69,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 86612392,
+        "sharePct": 47.56,
+        "perCapitaEur": 1792
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 51148955,
+        "sharePct": 28.08,
+        "perCapitaEur": 1058
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 19532883,
+        "sharePct": 10.73,
+        "perCapitaEur": 404
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 14188782,
+        "sharePct": 7.79,
+        "perCapitaEur": 294
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 10275044,
+        "sharePct": 5.64,
+        "perCapitaEur": 213
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 265064,
+        "sharePct": 0.15,
+        "perCapitaEur": 5
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 99830,
+        "sharePct": 0.05,
+        "perCapitaEur": 2
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 125737970,
+        "sharePct": 62.9,
+        "perCapitaEur": 2601
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 42272126,
+        "sharePct": 21.15,
+        "perCapitaEur": 875
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 31901187,
+        "sharePct": 15.96,
+        "perCapitaEur": 660
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 125737970,
+      "centralGovernmentTransfersEur": 31901187,
+      "operatingIncomeEur": 42272126,
+      "depreciationsEur": 18000163
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kotka",
+    "slug": "kotka",
+    "tier": "municipality",
+    "officialCode": "KU285",
+    "businessId": "0160225-7",
+    "name": {
+      "en": "Kotka",
+      "fi": "Kotka"
+    },
+    "shortName": {
+      "en": "Kotka",
+      "fi": "Kotka"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 50029,
+    "totalSpendingEur": 181022192,
+    "totalRevenueEur": 195217327,
+    "fiscalBalanceEur": -291072,
+    "perCapitaEur": 3618,
+    "revenuePerCapitaEur": 3902,
+    "balancePerCapitaEur": -6,
+    "annualMarginEur": 16872694,
+    "grossDebtEur": 335336130,
+    "debtPerCapitaEur": 6703,
+    "debtInterestEur": 7670338,
+    "debtInterestShareOfRevenuePct": 3.93,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 72382488,
+        "sharePct": 39.99,
+        "perCapitaEur": 1447
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 45707114,
+        "sharePct": 25.25,
+        "perCapitaEur": 914
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 22792206,
+        "sharePct": 12.59,
+        "perCapitaEur": 456
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 22163572,
+        "sharePct": 12.24,
+        "perCapitaEur": 443
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 17250482,
+        "sharePct": 9.53,
+        "perCapitaEur": 345
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 726330,
+        "sharePct": 0.4,
+        "perCapitaEur": 15
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 129731387,
+        "sharePct": 66.45,
+        "perCapitaEur": 2593
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 51830887,
+        "sharePct": 26.55,
+        "perCapitaEur": 1036
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 13655053,
+        "sharePct": 6.99,
+        "perCapitaEur": 273
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 129731387,
+      "centralGovernmentTransfersEur": 13655053,
+      "operatingIncomeEur": 51830887,
+      "depreciationsEur": 17277030
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-salo",
+    "slug": "salo",
+    "tier": "municipality",
+    "officialCode": "KU734",
+    "businessId": "0139533-1",
+    "name": {
+      "en": "Salo",
+      "fi": "Salo"
+    },
+    "shortName": {
+      "en": "Salo",
+      "fi": "Salo"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 50339,
+    "totalSpendingEur": 169195513,
+    "totalRevenueEur": 185022271,
+    "fiscalBalanceEur": 692186,
+    "perCapitaEur": 3361,
+    "revenuePerCapitaEur": 3676,
+    "balancePerCapitaEur": 14,
+    "annualMarginEur": 16172917,
+    "grossDebtEur": 57209545,
+    "debtPerCapitaEur": 1136,
+    "debtInterestEur": 1230813,
+    "debtInterestShareOfRevenuePct": 0.67,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 74004454,
+        "sharePct": 43.74,
+        "perCapitaEur": 1470
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 43619394,
+        "sharePct": 25.78,
+        "perCapitaEur": 867
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 21396112,
+        "sharePct": 12.65,
+        "perCapitaEur": 425
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 17698748,
+        "sharePct": 10.46,
+        "perCapitaEur": 352
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 11116319,
+        "sharePct": 6.57,
+        "perCapitaEur": 221
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1091891,
+        "sharePct": 0.65,
+        "perCapitaEur": 22
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 268595,
+        "sharePct": 0.16,
+        "perCapitaEur": 5
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 112384905,
+        "sharePct": 60.74,
+        "perCapitaEur": 2233
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 41195188,
+        "sharePct": 22.26,
+        "perCapitaEur": 818
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 31442178,
+        "sharePct": 16.99,
+        "perCapitaEur": 625
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 112384905,
+      "centralGovernmentTransfersEur": 31442178,
+      "operatingIncomeEur": 41195188,
+      "depreciationsEur": 16015256
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kajaani",
+    "slug": "kajaani",
+    "tier": "municipality",
+    "officialCode": "KU205",
+    "businessId": "0214958-9",
+    "name": {
+      "en": "Kajaani",
+      "fi": "Kajaani"
+    },
+    "shortName": {
+      "en": "Kajaani",
+      "fi": "Kajaani"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality financial statement (KKTPA)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA)"
+    },
+    "population": 36370,
+    "totalSpendingEur": 163682087,
+    "totalRevenueEur": 172552998,
+    "fiscalBalanceEur": 6531402,
+    "perCapitaEur": 4500,
+    "revenuePerCapitaEur": 4744,
+    "balancePerCapitaEur": 180,
+    "annualMarginEur": 23305534,
+    "grossDebtEur": 121013682,
+    "debtPerCapitaEur": 3327,
+    "debtInterestEur": 1413385,
+    "debtInterestShareOfRevenuePct": 0.82,
+    "spendingBreakdown": [
+      {
+        "code": "MC-x5",
+        "slug": "personnel",
+        "name": {
+          "en": "Personnel expenses",
+          "fi": "Henkilöstökulut"
+        },
+        "amountEur": 99633395,
+        "sharePct": 60.87,
+        "perCapitaEur": 2739
+      },
+      {
+        "code": "MC-x10",
+        "slug": "services-purchased",
+        "name": {
+          "en": "Services purchased",
+          "fi": "Palvelujen ostot"
+        },
+        "amountEur": 33125789,
+        "sharePct": 20.24,
+        "perCapitaEur": 911
+      },
+      {
+        "code": "MC-x11",
+        "slug": "materials-and-supplies",
+        "name": {
+          "en": "Materials & supplies",
+          "fi": "Aineet, tarvikkeet ja tavarat"
+        },
+        "amountEur": 14773592,
+        "sharePct": 9.03,
+        "perCapitaEur": 406
+      },
+      {
+        "code": "MC-x66",
+        "slug": "other-operating-expenses",
+        "name": {
+          "en": "Other operating expenses",
+          "fi": "Muut toimintakulut"
+        },
+        "amountEur": 8265553,
+        "sharePct": 5.05,
+        "perCapitaEur": 227
+      },
+      {
+        "code": "MC-x65",
+        "slug": "allowances-and-grants",
+        "name": {
+          "en": "Allowances & grants",
+          "fi": "Avustukset"
+        },
+        "amountEur": 7883758,
+        "sharePct": 4.82,
+        "perCapitaEur": 217
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 84017338,
+        "sharePct": 48.69,
+        "perCapitaEur": 2310
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 53692503,
+        "sharePct": 31.12,
+        "perCapitaEur": 1476
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 34843157,
+        "sharePct": 20.19,
+        "perCapitaEur": 958
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 84017338,
+      "centralGovernmentTransfersEur": 53692503,
+      "operatingIncomeEur": 34843157,
+      "depreciationsEur": 17405471
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kirkkonummi",
+    "slug": "kirkkonummi",
+    "tier": "municipality",
+    "officialCode": "KU257",
+    "businessId": "0203107-0",
+    "name": {
+      "en": "Kirkkonummi",
+      "fi": "Kirkkonummi"
+    },
+    "shortName": {
+      "en": "Kirkkonummi",
+      "fi": "Kirkkonummi"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 41725,
+    "totalSpendingEur": 163333702,
+    "totalRevenueEur": 183216671,
+    "fiscalBalanceEur": -892394,
+    "perCapitaEur": 3915,
+    "revenuePerCapitaEur": 4391,
+    "balancePerCapitaEur": -21,
+    "annualMarginEur": 18874385,
+    "grossDebtEur": 207669223,
+    "debtPerCapitaEur": 4977,
+    "debtInterestEur": 1677753,
+    "debtInterestShareOfRevenuePct": 0.92,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 78570752,
+        "sharePct": 48.1,
+        "perCapitaEur": 1883
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 41240273,
+        "sharePct": 25.25,
+        "perCapitaEur": 988
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 25681990,
+        "sharePct": 15.72,
+        "perCapitaEur": 616
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 10094671,
+        "sharePct": 6.18,
+        "perCapitaEur": 242
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 6499500,
+        "sharePct": 3.98,
+        "perCapitaEur": 156
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1232242,
+        "sharePct": 0.75,
+        "perCapitaEur": 30
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 14274,
+        "sharePct": 0.01,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 106605566,
+        "sharePct": 58.19,
+        "perCapitaEur": 2555
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 38878262,
+        "sharePct": 21.22,
+        "perCapitaEur": 932
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 37732843,
+        "sharePct": 20.59,
+        "perCapitaEur": 904
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 106605566,
+      "centralGovernmentTransfersEur": 38878262,
+      "operatingIncomeEur": 37732843,
+      "depreciationsEur": 19777869
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-tuusula",
+    "slug": "tuusula",
+    "tier": "municipality",
+    "officialCode": "KU858",
+    "businessId": "0131661-3",
+    "name": {
+      "en": "Tuusula",
+      "fi": "Tuusula"
+    },
+    "shortName": {
+      "en": "Tuusula",
+      "fi": "Tuusula"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 42479,
+    "totalSpendingEur": 161336939,
+    "totalRevenueEur": 182640292,
+    "fiscalBalanceEur": -4827520,
+    "perCapitaEur": 3798,
+    "revenuePerCapitaEur": 4300,
+    "balancePerCapitaEur": -114,
+    "annualMarginEur": 18288922,
+    "grossDebtEur": 309310367,
+    "debtPerCapitaEur": 7281,
+    "debtInterestEur": 3985622,
+    "debtInterestShareOfRevenuePct": 2.18,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 83734930,
+        "sharePct": 51.9,
+        "perCapitaEur": 1971
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 36437571,
+        "sharePct": 22.58,
+        "perCapitaEur": 858
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 26031945,
+        "sharePct": 16.14,
+        "perCapitaEur": 613
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 7255373,
+        "sharePct": 4.5,
+        "perCapitaEur": 171
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 7196971,
+        "sharePct": 4.46,
+        "perCapitaEur": 169
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 356101,
+        "sharePct": 0.22,
+        "perCapitaEur": 8
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 324048,
+        "sharePct": 0.2,
+        "perCapitaEur": 8
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 108106472,
+        "sharePct": 59.19,
+        "perCapitaEur": 2545
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 42471230,
+        "sharePct": 23.25,
+        "perCapitaEur": 1000
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 32062590,
+        "sharePct": 17.56,
+        "perCapitaEur": 755
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 108106472,
+      "centralGovernmentTransfersEur": 32062590,
+      "operatingIncomeEur": 42471230,
+      "depreciationsEur": 23271289
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-lohja",
+    "slug": "lohja",
+    "tier": "municipality",
+    "officialCode": "KU444",
+    "businessId": "1068322-0",
+    "name": {
+      "en": "Lohja",
+      "fi": "Lohja"
+    },
+    "shortName": {
+      "en": "Lohja",
+      "fi": "Lohja"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 45435,
+    "totalSpendingEur": 160696238,
+    "totalRevenueEur": 180810218,
+    "fiscalBalanceEur": -2294194,
+    "perCapitaEur": 3537,
+    "revenuePerCapitaEur": 3980,
+    "balancePerCapitaEur": -50,
+    "annualMarginEur": 18425672,
+    "grossDebtEur": 194859973,
+    "debtPerCapitaEur": 4289,
+    "debtInterestEur": 3157674,
+    "debtInterestShareOfRevenuePct": 1.75,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 77496654,
+        "sharePct": 48.23,
+        "perCapitaEur": 1706
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 41145601,
+        "sharePct": 25.6,
+        "perCapitaEur": 906
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 19509358,
+        "sharePct": 12.14,
+        "perCapitaEur": 429
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 11859835,
+        "sharePct": 7.38,
+        "perCapitaEur": 261
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 10073625,
+        "sharePct": 6.27,
+        "perCapitaEur": 222
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 611165,
+        "sharePct": 0.38,
+        "perCapitaEur": 13
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 109128606,
+        "sharePct": 60.36,
+        "perCapitaEur": 2402
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 40640105,
+        "sharePct": 22.48,
+        "perCapitaEur": 894
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 31041507,
+        "sharePct": 17.17,
+        "perCapitaEur": 683
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 109128606,
+      "centralGovernmentTransfersEur": 31041507,
+      "operatingIncomeEur": 40640105,
+      "depreciationsEur": 20770097
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-jarvenpaa",
+    "slug": "jarvenpaa",
+    "tier": "municipality",
+    "officialCode": "KU186",
+    "businessId": "0126541-4",
+    "name": {
+      "en": "Järvenpää",
+      "fi": "Järvenpää"
+    },
+    "shortName": {
+      "en": "Järvenpää",
+      "fi": "Järvenpää"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 46944,
+    "totalSpendingEur": 156593429,
+    "totalRevenueEur": 193112548,
+    "fiscalBalanceEur": 8906551,
+    "perCapitaEur": 3336,
+    "revenuePerCapitaEur": 4114,
+    "balancePerCapitaEur": 190,
+    "annualMarginEur": 33733351,
+    "grossDebtEur": 238845005,
+    "debtPerCapitaEur": 5088,
+    "debtInterestEur": 6420391,
+    "debtInterestShareOfRevenuePct": 3.32,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 77803169,
+        "sharePct": 49.68,
+        "perCapitaEur": 1657
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 35718782,
+        "sharePct": 22.81,
+        "perCapitaEur": 761
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 19797444,
+        "sharePct": 12.64,
+        "perCapitaEur": 422
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 16153455,
+        "sharePct": 10.32,
+        "perCapitaEur": 344
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 6516029,
+        "sharePct": 4.16,
+        "perCapitaEur": 139
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 450631,
+        "sharePct": 0.29,
+        "perCapitaEur": 10
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 153919,
+        "sharePct": 0.1,
+        "perCapitaEur": 3
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 116132763,
+        "sharePct": 60.14,
+        "perCapitaEur": 2474
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 58088815,
+        "sharePct": 30.08,
+        "perCapitaEur": 1237
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 18890970,
+        "sharePct": 9.78,
+        "perCapitaEur": 402
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 116132763,
+      "centralGovernmentTransfersEur": 18890970,
+      "operatingIncomeEur": 58088815,
+      "depreciationsEur": 24900861
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-nurmijarvi",
+    "slug": "nurmijarvi",
+    "tier": "municipality",
+    "officialCode": "KU543",
+    "businessId": "9014643-2",
+    "name": {
+      "en": "Nurmijärvi",
+      "fi": "Nurmijärvi"
+    },
+    "shortName": {
+      "en": "Nurmijärvi",
+      "fi": "Nurmijärvi"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 45333,
+    "totalSpendingEur": 155853676,
+    "totalRevenueEur": 175125425,
+    "fiscalBalanceEur": -6069205,
+    "perCapitaEur": 3438,
+    "revenuePerCapitaEur": 3863,
+    "balancePerCapitaEur": -134,
+    "annualMarginEur": 19629418,
+    "grossDebtEur": 197254153,
+    "debtPerCapitaEur": 4351,
+    "debtInterestEur": 2647732,
+    "debtInterestShareOfRevenuePct": 1.51,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 76372405,
+        "sharePct": 49,
+        "perCapitaEur": 1685
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 43403266,
+        "sharePct": 27.85,
+        "perCapitaEur": 957
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 18742573,
+        "sharePct": 12.03,
+        "perCapitaEur": 413
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 7819066,
+        "sharePct": 5.02,
+        "perCapitaEur": 172
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 7325675,
+        "sharePct": 4.7,
+        "perCapitaEur": 162
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 1525500,
+        "sharePct": 0.98,
+        "perCapitaEur": 34
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 665191,
+        "sharePct": 0.43,
+        "perCapitaEur": 15
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 109866936,
+        "sharePct": 62.74,
+        "perCapitaEur": 2424
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 33124144,
+        "sharePct": 18.91,
+        "perCapitaEur": 731
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 32134345,
+        "sharePct": 18.35,
+        "perCapitaEur": 709
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 109866936,
+      "centralGovernmentTransfersEur": 33124144,
+      "operatingIncomeEur": 32134345,
+      "depreciationsEur": 25711116
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-hyvinkaa",
+    "slug": "hyvinkaa",
+    "tier": "municipality",
+    "officialCode": "KU106",
+    "businessId": "0125866-0",
+    "name": {
+      "en": "Hyvinkää",
+      "fi": "Hyvinkää"
+    },
+    "shortName": {
+      "en": "Hyvinkää",
+      "fi": "Hyvinkää"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 47015,
+    "totalSpendingEur": 151058088,
+    "totalRevenueEur": 175452465,
+    "fiscalBalanceEur": 5662488,
+    "perCapitaEur": 3213,
+    "revenuePerCapitaEur": 3732,
+    "balancePerCapitaEur": 120,
+    "annualMarginEur": 26059413,
+    "grossDebtEur": 115740513,
+    "debtPerCapitaEur": 2462,
+    "debtInterestEur": 1980577,
+    "debtInterestShareOfRevenuePct": 1.13,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 67530254,
+        "sharePct": 44.7,
+        "perCapitaEur": 1436
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 42874550,
+        "sharePct": 28.38,
+        "perCapitaEur": 912
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 17158559,
+        "sharePct": 11.36,
+        "perCapitaEur": 365
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 12487191,
+        "sharePct": 8.27,
+        "perCapitaEur": 266
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 8936855,
+        "sharePct": 5.92,
+        "perCapitaEur": 190
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 2050799,
+        "sharePct": 1.36,
+        "perCapitaEur": 44
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 19880,
+        "sharePct": 0.01,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 118301671,
+        "sharePct": 67.43,
+        "perCapitaEur": 2516
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 41390330,
+        "sharePct": 23.59,
+        "perCapitaEur": 880
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 15760464,
+        "sharePct": 8.98,
+        "perCapitaEur": 335
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 118301671,
+      "centralGovernmentTransfersEur": 15760464,
+      "operatingIncomeEur": 41390330,
+      "depreciationsEur": 20763591
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-rauma",
+    "slug": "rauma",
+    "tier": "municipality",
+    "officialCode": "KU684",
+    "businessId": "0138780-9",
+    "name": {
+      "en": "Rauma",
+      "fi": "Rauma"
+    },
+    "shortName": {
+      "en": "Rauma",
+      "fi": "Rauma"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 38773,
+    "totalSpendingEur": 145462747,
+    "totalRevenueEur": 160078025,
+    "fiscalBalanceEur": 1824365,
+    "perCapitaEur": 3752,
+    "revenuePerCapitaEur": 4129,
+    "balancePerCapitaEur": 47,
+    "annualMarginEur": 19040998,
+    "grossDebtEur": 121500006,
+    "debtPerCapitaEur": 3134,
+    "debtInterestEur": 1581371,
+    "debtInterestShareOfRevenuePct": 0.99,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 64694515,
+        "sharePct": 44.47,
+        "perCapitaEur": 1669
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 34607938,
+        "sharePct": 23.79,
+        "perCapitaEur": 893
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 21956289,
+        "sharePct": 15.09,
+        "perCapitaEur": 566
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 13954220,
+        "sharePct": 9.59,
+        "perCapitaEur": 360
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 9751421,
+        "sharePct": 6.7,
+        "perCapitaEur": 252
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 427872,
+        "sharePct": 0.29,
+        "perCapitaEur": 11
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 70492,
+        "sharePct": 0.05,
+        "perCapitaEur": 2
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 98905866,
+        "sharePct": 61.79,
+        "perCapitaEur": 2551
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 46811902,
+        "sharePct": 29.24,
+        "perCapitaEur": 1207
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 14360257,
+        "sharePct": 8.97,
+        "perCapitaEur": 370
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 98905866,
+      "centralGovernmentTransfersEur": 14360257,
+      "operatingIncomeEur": 46811902,
+      "depreciationsEur": 19033232
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kaarina",
+    "slug": "kaarina",
+    "tier": "municipality",
+    "officialCode": "KU202",
+    "businessId": "0133226-9",
+    "name": {
+      "en": "Kaarina",
+      "fi": "Kaarina"
+    },
+    "shortName": {
+      "en": "Kaarina",
+      "fi": "Kaarina"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 36675,
+    "totalSpendingEur": 128453267,
+    "totalRevenueEur": 139709246,
+    "fiscalBalanceEur": -4463366,
+    "perCapitaEur": 3502,
+    "revenuePerCapitaEur": 3809,
+    "balancePerCapitaEur": -122,
+    "annualMarginEur": 9888765,
+    "grossDebtEur": 145375000,
+    "debtPerCapitaEur": 3964,
+    "debtInterestEur": 2502185,
+    "debtInterestShareOfRevenuePct": 1.79,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 73615954,
+        "sharePct": 57.31,
+        "perCapitaEur": 2007
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 27634760,
+        "sharePct": 21.51,
+        "perCapitaEur": 754
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 14617732,
+        "sharePct": 11.38,
+        "perCapitaEur": 399
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 6406410,
+        "sharePct": 4.99,
+        "perCapitaEur": 175
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 6008768,
+        "sharePct": 4.68,
+        "perCapitaEur": 164
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 169643,
+        "sharePct": 0.13,
+        "perCapitaEur": 5
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 88132914,
+        "sharePct": 63.08,
+        "perCapitaEur": 2403
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 26800301,
+        "sharePct": 19.18,
+        "perCapitaEur": 731
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 24776031,
+        "sharePct": 17.73,
+        "perCapitaEur": 676
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 88132914,
+      "centralGovernmentTransfersEur": 26800301,
+      "operatingIncomeEur": 24776031,
+      "depreciationsEur": 14352132
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-ylojarvi",
+    "slug": "ylojarvi",
+    "tier": "municipality",
+    "officialCode": "KU980",
+    "businessId": "0158221-7",
+    "name": {
+      "en": "Ylöjärvi",
+      "fi": "Ylöjärvi"
+    },
+    "shortName": {
+      "en": "Ylöjärvi",
+      "fi": "Ylöjärvi"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 33658,
+    "totalSpendingEur": 128138173,
+    "totalRevenueEur": 127775227,
+    "fiscalBalanceEur": -4761948,
+    "perCapitaEur": 3807,
+    "revenuePerCapitaEur": 3796,
+    "balancePerCapitaEur": -141,
+    "annualMarginEur": 4118364,
+    "grossDebtEur": 141650096,
+    "debtPerCapitaEur": 4209,
+    "debtInterestEur": 3448490,
+    "debtInterestShareOfRevenuePct": 2.7,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 67199812,
+        "sharePct": 52.44,
+        "perCapitaEur": 1997
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 30528987,
+        "sharePct": 23.83,
+        "perCapitaEur": 907
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 15989095,
+        "sharePct": 12.48,
+        "perCapitaEur": 475
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 8401553,
+        "sharePct": 6.56,
+        "perCapitaEur": 250
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 5519760,
+        "sharePct": 4.31,
+        "perCapitaEur": 164
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 497245,
+        "sharePct": 0.39,
+        "perCapitaEur": 15
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 1721,
+        "sharePct": 0,
+        "perCapitaEur": 0
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 82574936,
+        "sharePct": 64.63,
+        "perCapitaEur": 2453
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 27377181,
+        "sharePct": 21.43,
+        "perCapitaEur": 813
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 17823110,
+        "sharePct": 13.95,
+        "perCapitaEur": 530
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 82574936,
+      "centralGovernmentTransfersEur": 27377181,
+      "operatingIncomeEur": 17823110,
+      "depreciationsEur": 10007193
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kerava",
+    "slug": "kerava",
+    "tier": "municipality",
+    "officialCode": "KU245",
+    "businessId": "0127485-5",
+    "name": {
+      "en": "Kerava",
+      "fi": "Kerava"
+    },
+    "shortName": {
+      "en": "Kerava",
+      "fi": "Kerava"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 38767,
+    "totalSpendingEur": 125697461,
+    "totalRevenueEur": 140433007,
+    "fiscalBalanceEur": -4476036,
+    "perCapitaEur": 3242,
+    "revenuePerCapitaEur": 3622,
+    "balancePerCapitaEur": -115,
+    "annualMarginEur": 14370375,
+    "grossDebtEur": 90562179,
+    "debtPerCapitaEur": 2336,
+    "debtInterestEur": 1578553,
+    "debtInterestShareOfRevenuePct": 1.12,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 59774372,
+        "sharePct": 47.55,
+        "perCapitaEur": 1542
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 27996595,
+        "sharePct": 22.27,
+        "perCapitaEur": 722
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 16030385,
+        "sharePct": 12.75,
+        "perCapitaEur": 414
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 14747588,
+        "sharePct": 11.73,
+        "perCapitaEur": 380
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 6554293,
+        "sharePct": 5.21,
+        "perCapitaEur": 169
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 569802,
+        "sharePct": 0.45,
+        "perCapitaEur": 15
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 24426,
+        "sharePct": 0.02,
+        "perCapitaEur": 1
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 87934265,
+        "sharePct": 62.62,
+        "perCapitaEur": 2268
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 33537451,
+        "sharePct": 23.88,
+        "perCapitaEur": 865
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 18961291,
+        "sharePct": 13.5,
+        "perCapitaEur": 489
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 87934265,
+      "centralGovernmentTransfersEur": 18961291,
+      "operatingIncomeEur": 33537451,
+      "depreciationsEur": 18931108
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-nokia",
+    "slug": "nokia",
+    "tier": "municipality",
+    "officialCode": "KU536",
+    "businessId": "0205717-4",
+    "name": {
+      "en": "Nokia",
+      "fi": "Nokia"
+    },
+    "shortName": {
+      "en": "Nokia",
+      "fi": "Nokia"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 36571,
+    "totalSpendingEur": 125299657,
+    "totalRevenueEur": 138818527,
+    "fiscalBalanceEur": 8535845,
+    "perCapitaEur": 3426,
+    "revenuePerCapitaEur": 3796,
+    "balancePerCapitaEur": 233,
+    "annualMarginEur": 16259618,
+    "grossDebtEur": 114113784,
+    "debtPerCapitaEur": 3120,
+    "debtInterestEur": 1762802,
+    "debtInterestShareOfRevenuePct": 1.27,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 65633100,
+        "sharePct": 52.38,
+        "perCapitaEur": 1795
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 30456200,
+        "sharePct": 24.31,
+        "perCapitaEur": 833
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 13074612,
+        "sharePct": 10.43,
+        "perCapitaEur": 358
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 9924893,
+        "sharePct": 7.92,
+        "perCapitaEur": 271
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 5339194,
+        "sharePct": 4.26,
+        "perCapitaEur": 146
+      },
+      {
+        "code": "M-OTH",
+        "slug": "other-adjustments",
+        "name": {
+          "en": "Other services & adjustments",
+          "fi": "Muut palvelut ja erittelyerot"
+        },
+        "amountEur": 583652,
+        "sharePct": 0.47,
+        "perCapitaEur": 16
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 288006,
+        "sharePct": 0.23,
+        "perCapitaEur": 8
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 87744403,
+        "sharePct": 63.21,
+        "perCapitaEur": 2399
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 28834415,
+        "sharePct": 20.77,
+        "perCapitaEur": 788
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 22239709,
+        "sharePct": 16.02,
+        "perCapitaEur": 608
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 87744403,
+      "centralGovernmentTransfersEur": 22239709,
+      "operatingIncomeEur": 28834415,
+      "depreciationsEur": 13457738
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  },
+  {
+    "id": "municipality-kangasala",
+    "slug": "kangasala",
+    "tier": "municipality",
+    "officialCode": "KU211",
+    "businessId": "1923299-5",
+    "name": {
+      "en": "Kangasala",
+      "fi": "Kangasala"
+    },
+    "shortName": {
+      "en": "Kangasala",
+      "fi": "Kangasala"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury audited standalone parent municipality (KKTPA) + service-category breakdown (KKTPP)",
+      "fi": "Valtiokonttorin tilintarkastettu peruskunnan tilinpäätös (KKTPA) + palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "population": 34379,
+    "totalSpendingEur": 115127828,
+    "totalRevenueEur": 124190887,
+    "fiscalBalanceEur": 30899599,
+    "perCapitaEur": 3349,
+    "revenuePerCapitaEur": 3612,
+    "balancePerCapitaEur": 899,
+    "annualMarginEur": 9756892,
+    "grossDebtEur": 134266681,
+    "debtPerCapitaEur": 3905,
+    "debtInterestEur": 3058491,
+    "debtInterestShareOfRevenuePct": 2.46,
+    "spendingBreakdown": [
+      {
+        "code": "M-EDU",
+        "slug": "education-early-childhood",
+        "name": {
+          "en": "Education & early childhood",
+          "fi": "Varhaiskasvatus ja opetus"
+        },
+        "amountEur": 60807854,
+        "sharePct": 52.82,
+        "perCapitaEur": 1769
+      },
+      {
+        "code": "M-ADM",
+        "slug": "administration-facilities-support",
+        "name": {
+          "en": "Administration, facilities & support",
+          "fi": "Yleishallinto, tila- ja tukipalvelut"
+        },
+        "amountEur": 27108235,
+        "sharePct": 23.55,
+        "perCapitaEur": 789
+      },
+      {
+        "code": "M-URB",
+        "slug": "urban-environment-transit-utilities",
+        "name": {
+          "en": "Urban environment, transit & utilities",
+          "fi": "Kaupunkiympäristö, liikenne ja yhdyskuntatekniikka"
+        },
+        "amountEur": 11898818,
+        "sharePct": 10.34,
+        "perCapitaEur": 346
+      },
+      {
+        "code": "M-EMP",
+        "slug": "employment-integration-economy",
+        "name": {
+          "en": "Employment, integration & economy",
+          "fi": "Työllisyys-, kotoutumis- ja elinkeinopalvelut"
+        },
+        "amountEur": 8153293,
+        "sharePct": 7.08,
+        "perCapitaEur": 237
+      },
+      {
+        "code": "M-CUL",
+        "slug": "culture-libraries-sports-youth",
+        "name": {
+          "en": "Culture, libraries, sports & youth",
+          "fi": "Kulttuuri, kirjastot, liikunta ja nuoriso"
+        },
+        "amountEur": 6865605,
+        "sharePct": 5.96,
+        "perCapitaEur": 200
+      },
+      {
+        "code": "M-SOTE",
+        "slug": "social-health-rescue",
+        "name": {
+          "en": "Social, health & rescue services",
+          "fi": "Sosiaali-, terveys- ja pelastustoimi"
+        },
+        "amountEur": 294023,
+        "sharePct": 0.26,
+        "perCapitaEur": 9
+      }
+    ],
+    "revenueBreakdown": [
+      {
+        "code": "MC-x68",
+        "slug": "tax-revenue",
+        "name": {
+          "en": "Municipal tax revenue",
+          "fi": "Verotulot"
+        },
+        "amountEur": 91029101,
+        "sharePct": 73.3,
+        "perCapitaEur": 2648
+      },
+      {
+        "code": "MC-x72",
+        "slug": "central-government-transfers",
+        "name": {
+          "en": "Central government transfers",
+          "fi": "Valtionosuudet"
+        },
+        "amountEur": 19873580,
+        "sharePct": 16,
+        "perCapitaEur": 578
+      },
+      {
+        "code": "MC-x58",
+        "slug": "operating-income",
+        "name": {
+          "en": "Sales, fees & operating income",
+          "fi": "Toimintatuotot"
+        },
+        "amountEur": 13288206,
+        "sharePct": 10.7,
+        "perCapitaEur": 387
+      }
+    ],
+    "officialSubmetrics": {
+      "taxRevenueEur": 91029101,
+      "centralGovernmentTransfersEur": 19873580,
+      "operatingIncomeEur": 13288206,
+      "depreciationsEur": 9314734
+    },
+    "sourceIds": [
+      "valtiokonttori-kuntatalous-kktpa",
+      "suomifi-sbr-pa",
+      "statfin-vaerak-11ra"
+    ]
+  }
+]

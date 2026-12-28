@@ -1,0 +1,433 @@
+[
+  {
+    "id": "state-finland",
+    "slug": "finland",
+    "tier": "state",
+    "officialCode": "S1311",
+    "name": {
+      "en": "Central Government of Finland (State)",
+      "fi": "Suomen valtio (valtionhallinto)"
+    },
+    "shortName": {
+      "en": "State (Valtio)",
+      "fi": "Valtio"
+    },
+    "fiscalYear": 2025,
+    "dataKind": "actual",
+    "accountingBasis": {
+      "en": "State Treasury on-budget actuals (Valtion talousarviotalous) with StatFin ESA 2010 S1311 COFOG cross-reference",
+      "fi": "Valtiokonttorin budjettitalouden toteuma sekä Tilastokeskuksen EKT 2010 S1311 COFOG-tehtäväluokitus"
+    },
+    "population": 5652881,
+    "totalSpendingEur": 89395809685,
+    "totalRevenueEur": 76605985060,
+    "fiscalBalanceEur": -12789824625,
+    "perCapitaEur": 15814,
+    "revenuePerCapitaEur": 13552,
+    "balancePerCapitaEur": -2263,
+    "grossDebtEur": 187673000000,
+    "debtPerCapitaEur": 33200,
+    "debtToGdpPct": 66.6,
+    "debtInterestEur": 3013000000,
+    "debtInterestShareOfRevenuePct": 3.93,
+    "spendingBreakdown": [
+      {
+        "code": "28",
+        "slug": "finance",
+        "name": {
+          "en": "Ministry of Finance",
+          "fi": "Valtiovarainministeriö"
+        },
+        "amountEur": 40300588105,
+        "sharePct": 45.08,
+        "perCapitaEur": 7129
+      },
+      {
+        "code": "33",
+        "slug": "social-affairs-and-health",
+        "name": {
+          "en": "Ministry of Social Affairs and Health",
+          "fi": "Sosiaali- ja terveysministeriö"
+        },
+        "amountEur": 15331931937,
+        "sharePct": 17.15,
+        "perCapitaEur": 2712
+      },
+      {
+        "code": "29",
+        "slug": "education-and-culture",
+        "name": {
+          "en": "Ministry of Education and Culture",
+          "fi": "Opetus- ja kulttuuriministeriö"
+        },
+        "amountEur": 8601419593,
+        "sharePct": 9.62,
+        "perCapitaEur": 1522
+      },
+      {
+        "code": "27",
+        "slug": "defence",
+        "name": {
+          "en": "Ministry of Defence",
+          "fi": "Puolustusministeriö"
+        },
+        "amountEur": 6422338150,
+        "sharePct": 7.18,
+        "perCapitaEur": 1136
+      },
+      {
+        "code": "31",
+        "slug": "transport-and-communications",
+        "name": {
+          "en": "Ministry of Transport and Communications",
+          "fi": "Liikenne- ja viestintäministeriö"
+        },
+        "amountEur": 3697629259,
+        "sharePct": 4.14,
+        "perCapitaEur": 654
+      },
+      {
+        "code": "32",
+        "slug": "economic-affairs-and-employment",
+        "name": {
+          "en": "Ministry of Economic Affairs and Employment",
+          "fi": "Työ- ja elinkeinoministeriö"
+        },
+        "amountEur": 3043289363,
+        "sharePct": 3.4,
+        "perCapitaEur": 538
+      },
+      {
+        "code": "36",
+        "slug": "debt-interest",
+        "name": {
+          "en": "Interest on Central Government Debt",
+          "fi": "Valtionvelan korot"
+        },
+        "amountEur": 3012684899,
+        "sharePct": 3.37,
+        "perCapitaEur": 533
+      },
+      {
+        "code": "26",
+        "slug": "interior",
+        "name": {
+          "en": "Ministry of the Interior",
+          "fi": "Sisäministeriö"
+        },
+        "amountEur": 2727102833,
+        "sharePct": 3.05,
+        "perCapitaEur": 482
+      },
+      {
+        "code": "30",
+        "slug": "agriculture-and-forestry",
+        "name": {
+          "en": "Ministry of Agriculture and Forestry",
+          "fi": "Maa- ja metsätalousministeriö"
+        },
+        "amountEur": 2686276184,
+        "sharePct": 3,
+        "perCapitaEur": 475
+      },
+      {
+        "code": "24",
+        "slug": "foreign-affairs",
+        "name": {
+          "en": "Ministry for Foreign Affairs",
+          "fi": "Ulkoministeriö"
+        },
+        "amountEur": 1250399330,
+        "sharePct": 1.4,
+        "perCapitaEur": 221
+      },
+      {
+        "code": "25",
+        "slug": "justice",
+        "name": {
+          "en": "Ministry of Justice",
+          "fi": "Oikeusministeriö"
+        },
+        "amountEur": 1234094684,
+        "sharePct": 1.38,
+        "perCapitaEur": 218
+      },
+      {
+        "code": "23",
+        "slug": "prime-ministers-office",
+        "name": {
+          "en": "Prime Minister's Office",
+          "fi": "Valtioneuvoston kanslia"
+        },
+        "amountEur": 544688528,
+        "sharePct": 0.61,
+        "perCapitaEur": 96
+      },
+      {
+        "code": "35",
+        "slug": "environment",
+        "name": {
+          "en": "Ministry of the Environment",
+          "fi": "Ympäristöministeriö"
+        },
+        "amountEur": 356140104,
+        "sharePct": 0.4,
+        "perCapitaEur": 63
+      },
+      {
+        "code": "21",
+        "slug": "parliament",
+        "name": {
+          "en": "Parliament",
+          "fi": "Eduskunta"
+        },
+        "amountEur": 139891984,
+        "sharePct": 0.16,
+        "perCapitaEur": 25
+      },
+      {
+        "code": "22",
+        "slug": "president",
+        "name": {
+          "en": "Office of the President",
+          "fi": "Tasavallan presidentti"
+        },
+        "amountEur": 47334732,
+        "sharePct": 0.05,
+        "perCapitaEur": 8
+      }
+    ],
+    "cofogBreakdown": [
+      {
+        "code": "G10",
+        "slug": "social-protection",
+        "name": {
+          "en": "Social protection",
+          "fi": "Sosiaaliturva"
+        },
+        "amountEur": 33472000000,
+        "sharePct": 34.94,
+        "perCapitaEur": 5921
+      },
+      {
+        "code": "G07",
+        "slug": "health",
+        "name": {
+          "en": "Health",
+          "fi": "Terveydenhuolto"
+        },
+        "amountEur": 17085000000,
+        "sharePct": 17.84,
+        "perCapitaEur": 3022
+      },
+      {
+        "code": "G01",
+        "slug": "general-public-services",
+        "name": {
+          "en": "General public services",
+          "fi": "Yleinen julkishallinto"
+        },
+        "amountEur": 16245000000,
+        "sharePct": 16.96,
+        "perCapitaEur": 2874
+      },
+      {
+        "code": "G09",
+        "slug": "education",
+        "name": {
+          "en": "Education",
+          "fi": "Koulutus"
+        },
+        "amountEur": 8507000000,
+        "sharePct": 8.88,
+        "perCapitaEur": 1505
+      },
+      {
+        "code": "G04",
+        "slug": "economic-affairs",
+        "name": {
+          "en": "Economic affairs",
+          "fi": "Elinkeinoelämän edistäminen"
+        },
+        "amountEur": 8245000000,
+        "sharePct": 8.61,
+        "perCapitaEur": 1459
+      },
+      {
+        "code": "G02",
+        "slug": "defence",
+        "name": {
+          "en": "Defence",
+          "fi": "Puolustus"
+        },
+        "amountEur": 4990000000,
+        "sharePct": 5.21,
+        "perCapitaEur": 883
+      },
+      {
+        "code": "G03",
+        "slug": "public-order-and-safety",
+        "name": {
+          "en": "Public order and safety",
+          "fi": "Yleinen järjestys ja turvallisuus"
+        },
+        "amountEur": 3921000000,
+        "sharePct": 4.09,
+        "perCapitaEur": 694
+      },
+      {
+        "code": "G08",
+        "slug": "recreation-culture-religion",
+        "name": {
+          "en": "Recreation, culture and religion",
+          "fi": "Vapaa-aika, kulttuuri ja uskonto"
+        },
+        "amountEur": 2321000000,
+        "sharePct": 2.42,
+        "perCapitaEur": 411
+      },
+      {
+        "code": "G05",
+        "slug": "environmental-protection",
+        "name": {
+          "en": "Environmental protection",
+          "fi": "Ympäristönsuojelu"
+        },
+        "amountEur": 519000000,
+        "sharePct": 0.54,
+        "perCapitaEur": 92
+      },
+      {
+        "code": "G06",
+        "slug": "housing-and-community",
+        "name": {
+          "en": "Housing and community amenities",
+          "fi": "Asuminen ja yhdyskunnat"
+        },
+        "amountEur": 486000000,
+        "sharePct": 0.51,
+        "perCapitaEur": 86
+      }
+    ],
+    "cofogTotalEur": 95791000000,
+    "revenueBreakdown": [
+      {
+        "code": "11.01.01",
+        "slug": "income-capital-tax",
+        "name": {
+          "en": "Earned & capital income taxes",
+          "fi": "Ansio- ja pääomatuloverot"
+        },
+        "amountEur": 26090029048,
+        "sharePct": 34.06,
+        "perCapitaEur": 4615
+      },
+      {
+        "code": "11.04.01",
+        "slug": "vat",
+        "name": {
+          "en": "Value added tax (VAT)",
+          "fi": "Arvonlisävero"
+        },
+        "amountEur": 22609940770,
+        "sharePct": 29.51,
+        "perCapitaEur": 4000
+      },
+      {
+        "code": "12",
+        "slug": "misc-eu-revenue",
+        "name": {
+          "en": "EU transfers & miscellaneous revenue",
+          "fi": "EU-tulot ja sekalaiset tulot"
+        },
+        "amountEur": 7879600942,
+        "sharePct": 10.29,
+        "perCapitaEur": 1394
+      },
+      {
+        "code": "11.08",
+        "slug": "excise-duties",
+        "name": {
+          "en": "Excise duties (energy, alcohol, tobacco)",
+          "fi": "Valmisteverot (energia, alkoholi, tupakka)"
+        },
+        "amountEur": 6516396125,
+        "sharePct": 8.51,
+        "perCapitaEur": 1153
+      },
+      {
+        "code": "11.01.02",
+        "slug": "corporate-tax",
+        "name": {
+          "en": "Corporate income tax",
+          "fi": "Yhteisövero"
+        },
+        "amountEur": 5387751808,
+        "sharePct": 7.03,
+        "perCapitaEur": 953
+      },
+      {
+        "code": "11.other",
+        "slug": "other-direct-turnover-taxes",
+        "name": {
+          "en": "Inheritance, insurance & other taxes",
+          "fi": "Perintö-, vakuutusmaksu- ja muut verot"
+        },
+        "amountEur": 2938223038,
+        "sharePct": 3.84,
+        "perCapitaEur": 520
+      },
+      {
+        "code": "13",
+        "slug": "dividends-interest-sales",
+        "name": {
+          "en": "Dividends, share sales & interest income",
+          "fi": "Osinko-, myynti- ja korkotulot"
+        },
+        "amountEur": 2846421314,
+        "sharePct": 3.72,
+        "perCapitaEur": 504
+      },
+      {
+        "code": "11.10",
+        "slug": "vehicle-transfer-other-taxes",
+        "name": {
+          "en": "Vehicle, transfer & car taxes",
+          "fi": "Ajoneuvo-, varainsiirto- ja autoverot"
+        },
+        "amountEur": 2075019848,
+        "sharePct": 2.71,
+        "perCapitaEur": 367
+      },
+      {
+        "code": "15.01",
+        "slug": "loan-repayments",
+        "name": {
+          "en": "Loan repayments to the state",
+          "fi": "Valtiolle takaisin maksettavat lainat"
+        },
+        "amountEur": 262602167,
+        "sharePct": 0.34,
+        "perCapitaEur": 46
+      }
+    ],
+    "notes": [
+      {
+        "en": "Ministry of Finance expenditure (€40.3B) includes €26B+ in statutory transfers to Finland's 21 wellbeing services counties and Helsinki's sote division, municipal transfers, and Finland's EU membership contribution.",
+        "fi": "Valtiovarainministeriön hallinnonalan menot (40,3 mrd. €) sisältävät yli 26 mrd. € lakisääteistä rahoitusta hyvinvointialueille ja Helsingin sote-toimialalle, kuntien valtionosuudet sekä Suomen EU-jäsenmaksun."
+      },
+      {
+        "en": "State on-budget actuals (€89.4B) exclude off-budget state funds (such as the Housing Fund ARA and State Pension Fund VER) that are included in Statistics Finland's ESA 2010 Central Government COFOG total (€95.8B).",
+        "fi": "Valtion budjettitalouden toteuma (89,4 mrd. €) ei sisällä talousarvion ulkopuolisia rahastoja (kuten Valtion eläkerahasto ja asuntorahasto), jotka sisältyvät Tilastokeskuksen EKT 2010 S1311 -kokonaismenoihin (95,8 mrd. €)."
+      }
+    ],
+    "sourceIds": [
+      "valtiokonttori-budjettitalous",
+      "valtiokonttori-debt",
+      "statfin-jmete-12a6",
+      "statfin-ntp-15ah",
+      "statfin-jali-122g",
+      "statfin-vaerak-11ra"
+    ]
+  }
+]

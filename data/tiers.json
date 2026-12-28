@@ -1,0 +1,450 @@
+[
+  {
+    "tier": "state",
+    "esaSectorCode": "S1311",
+    "name": {
+      "en": "State (Central Government)",
+      "fi": "Valtio (valtionhallinto)"
+    },
+    "shortName": {
+      "en": "State",
+      "fi": "Valtio"
+    },
+    "description": {
+      "en": "National ministries, defence, police, courts, higher education, state roads, debt service, and statutory transfers to counties, municipalities, and Kela.",
+      "fi": "Ministeriöt, puolustus, poliisi, oikeuslaitos, korkeakoulut, väylät, valtionvelan korot sekä valtion rahoitus hyvinvointialueille, kunnille ja Kelalle."
+    },
+    "accountingNote": {
+      "en": "On-budget actuals (€89.4B) reflect State Treasury budgetary accounts; ESA 2010 S1311 (€95.8B) also includes off-budget state funds and universities.",
+      "fi": "Budjettitalouden toteuma (89,4 mrd. €) perustuu Valtiokonttorin tilinpäätökseen; EKT 2010 S1311 (95,8 mrd. €) sisältää myös talousarvion ulkopuoliset rahastot ja yliopistot."
+    },
+    "fiscalYear": 2025,
+    "entityCount": 1,
+    "esaTotalSpendingEur": 95791000000,
+    "esaTotalRevenueEur": 84018000000,
+    "esaFiscalBalanceEur": -11773000000,
+    "esaPerCapitaEur": 16946,
+    "esaCofogBreakdown": [
+      {
+        "code": "G10",
+        "slug": "social-protection",
+        "name": {
+          "en": "Social protection",
+          "fi": "Sosiaaliturva"
+        },
+        "amountEur": 33472000000,
+        "sharePct": 34.94,
+        "perCapitaEur": 5921
+      },
+      {
+        "code": "G07",
+        "slug": "health",
+        "name": {
+          "en": "Health",
+          "fi": "Terveydenhuolto"
+        },
+        "amountEur": 17085000000,
+        "sharePct": 17.84,
+        "perCapitaEur": 3022
+      },
+      {
+        "code": "G01",
+        "slug": "general-public-services",
+        "name": {
+          "en": "General public services",
+          "fi": "Yleinen julkishallinto"
+        },
+        "amountEur": 16245000000,
+        "sharePct": 16.96,
+        "perCapitaEur": 2874
+      },
+      {
+        "code": "G09",
+        "slug": "education",
+        "name": {
+          "en": "Education",
+          "fi": "Koulutus"
+        },
+        "amountEur": 8507000000,
+        "sharePct": 8.88,
+        "perCapitaEur": 1505
+      },
+      {
+        "code": "G04",
+        "slug": "economic-affairs",
+        "name": {
+          "en": "Economic affairs",
+          "fi": "Elinkeinoelämän edistäminen"
+        },
+        "amountEur": 8245000000,
+        "sharePct": 8.61,
+        "perCapitaEur": 1459
+      },
+      {
+        "code": "G02",
+        "slug": "defence",
+        "name": {
+          "en": "Defence",
+          "fi": "Puolustus"
+        },
+        "amountEur": 4990000000,
+        "sharePct": 5.21,
+        "perCapitaEur": 883
+      },
+      {
+        "code": "G03",
+        "slug": "public-order-and-safety",
+        "name": {
+          "en": "Public order and safety",
+          "fi": "Yleinen järjestys ja turvallisuus"
+        },
+        "amountEur": 3921000000,
+        "sharePct": 4.09,
+        "perCapitaEur": 694
+      },
+      {
+        "code": "G08",
+        "slug": "recreation-culture-religion",
+        "name": {
+          "en": "Recreation, culture and religion",
+          "fi": "Vapaa-aika, kulttuuri ja uskonto"
+        },
+        "amountEur": 2321000000,
+        "sharePct": 2.42,
+        "perCapitaEur": 411
+      },
+      {
+        "code": "G05",
+        "slug": "environmental-protection",
+        "name": {
+          "en": "Environmental protection",
+          "fi": "Ympäristönsuojelu"
+        },
+        "amountEur": 519000000,
+        "sharePct": 0.54,
+        "perCapitaEur": 92
+      },
+      {
+        "code": "G06",
+        "slug": "housing-and-community",
+        "name": {
+          "en": "Housing and community amenities",
+          "fi": "Asuminen ja yhdyskunnat"
+        },
+        "amountEur": 486000000,
+        "sharePct": 0.51,
+        "perCapitaEur": 86
+      }
+    ],
+    "coveredSpendingEur": 89395809685,
+    "coveredPopulation": 5652881,
+    "medianPerCapitaEur": 15814,
+    "minPerCapitaEur": 15814,
+    "maxPerCapitaEur": 15814
+  },
+  {
+    "tier": "county",
+    "esaSectorCode": "S13132",
+    "name": {
+      "en": "Wellbeing Services Counties",
+      "fi": "Hyvinvointialueet"
+    },
+    "shortName": {
+      "en": "Counties",
+      "fi": "Hyvinvointialueet"
+    },
+    "description": {
+      "en": "All 21 mainland wellbeing services counties, plus Helsinki's social, health, and rescue division and autonomous Åland, delivering primary care, hospitals, social services, and fire/rescue.",
+      "fi": "Kaikki 21 hyvinvointialuetta sekä Helsingin sotepe-toimiala ja Ahvenanmaa, jotka vastaavat terveydenhuollosta, sosiaalipalveluista ja pelastustoimesta."
+    },
+    "accountingNote": {
+      "en": "County rows show State Treasury HTTPA operating expenditure and audited annual surplus/deficit; counties have no independent taxation power and rely on central government formula funding.",
+      "fi": "Aluerivit kuvaavat Valtiokonttorin HTTPA-toimintakuluja ja tilikauden yli-/alijäämää; hyvinvointialueilla ei ole verotusoikeutta ja rahoitus tulee valtiolta."
+    },
+    "discontinuityNote": {
+      "en": "2023 Sote Reform Discontinuity: Wellbeing services counties began operations on 1 January 2023, taking over ~€25B+/yr of healthcare, social care, and rescue services previously run by municipalities and hospital districts. Pre-2023 county totals are zero.",
+      "fi": "Vuoden 2023 sote-uudistuksen aikasarjakatkos: Hyvinvointialueet aloittivat 1.1.2023 ottaen kunnilta ja sairaanhoitopiireiltä yli 25 mrd. €/v sosiaali-, terveys- ja pelastusmenot. Ennen vuotta 2023 hyvinvointialuetasoa ei ollut."
+    },
+    "fiscalYear": 2025,
+    "entityCount": 23,
+    "esaTotalSpendingEur": 31216000000,
+    "esaTotalRevenueEur": 31251000000,
+    "esaFiscalBalanceEur": 35000000,
+    "esaPerCapitaEur": 5522,
+    "esaCofogBreakdown": [
+      {
+        "code": "G07",
+        "slug": "health",
+        "name": {
+          "en": "Health",
+          "fi": "Terveydenhuolto"
+        },
+        "amountEur": 16101000000,
+        "sharePct": 51.58,
+        "perCapitaEur": 2848
+      },
+      {
+        "code": "G10",
+        "slug": "social-protection",
+        "name": {
+          "en": "Social protection",
+          "fi": "Sosiaaliturva"
+        },
+        "amountEur": 12498000000,
+        "sharePct": 40.04,
+        "perCapitaEur": 2211
+      },
+      {
+        "code": "G01",
+        "slug": "general-public-services",
+        "name": {
+          "en": "General public services",
+          "fi": "Yleinen julkishallinto"
+        },
+        "amountEur": 2016000000,
+        "sharePct": 6.46,
+        "perCapitaEur": 357
+      },
+      {
+        "code": "G03",
+        "slug": "public-order-and-safety",
+        "name": {
+          "en": "Public order and safety",
+          "fi": "Yleinen järjestys ja turvallisuus"
+        },
+        "amountEur": 591000000,
+        "sharePct": 1.89,
+        "perCapitaEur": 105
+      },
+      {
+        "code": "G05",
+        "slug": "environmental-protection",
+        "name": {
+          "en": "Environmental protection",
+          "fi": "Ympäristönsuojelu"
+        },
+        "amountEur": 10000000,
+        "sharePct": 0.03,
+        "perCapitaEur": 2
+      }
+    ],
+    "coveredSpendingEur": 29298345433,
+    "coveredPopulation": 5652881,
+    "medianPerCapitaEur": 5382,
+    "minPerCapitaEur": 2774,
+    "maxPerCapitaEur": 7082
+  },
+  {
+    "tier": "municipality",
+    "esaSectorCode": "S13131",
+    "name": {
+      "en": "Municipalities",
+      "fi": "Kunnat"
+    },
+    "shortName": {
+      "en": "Municipalities",
+      "fi": "Kunnat"
+    },
+    "description": {
+      "en": "Finland's 35 largest municipalities (covering 66% of residents), responsible for early childhood education, comprehensive and upper secondary schools, libraries, urban planning, streets, transit, and local employment services.",
+      "fi": "Suomen 35 väkirikkainta kuntaa (66 % väestöstä), jotka vastaavat varhaiskasvatuksesta, perus- ja lukiokoulutuksesta, kirjastoista, kaavoituksesta, kaduista, joukkoliikenteestä ja työllisyyspalveluista."
+    },
+    "accountingNote": {
+      "en": "Standalone parent municipality audited operating expenditure (KKTPA) and service-category breakdown (KKTPP). Municipal corporations (energy, ports, housing companies) are excluded so cities compare apples-to-apples.",
+      "fi": "Peruskunnan tilintarkastetut toimintakulut (KKTPA) ja palveluluokkakohtainen jakauma (KKTPP). Kuntakonsernin yhtiöt (esim. energiayhtiöt) on rajattu pois vertailukelpoisuuden säilyttämiseksi."
+    },
+    "discontinuityNote": {
+      "en": "2023 Sote & 2025 TE Reform Discontinuities: Municipal budgets roughly halved on 1 January 2023 when healthcare, social care, and rescue moved to wellbeing services counties (outside Helsinki), and expanded slightly on 1 January 2025 when public employment (TE) services transferred from the State to municipalities.",
+      "fi": "Vuosien 2023 sote- ja 2025 TE-uudistusten aikasarjakatkokset: Kuntien menot puolittuivat 1.1.2023 sote- ja pelastuspalvelujen siirryttyä hyvinvointialueille (pl. Helsinki), ja 1.1.2025 julkiset TE-työllisyyspalvelut siirtyivät valtiolta kunnille."
+    },
+    "fiscalYear": 2025,
+    "entityCount": 35,
+    "esaTotalSpendingEur": 35723000000,
+    "esaTotalRevenueEur": 35056000000,
+    "esaFiscalBalanceEur": -667000000,
+    "esaPerCapitaEur": 6319,
+    "esaCofogBreakdown": [
+      {
+        "code": "G09",
+        "slug": "education",
+        "name": {
+          "en": "Education",
+          "fi": "Koulutus"
+        },
+        "amountEur": 11661000000,
+        "sharePct": 32.64,
+        "perCapitaEur": 2063
+      },
+      {
+        "code": "G10",
+        "slug": "social-protection",
+        "name": {
+          "en": "Social protection",
+          "fi": "Sosiaaliturva"
+        },
+        "amountEur": 7038000000,
+        "sharePct": 19.7,
+        "perCapitaEur": 1245
+      },
+      {
+        "code": "G04",
+        "slug": "economic-affairs",
+        "name": {
+          "en": "Economic affairs",
+          "fi": "Elinkeinoelämän edistäminen"
+        },
+        "amountEur": 6050000000,
+        "sharePct": 16.94,
+        "perCapitaEur": 1070
+      },
+      {
+        "code": "G01",
+        "slug": "general-public-services",
+        "name": {
+          "en": "General public services",
+          "fi": "Yleinen julkishallinto"
+        },
+        "amountEur": 5048000000,
+        "sharePct": 14.13,
+        "perCapitaEur": 893
+      },
+      {
+        "code": "G08",
+        "slug": "recreation-culture-religion",
+        "name": {
+          "en": "Recreation, culture and religion",
+          "fi": "Vapaa-aika, kulttuuri ja uskonto"
+        },
+        "amountEur": 3176000000,
+        "sharePct": 8.89,
+        "perCapitaEur": 562
+      },
+      {
+        "code": "G07",
+        "slug": "health",
+        "name": {
+          "en": "Health",
+          "fi": "Terveydenhuolto"
+        },
+        "amountEur": 1724000000,
+        "sharePct": 4.83,
+        "perCapitaEur": 305
+      },
+      {
+        "code": "G06",
+        "slug": "housing-and-community",
+        "name": {
+          "en": "Housing and community amenities",
+          "fi": "Asuminen ja yhdyskunnat"
+        },
+        "amountEur": 774000000,
+        "sharePct": 2.17,
+        "perCapitaEur": 137
+      },
+      {
+        "code": "G05",
+        "slug": "environmental-protection",
+        "name": {
+          "en": "Environmental protection",
+          "fi": "Ympäristönsuojelu"
+        },
+        "amountEur": 171000000,
+        "sharePct": 0.48,
+        "perCapitaEur": 30
+      },
+      {
+        "code": "G03",
+        "slug": "public-order-and-safety",
+        "name": {
+          "en": "Public order and safety",
+          "fi": "Yleinen järjestys ja turvallisuus"
+        },
+        "amountEur": 81000000,
+        "sharePct": 0.23,
+        "perCapitaEur": 14
+      }
+    ],
+    "coveredSpendingEur": 14461943965,
+    "coveredPopulation": 3724348,
+    "medianPerCapitaEur": 3600,
+    "minPerCapitaEur": 3023,
+    "maxPerCapitaEur": 4704
+  },
+  {
+    "tier": "social_security",
+    "esaSectorCode": "S1314",
+    "name": {
+      "en": "Social Security Funds",
+      "fi": "Sosiaaliturvarahastot"
+    },
+    "shortName": {
+      "en": "Social Security",
+      "fi": "Sosiaaliturva"
+    },
+    "description": {
+      "en": "Mandatory earnings-related pension institutions (S13141) and Kela plus the Employment Fund (S13149), administering pensions, sickness insurance, unemployment benefits, student aid, and housing allowances.",
+      "fi": "Työeläkelaitokset (S13141) sekä Kela ja Työllisyysrahasto (S13149), jotka hoitavat työ- ja kansaneläkkeet, sairausvakuutuksen, työttömyysturvan, opintotuen ja asumistuet."
+    },
+    "accountingNote": {
+      "en": "Statistics Finland ESA 2010 National Accounts sub-sectors S13141 and S13149. Combined S1314 spending (€57.2B) is shown in tier summary while the two distinct funds appear as separate peers without double counting.",
+      "fi": "Tilastokeskuksen EKT 2010 -alasektorit S13141 ja S13149. Yhdistetty S1314-taso (57,2 mrd. €) esitetään tasoyhteenvedossa ja kaksi rahastokokonaisuutta erillisinä riveinä ilman kaksinkertaista laskentaa."
+    },
+    "fiscalYear": 2025,
+    "entityCount": 2,
+    "esaTotalSpendingEur": 57183000000,
+    "esaTotalRevenueEur": 58889000000,
+    "esaFiscalBalanceEur": 1706000000,
+    "esaPerCapitaEur": 10116,
+    "esaCofogBreakdown": [
+      {
+        "code": "G10",
+        "slug": "social-protection",
+        "name": {
+          "en": "Social protection",
+          "fi": "Sosiaaliturva"
+        },
+        "amountEur": 52284000000,
+        "sharePct": 91.43,
+        "perCapitaEur": 9249
+      },
+      {
+        "code": "G07",
+        "slug": "health",
+        "name": {
+          "en": "Health",
+          "fi": "Terveydenhuolto"
+        },
+        "amountEur": 3676000000,
+        "sharePct": 6.43,
+        "perCapitaEur": 650
+      },
+      {
+        "code": "G09",
+        "slug": "education",
+        "name": {
+          "en": "Education",
+          "fi": "Koulutus"
+        },
+        "amountEur": 1008000000,
+        "sharePct": 1.76,
+        "perCapitaEur": 178
+      },
+      {
+        "code": "G01",
+        "slug": "general-public-services",
+        "name": {
+          "en": "General public services",
+          "fi": "Yleinen julkishallinto"
+        },
+        "amountEur": 215000000,
+        "sharePct": 0.38,
+        "perCapitaEur": 38
+      }
+    ],
+    "coveredSpendingEur": 57183000000,
+    "coveredPopulation": 5652881,
+    "medianPerCapitaEur": 5058,
+    "minPerCapitaEur": 3695,
+    "maxPerCapitaEur": 6420
+  }
+]

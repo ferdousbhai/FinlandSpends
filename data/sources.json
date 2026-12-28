@@ -1,0 +1,236 @@
+[
+  {
+    "id": "statfin-jmete-12a6",
+    "agency": {
+      "en": "Statistics Finland",
+      "fi": "Tilastokeskus"
+    },
+    "title": {
+      "en": "General government expenditure by function (COFOG), annually",
+      "fi": "Julkisyhteisöjen menot tehtävittäin (COFOG), vuosittain"
+    },
+    "tableOrEndpoint": "StatFin/jmete/12a6.px",
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__jmete/statfin_jmete_pxt_12a6.px/",
+    "fiscalYears": [
+      2024,
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "ESA 2010 National Accounts (millions of EUR, current prices)",
+      "fi": "EKT 2010 kansantalouden tilinpito (milj. €, käyvin hinnoin)"
+    }
+  },
+  {
+    "id": "statfin-ntp-15ah",
+    "agency": {
+      "en": "Statistics Finland",
+      "fi": "Tilastokeskus"
+    },
+    "title": {
+      "en": "ANA General government revenue and expenditure, annually",
+      "fi": "Julkisyhteisöjen tulot ja menot vuosittain"
+    },
+    "tableOrEndpoint": "StatFin/ntp/15ah.px",
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__ntp/statfin_ntp_pxt_15ah.px/",
+    "fiscalYears": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "ESA 2010 National Accounts (consolidated S13 and non-consolidated sub-sectors)",
+      "fi": "EKT 2010 kansantalouden tilinpito (sulautettu S13 ja sulauttamattomat alasektorit)"
+    }
+  },
+  {
+    "id": "statfin-jali-122g",
+    "agency": {
+      "en": "Statistics Finland",
+      "fi": "Tilastokeskus"
+    },
+    "title": {
+      "en": "General government EDP deficit and debt, annually",
+      "fi": "Julkisyhteisöjen EDP-alijäämä ja -velka vuosittain"
+    },
+    "tableOrEndpoint": "StatFin/jali/122g.px",
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__jali/statfin_jali_pxt_122g.px/",
+    "fiscalYears": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "EU Excessive Deficit Procedure (EDP) nominal consolidated gross debt & balance",
+      "fi": "EU:n EDP-kriteerien mukainen nimellinen sulautettu bruttovelka ja rahoitusjäämä"
+    }
+  },
+  {
+    "id": "statfin-vaerak-11ra",
+    "agency": {
+      "en": "Statistics Finland",
+      "fi": "Tilastokeskus"
+    },
+    "title": {
+      "en": "Key figures on population by municipality and wellbeing services county",
+      "fi": "Väestön tunnusluvut kunnittain ja hyvinvointialueittain"
+    },
+    "tableOrEndpoint": "StatFin/vaerak/11ra.px",
+    "url": "https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/statfin_vaerak_pxt_11ra.px/",
+    "fiscalYears": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "Official resident population on 31 December",
+      "fi": "Virallinen vakituinen väestö 31.12."
+    }
+  },
+  {
+    "id": "valtiokonttori-budjettitalous",
+    "agency": {
+      "en": "State Treasury (Valtiokonttori)",
+      "fi": "Valtiokonttori"
+    },
+    "title": {
+      "en": "Central government budgetary economy actuals and effective budgets",
+      "fi": "Valtion budjettitalouden toteumat ja voimassa olevat talousarviot"
+    },
+    "tableOrEndpoint": "GET /valtiontalous/v1/budjettitalousvuosikuukausi",
+    "url": "https://api.tutkihallintoa.fi/valtiontalous/v1/budjettitalousvuosikuukausi",
+    "fiscalYears": [
+      2024,
+      2025,
+      2026
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "Finnish State on-budget ledger (Nettokertymä actuals 2024–2025; Voimassaoleva talousarvio 2026)",
+      "fi": "Valtion talousarviokirjanpito (Nettokertymä 2024–2025; Voimassaoleva talousarvio 2026)"
+    }
+  },
+  {
+    "id": "valtiokonttori-debt",
+    "agency": {
+      "en": "State Treasury (Valtiokonttori)",
+      "fi": "Valtiokonttori"
+    },
+    "title": {
+      "en": "Central government debt, GDP ratio, and budgetary debt interest expenses",
+      "fi": "Valtionvelka, BKT-suhde ja budjettivelan korkomenot"
+    },
+    "tableOrEndpoint": "GET /central-government-debt/v1/debt-and-gdp & /interest-expenses",
+    "url": "https://api.tutkihallintoa.fi/central-government-debt/v1/debt-and-gdp?lang=en",
+    "fiscalYears": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "Central government budgetary debt (nominal EUR) and realized interest expenses",
+      "fi": "Valtion budjettitalouden nimellinen velka (€) ja toteutuneet korkomenot"
+    }
+  },
+  {
+    "id": "valtiokonttori-kuntatalous-httpa",
+    "agency": {
+      "en": "State Treasury (Valtiokonttori)",
+      "fi": "Valtiokonttori"
+    },
+    "title": {
+      "en": "Wellbeing services county sector-specific financial statements (HTTPA)",
+      "fi": "Hyvinvointialueiden toimialakohtaiset tilinpäätöstiedot (HTTPA)"
+    },
+    "tableOrEndpoint": "GET /rest/v1/json/dokumentti/{phase}/HTTPA/{ytunnus}/2025",
+    "url": "https://prodkuntarest.westeurope.cloudapp.azure.com/",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "Official county external operating expenditure, state funding, and annual result (AURA taxonomy)",
+      "fi": "Hyvinvointialueiden ulkoiset toimintakulut, valtion rahoitus ja tilikauden tulos (AURA-taksonomia)"
+    }
+  },
+  {
+    "id": "valtiokonttori-kuntatalous-kktpa",
+    "agency": {
+      "en": "State Treasury (Valtiokonttori)",
+      "fi": "Valtiokonttori"
+    },
+    "title": {
+      "en": "Audited standalone municipal financial statements (KKTPA) and service-category operating economy (KKTPP)",
+      "fi": "Kuntien tilintarkastetut tilinpäätöstiedot (KKTPA) ja palveluluokkakohtaiset käyttötaloustiedot (KKTPP)"
+    },
+    "tableOrEndpoint": "GET /rest/v1/xbrl/dokumentti/{phase}/{KKTPA|KKTPP}/{ytunnus}/2025",
+    "url": "https://prodkuntarest.westeurope.cloudapp.azure.com/",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "Audited parent municipality standalone income statement, loan stock, and PA-2025-1 service classes",
+      "fi": "Peruskunnan tilintarkastettu tuloslaskelma, lainakanta ja PA-2025-1 palveluluokat"
+    }
+  },
+  {
+    "id": "thl-sotkanet-valtiokonttori",
+    "agency": {
+      "en": "THL Sotkanet (source: State Treasury)",
+      "fi": "THL Sotkanet (lähde: Valtiokonttori)"
+    },
+    "title": {
+      "en": "County healthcare, social care, audited surplus/deficit, and loan portfolio indicators (5954, 5955, 6083, 6086, 6089, 6100, 6102)",
+      "fi": "Hyvinvointialueiden terveydenhuollon, sosiaalihuollon, tilikauden tuloksen ja lainakannan indikaattorit (5954, 5955, 6083, 6086, 6089, 6100, 6102)"
+    },
+    "tableOrEndpoint": "GET /rest/1.1/json?indicator=...&years=2025",
+    "url": "https://sotkanet.fi/sotkanet/en/index",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "State Treasury verified county financial statement indicators (EUR)",
+      "fi": "Valtiokonttorin vahvistamat hyvinvointialueiden tilinpäätösindikaattorit (€)"
+    }
+  },
+  {
+    "id": "suomifi-sbr-pa",
+    "agency": {
+      "en": "Digital and Population Data Services Agency / State Treasury",
+      "fi": "Digi- ja väestötietovirasto / Valtiokonttori"
+    },
+    "title": {
+      "en": "Municipal services and tasks classification (PA-2025-1) & Accounting code set (MC-2025-1)",
+      "fi": "Kuntien palvelut ja tehtävät (PA-2025-1) ja Kirjanpidon koodisto (MC-2025-1)"
+    },
+    "tableOrEndpoint": "sbr-fi-code-lists / PA-2025-1 & MC-2025-1",
+    "url": "https://koodistot.suomi.fi/codescheme;registryCode=sbr-fi-code-lists;schemeCode=PA-2025-1",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T06:37:10.276Z",
+    "accountingBasis": {
+      "en": "Official Finnish SBR/XBRL financial reporting taxonomy (Kunta-AURA)",
+      "fi": "Virallinen suomalainen SBR/XBRL-talousraportointitaksonomia (Kunta-AURA)"
+    }
+  }
+]

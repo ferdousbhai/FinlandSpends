@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf8f4;
+  --color-linen: #f2eee6;
+  --color-ink: #1a1a18;
+  --color-muted: #5a574f;
+  --color-border: #dcd6ca;
+  --color-finnish-blue: #003580;
+  --color-finnish-blue-light: #e8eff8;
+  --color-surplus: #1b6b46;
+  --color-surplus-soft: #e3f3eb;
+  --color-deficit: #9b2c2c;
+  --color-deficit-soft: #fae8e8;
+}
+
+.figures {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,12 @@
+{
+  "include": [
+    "README.md",
+    "src/**/*.tsx",
+    "src/i18n/**/*.ts"
+  ],
+  "ignore": [
+    "node_modules/**",
+    "dist/**",
+    "data/**"
+  ]
+}
