@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "deploy": "vite build && cf deploy",
     "fetch:data": "tsx scripts/fetch-data.ts",
+    "fetch:tax": "tsx scripts/fetch-tax-rates.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "oxlint --deny-warnings",

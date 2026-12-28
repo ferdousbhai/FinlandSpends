@@ -232,5 +232,173 @@
       "en": "Official Finnish SBR/XBRL financial reporting taxonomy (Kunta-AURA)",
       "fi": "Virallinen suomalainen SBR/XBRL-talousraportointitaksonomia (Kunta-AURA)"
     }
+  },
+  {
+    "id": "finlex-701-2024",
+    "agency": {
+      "en": "Finlex / Parliament of Finland",
+      "fi": "Finlex / Eduskunta"
+    },
+    "title": {
+      "en": "Act on the 2025 Progressive State Income Tax Scale (701/2024)",
+      "fi": "Laki vuoden 2025 tuloveroasteikosta (701/2024)"
+    },
+    "tableOrEndpoint": "akn/fi/act/statute/2024/701/fin@",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/701",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Statutory central government earned-income progressive tax brackets (EUR, %)",
+      "fi": "Valtion ansiotulon progressiivinen tuloveroasteikko (€, %)"
+    }
+  },
+  {
+    "id": "finlex-648-2024",
+    "agency": {
+      "en": "Finnish Tax Administration (Verohallinto) / Finlex",
+      "fi": "Verohallinto / Finlex"
+    },
+    "title": {
+      "en": "Official 2025 Municipal and Parish Income Tax Rates (648/2024)",
+      "fi": "Verohallinnon luettelo vuoden 2025 kuntien ja seurakuntien tuloveroprosenteista (648/2024)"
+    },
+    "tableOrEndpoint": "akn/fi/act/statute/2024/648/fin@",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/648",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Confirmed municipal flat income tax rates (kunnallisvero) across all Finnish municipalities",
+      "fi": "Vahvistetut kuntien tuloveroprosentit (kunnallisvero) kaikille Suomen kunnille"
+    }
+  },
+  {
+    "id": "finlex-702-2024",
+    "agency": {
+      "en": "Finlex / Parliament of Finland",
+      "fi": "Finlex / Eduskunta"
+    },
+    "title": {
+      "en": "Income Tax Act Amendments for 2025 — Basic Deduction (106 §) & Earned Income Credit (125 §) (702/2024)",
+      "fi": "Laki tuloverolain muuttamisesta — perusvähennys (106 §) ja työtulovähennys (125 §) (702/2024)"
+    },
+    "tableOrEndpoint": "akn/fi/act/statute/2024/702/fin@",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/702",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Statutory earned-income deductions and tax credit phase-out thresholds for tax year 2025",
+      "fi": "Verovuoden 2025 lakisääteiset ansiotulon vähennykset ja poistumarajat"
+    }
+  },
+  {
+    "id": "finlex-694-2024",
+    "agency": {
+      "en": "Finlex / Parliament of Finland",
+      "fi": "Finlex / Eduskunta"
+    },
+    "title": {
+      "en": "Act on Health Insurance Contribution Rates in 2025 (694/2024)",
+      "fi": "Laki sairausvakuutusmaksujen maksuprosenteista vuonna 2025 (694/2024)"
+    },
+    "tableOrEndpoint": "akn/fi/act/statute/2024/694/fin@",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/694",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Statutory Kela medical care (1.06%) and daily allowance (0.84% >= €16,862) contributions",
+      "fi": "Lakisääteinen sairausvakuutuksen sairaanhoitomaksu (1,06 %) ja päivärahamaksu (0,84 % >= 16 862 €)"
+    }
+  },
+  {
+    "id": "finlex-751-2024",
+    "agency": {
+      "en": "Finlex / Parliament of Finland",
+      "fi": "Finlex / Eduskunta"
+    },
+    "title": {
+      "en": "Act Amending the Financing of Unemployment Benefits Act — 2025 Rates (751/2024)",
+      "fi": "Laki työttömyysetuuksien rahoituksesta annetun lain muuttamisesta (751/2024)"
+    },
+    "tableOrEndpoint": "akn/fi/act/statute/2024/751/fin@",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/751",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Statutory employee unemployment insurance contribution rate (0.59% of gross wages in 2025)",
+      "fi": "Palkansaajan lakisääteinen työttömyysvakuutusmaksu (0,59 % palkasta vuonna 2025)"
+    }
+  },
+  {
+    "id": "finlex-920-2024",
+    "agency": {
+      "en": "Finlex / Parliament of Finland",
+      "fi": "Finlex / Eduskunta"
+    },
+    "title": {
+      "en": "Public Broadcasting Tax Act Amendment for 2025 (920/2024)",
+      "fi": "Laki yleisradioverosta annetun lain 2 §:n muuttamisesta (920/2024)"
+    },
+    "tableOrEndpoint": "akn/fi/act/statute/2024/920/fin@",
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/920",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Individual public broadcasting tax (2.5% above €15,150, capped at €160/yr)",
+      "fi": "Henkilön yleisradiovero (2,5 % yli 15 150 € tuloista, enintään 160 €/v)"
+    }
+  },
+  {
+    "id": "etk-tyel-2025",
+    "agency": {
+      "en": "Finnish Centre for Pensions (ETK) / Ministry of Social Affairs and Health",
+      "fi": "Eläketurvakeskus (ETK) / Sosiaali- ja terveysministeriö"
+    },
+    "title": {
+      "en": "Earnings-Related Pension (TyEL) Employee Contribution Rates 2025",
+      "fi": "Työntekijän työeläkemaksuprosentit (TyEL) vuonna 2025"
+    },
+    "tableOrEndpoint": "TyEL 2025 employee share (7.15% ages 17–52 & 63+; 8.65% ages 53–62)",
+    "url": "https://www.etk.fi/en/finnish-pension-system/financing-and-investments/pension-contributions/",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Statutory employee earnings-related pension contribution deducted from gross wages",
+      "fi": "Bruttopalkasta pidätettävä lakisääteinen työntekijän työeläkevakuutusmaksu"
+    }
+  },
+  {
+    "id": "statfin-kunta-hva-2025",
+    "agency": {
+      "en": "Statistics Finland",
+      "fi": "Tilastokeskus"
+    },
+    "title": {
+      "en": "Official Municipality to Wellbeing Services County Correspondence Table (2025)",
+      "fi": "Kuntien ja hyvinvointialueiden virallinen luokitusavain (2025)"
+    },
+    "tableOrEndpoint": "classifications/v2/correspondenceTables/kunta_1_20250101#hyvinvointialue_1_20250101",
+    "url": "https://stat.fi/en/luokitukset/correspondenceTables/kunta_1_20250101%23hyvinvointialue_1_20250101",
+    "fiscalYears": [
+      2025
+    ],
+    "retrievedAt": "2026-12-28T07:37:41.602Z",
+    "accountingBasis": {
+      "en": "Official geographic administrative mapping from municipalities (KU) to wellbeing services counties (HVA)",
+      "fi": "Virallinen hallinnollinen kuntien (KU) ja hyvinvointialueiden (HVA) vastaavuustaulukko"
+    }
   }
 ]

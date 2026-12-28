@@ -1,0 +1,545 @@
+{
+  "fiscalYear": 2025,
+  "generatedAt": "2026-12-28T07:37:41.602Z",
+  "stateIncomeTaxBrackets": [
+    {
+      "minEur": 0,
+      "baseTaxEur": 0,
+      "marginalRatePct": 12.64
+    },
+    {
+      "minEur": 21200,
+      "baseTaxEur": 2679.68,
+      "marginalRatePct": 19
+    },
+    {
+      "minEur": 31500,
+      "baseTaxEur": 4636.68,
+      "marginalRatePct": 30.25
+    },
+    {
+      "minEur": 52100,
+      "baseTaxEur": 10868.18,
+      "marginalRatePct": 34
+    },
+    {
+      "minEur": 88200,
+      "baseTaxEur": 23142.18,
+      "marginalRatePct": 41.75
+    },
+    {
+      "minEur": 150000,
+      "baseTaxEur": 48943.68,
+      "marginalRatePct": 44.25
+    }
+  ],
+  "deductions": {
+    "workIncomeDeductionMaxEur": 750,
+    "basicDeductionMaxEur": 4115,
+    "basicDeductionPhaseOutRatePct": 18,
+    "earnedIncomeCreditRatePct": 18,
+    "earnedIncomeCreditMaxEur": 3225,
+    "earnedIncomeCreditSenior65MaxEur": 4425,
+    "earnedIncomeCreditPhaseOutThreshold1Eur": 24250,
+    "earnedIncomeCreditPhaseOutRate1Pct": 2.22,
+    "earnedIncomeCreditPhaseOutThreshold2Eur": 42550,
+    "earnedIncomeCreditPhaseOutRate2Pct": 3.44
+  },
+  "socialContributions": {
+    "tyelEmployeeUnder53And63PlusPct": 7.15,
+    "tyelEmployeeAge53To62Pct": 8.65,
+    "unemploymentEmployeePct": 0.59,
+    "healthMedicalCareEarnedPct": 1.06,
+    "healthMedicalCarePensionBenefitPct": 1.45,
+    "healthDailyAllowancePct": 0.84,
+    "healthDailyAllowanceThresholdEur": 16862
+  },
+  "yleTax": {
+    "thresholdEur": 15150,
+    "ratePct": 2.5,
+    "maxEur": 160
+  },
+  "vat": {
+    "standardRatePct": 25.5,
+    "reducedFoodBooksTransitPct": 14,
+    "reducedPressPct": 10,
+    "weightedConsumptionVatSharePct": 12.63,
+    "methodologyNote": {
+      "en": "Estimated consumption VAT applies Finland's 2025 VAT rates (25.5% standard, 14% food/restaurants/books/medicine/transit, 10% press; housing rent VAT-exempt) yielding ~12.63% tax-inclusive VAT on household consumption, scaled by an income-adjusted consumption propensity (94% at low incomes tapering to 68% at high incomes).",
+      "fi": "Arvioitu kulutuksen arvonlisävero perustuu Suomen vuoden 2025 ALV-kantoihin (yleinen 25,5 %, alennettu 14 % elintarvikkeet/ravintolat/kirjat/lääkkeet/joukkoliikenne, 10 % lehdet; asumisvuokra ALV-vapaa), mikä vastaa noin 12,63 % verosisältöä kulutusmenoista tulojen mukaan loivasti alenevalla kulutusalttiudella (94 % matalilla tuloilla, 68 % korkeilla)."
+    }
+  },
+  "municipalStats": {
+    "mainlandWeightedAveragePct": 7.54,
+    "coveredCitiesMedianPct": 8.1,
+    "coveredCitiesMinPct": 5.3,
+    "coveredCitiesMaxPct": 9.4
+  },
+  "municipalities": [
+    {
+      "municipalitySlug": "helsinki",
+      "officialCode": "KU091",
+      "name": {
+        "en": "Helsinki",
+        "fi": "Helsinki"
+      },
+      "countySlug": "helsinki-sote",
+      "countyOfficialCode": "HVA90",
+      "municipalTaxRatePct": 5.3,
+      "evLutChurchRatePct": 1,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "espoo",
+      "officialCode": "KU049",
+      "name": {
+        "en": "Espoo",
+        "fi": "Espoo"
+      },
+      "countySlug": "west-uusimaa",
+      "countyOfficialCode": "HVA03",
+      "municipalTaxRatePct": 5.3,
+      "evLutChurchRatePct": 1,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "tampere",
+      "officialCode": "KU837",
+      "name": {
+        "en": "Tampere",
+        "fi": "Tampere"
+      },
+      "countySlug": "pirkanmaa",
+      "countyOfficialCode": "HVA08",
+      "municipalTaxRatePct": 7.6,
+      "evLutChurchRatePct": 1.25,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "vantaa",
+      "officialCode": "KU092",
+      "name": {
+        "en": "Vantaa",
+        "fi": "Vantaa"
+      },
+      "countySlug": "vantaa-and-kerava",
+      "countyOfficialCode": "HVA04",
+      "municipalTaxRatePct": 6.4,
+      "evLutChurchRatePct": 1,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "turku",
+      "officialCode": "KU853",
+      "name": {
+        "en": "Turku",
+        "fi": "Turku"
+      },
+      "countySlug": "southwest-finland",
+      "countyOfficialCode": "HVA05",
+      "municipalTaxRatePct": 7.1,
+      "evLutChurchRatePct": 1.2,
+      "orthodoxChurchRatePct": 1.75
+    },
+    {
+      "municipalitySlug": "oulu",
+      "officialCode": "KU564",
+      "name": {
+        "en": "Oulu",
+        "fi": "Oulu"
+      },
+      "countySlug": "north-ostrobothnia",
+      "countyOfficialCode": "HVA19",
+      "municipalTaxRatePct": 8.1,
+      "evLutChurchRatePct": 1.3,
+      "orthodoxChurchRatePct": 2.25
+    },
+    {
+      "municipalitySlug": "jyvaskyla",
+      "officialCode": "KU179",
+      "name": {
+        "en": "Jyväskylä",
+        "fi": "Jyväskylä"
+      },
+      "countySlug": "central-finland",
+      "countyOfficialCode": "HVA15",
+      "municipalTaxRatePct": 8.1,
+      "evLutChurchRatePct": 1.45,
+      "orthodoxChurchRatePct": 1.95
+    },
+    {
+      "municipalitySlug": "lahti",
+      "officialCode": "KU398",
+      "name": {
+        "en": "Lahti",
+        "fi": "Lahti"
+      },
+      "countySlug": "paijat-hame",
+      "countyOfficialCode": "HVA09",
+      "municipalTaxRatePct": 8.1,
+      "evLutChurchRatePct": 1.45,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "kuopio",
+      "officialCode": "KU297",
+      "name": {
+        "en": "Kuopio",
+        "fi": "Kuopio"
+      },
+      "countySlug": "north-savo",
+      "countyOfficialCode": "HVA13",
+      "municipalTaxRatePct": 8.1,
+      "evLutChurchRatePct": 1.45,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "pori",
+      "officialCode": "KU609",
+      "name": {
+        "en": "Pori",
+        "fi": "Pori"
+      },
+      "countySlug": "satakunta",
+      "countyOfficialCode": "HVA06",
+      "municipalTaxRatePct": 8.7,
+      "evLutChurchRatePct": 1.5,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "vaasa",
+      "officialCode": "KU905",
+      "name": {
+        "en": "Vaasa",
+        "fi": "Vaasa"
+      },
+      "countySlug": "ostrobothnia",
+      "countyOfficialCode": "HVA17",
+      "municipalTaxRatePct": 8.4,
+      "evLutChurchRatePct": 1.4,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "joensuu",
+      "officialCode": "KU167",
+      "name": {
+        "en": "Joensuu",
+        "fi": "Joensuu"
+      },
+      "countySlug": "north-karelia",
+      "countyOfficialCode": "HVA14",
+      "municipalTaxRatePct": 8.1,
+      "evLutChurchRatePct": 1.5,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "kouvola",
+      "officialCode": "KU286",
+      "name": {
+        "en": "Kouvola",
+        "fi": "Kouvola"
+      },
+      "countySlug": "kymenlaakso",
+      "countyOfficialCode": "HVA10",
+      "municipalTaxRatePct": 8.9,
+      "evLutChurchRatePct": 1.55,
+      "orthodoxChurchRatePct": 1.95
+    },
+    {
+      "municipalitySlug": "seinajoki",
+      "officialCode": "KU743",
+      "name": {
+        "en": "Seinäjoki",
+        "fi": "Seinäjoki"
+      },
+      "countySlug": "south-ostrobothnia",
+      "countyOfficialCode": "HVA16",
+      "municipalTaxRatePct": 9.2,
+      "evLutChurchRatePct": 1.6,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "lappeenranta",
+      "officialCode": "KU405",
+      "name": {
+        "en": "Lappeenranta",
+        "fi": "Lappeenranta"
+      },
+      "countySlug": "south-karelia",
+      "countyOfficialCode": "HVA11",
+      "municipalTaxRatePct": 8.3,
+      "evLutChurchRatePct": 1.4,
+      "orthodoxChurchRatePct": 1.95
+    },
+    {
+      "municipalitySlug": "rovaniemi",
+      "officialCode": "KU698",
+      "name": {
+        "en": "Rovaniemi",
+        "fi": "Rovaniemi"
+      },
+      "countySlug": "lapland",
+      "countyOfficialCode": "HVA21",
+      "municipalTaxRatePct": 8.9,
+      "evLutChurchRatePct": 1.4,
+      "orthodoxChurchRatePct": 2.25
+    },
+    {
+      "municipalitySlug": "porvoo",
+      "officialCode": "KU638",
+      "name": {
+        "en": "Porvoo",
+        "fi": "Porvoo"
+      },
+      "countySlug": "east-uusimaa",
+      "countyOfficialCode": "HVA01",
+      "municipalTaxRatePct": 7.1,
+      "evLutChurchRatePct": 1.4,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "hameenlinna",
+      "officialCode": "KU109",
+      "name": {
+        "en": "Hämeenlinna",
+        "fi": "Hämeenlinna"
+      },
+      "countySlug": "kanta-hame",
+      "countyOfficialCode": "HVA07",
+      "municipalTaxRatePct": 8.4,
+      "evLutChurchRatePct": 1.3,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "mikkeli",
+      "officialCode": "KU491",
+      "name": {
+        "en": "Mikkeli",
+        "fi": "Mikkeli"
+      },
+      "countySlug": "south-savo",
+      "countyOfficialCode": "HVA12",
+      "municipalTaxRatePct": 9.4,
+      "evLutChurchRatePct": 1.45,
+      "orthodoxChurchRatePct": 1.95
+    },
+    {
+      "municipalitySlug": "kokkola",
+      "officialCode": "KU272",
+      "name": {
+        "en": "Kokkola",
+        "fi": "Kokkola"
+      },
+      "countySlug": "central-ostrobothnia",
+      "countyOfficialCode": "HVA18",
+      "municipalTaxRatePct": 9.2,
+      "evLutChurchRatePct": 1.65,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "kotka",
+      "officialCode": "KU285",
+      "name": {
+        "en": "Kotka",
+        "fi": "Kotka"
+      },
+      "countySlug": "kymenlaakso",
+      "countyOfficialCode": "HVA10",
+      "municipalTaxRatePct": 9.4,
+      "evLutChurchRatePct": 1.5,
+      "orthodoxChurchRatePct": 1.95
+    },
+    {
+      "municipalitySlug": "salo",
+      "officialCode": "KU734",
+      "name": {
+        "en": "Salo",
+        "fi": "Salo"
+      },
+      "countySlug": "southwest-finland",
+      "countyOfficialCode": "HVA05",
+      "municipalTaxRatePct": 8.1,
+      "evLutChurchRatePct": 1.45,
+      "orthodoxChurchRatePct": 1.75
+    },
+    {
+      "municipalitySlug": "kajaani",
+      "officialCode": "KU205",
+      "name": {
+        "en": "Kajaani",
+        "fi": "Kajaani"
+      },
+      "countySlug": "kainuu",
+      "countyOfficialCode": "HVA20",
+      "municipalTaxRatePct": 8.4,
+      "evLutChurchRatePct": 1.6,
+      "orthodoxChurchRatePct": 2.25
+    },
+    {
+      "municipalitySlug": "kirkkonummi",
+      "officialCode": "KU257",
+      "name": {
+        "en": "Kirkkonummi",
+        "fi": "Kirkkonummi"
+      },
+      "countySlug": "west-uusimaa",
+      "countyOfficialCode": "HVA03",
+      "municipalTaxRatePct": 7.1,
+      "evLutChurchRatePct": 1.25,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "tuusula",
+      "officialCode": "KU858",
+      "name": {
+        "en": "Tuusula",
+        "fi": "Tuusula"
+      },
+      "countySlug": "central-uusimaa",
+      "countyOfficialCode": "HVA02",
+      "municipalTaxRatePct": 7.1,
+      "evLutChurchRatePct": 1.45,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "lohja",
+      "officialCode": "KU444",
+      "name": {
+        "en": "Lohja",
+        "fi": "Lohja"
+      },
+      "countySlug": "west-uusimaa",
+      "countyOfficialCode": "HVA03",
+      "municipalTaxRatePct": 7.9,
+      "evLutChurchRatePct": 1.5,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "jarvenpaa",
+      "officialCode": "KU186",
+      "name": {
+        "en": "Järvenpää",
+        "fi": "Järvenpää"
+      },
+      "countySlug": "central-uusimaa",
+      "countyOfficialCode": "HVA02",
+      "municipalTaxRatePct": 7.6,
+      "evLutChurchRatePct": 1.25,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "nurmijarvi",
+      "officialCode": "KU543",
+      "name": {
+        "en": "Nurmijärvi",
+        "fi": "Nurmijärvi"
+      },
+      "countySlug": "central-uusimaa",
+      "countyOfficialCode": "HVA02",
+      "municipalTaxRatePct": 7.5,
+      "evLutChurchRatePct": 1.45,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "hyvinkaa",
+      "officialCode": "KU106",
+      "name": {
+        "en": "Hyvinkää",
+        "fi": "Hyvinkää"
+      },
+      "countySlug": "central-uusimaa",
+      "countyOfficialCode": "HVA02",
+      "municipalTaxRatePct": 7.7,
+      "evLutChurchRatePct": 1.25,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "rauma",
+      "officialCode": "KU684",
+      "name": {
+        "en": "Rauma",
+        "fi": "Rauma"
+      },
+      "countySlug": "satakunta",
+      "countyOfficialCode": "HVA06",
+      "municipalTaxRatePct": 7.9,
+      "evLutChurchRatePct": 1.35,
+      "orthodoxChurchRatePct": 1.75
+    },
+    {
+      "municipalitySlug": "kaarina",
+      "officialCode": "KU202",
+      "name": {
+        "en": "Kaarina",
+        "fi": "Kaarina"
+      },
+      "countySlug": "southwest-finland",
+      "countyOfficialCode": "HVA05",
+      "municipalTaxRatePct": 7.6,
+      "evLutChurchRatePct": 1.2,
+      "orthodoxChurchRatePct": 1.75
+    },
+    {
+      "municipalitySlug": "ylojarvi",
+      "officialCode": "KU980",
+      "name": {
+        "en": "Ylöjärvi",
+        "fi": "Ylöjärvi"
+      },
+      "countySlug": "pirkanmaa",
+      "countyOfficialCode": "HVA08",
+      "municipalTaxRatePct": 8.4,
+      "evLutChurchRatePct": 1.65,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "kerava",
+      "officialCode": "KU245",
+      "name": {
+        "en": "Kerava",
+        "fi": "Kerava"
+      },
+      "countySlug": "vantaa-and-kerava",
+      "countyOfficialCode": "HVA04",
+      "municipalTaxRatePct": 7,
+      "evLutChurchRatePct": 1.25,
+      "orthodoxChurchRatePct": 1.8
+    },
+    {
+      "municipalitySlug": "nokia",
+      "officialCode": "KU536",
+      "name": {
+        "en": "Nokia",
+        "fi": "Nokia"
+      },
+      "countySlug": "pirkanmaa",
+      "countyOfficialCode": "HVA08",
+      "municipalTaxRatePct": 8.4,
+      "evLutChurchRatePct": 1.5,
+      "orthodoxChurchRatePct": 2
+    },
+    {
+      "municipalitySlug": "kangasala",
+      "officialCode": "KU211",
+      "name": {
+        "en": "Kangasala",
+        "fi": "Kangasala"
+      },
+      "countySlug": "pirkanmaa",
+      "countyOfficialCode": "HVA08",
+      "municipalTaxRatePct": 9.4,
+      "evLutChurchRatePct": 1.35,
+      "orthodoxChurchRatePct": 2
+    }
+  ],
+  "sourceIds": [
+    "finlex-701-2024",
+    "finlex-648-2024",
+    "finlex-702-2024",
+    "finlex-694-2024",
+    "finlex-751-2024",
+    "finlex-920-2024",
+    "etk-tyel-2025",
+    "statfin-kunta-hva-2025"
+  ]
+}
