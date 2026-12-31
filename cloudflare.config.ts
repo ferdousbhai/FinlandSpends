@@ -10,11 +10,20 @@ export default defineConfig({
     workersDev: false,
     previewUrls: false,
     cache: { enabled: true },
-    observability: { enabled: true, traces: { enabled: true } },
+    observability: {
+      enabled: true,
+      traces: { enabled: true, headSamplingRate: 0.1 },
+    },
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
-      runWorkerFirst: ["/*", "!/assets/*"],
+      runWorkerFirst: [
+        "/*",
+        "!/assets/*",
+        "!/og/*",
+        "!/favicon.svg",
+        "!/manifest.webmanifest",
+      ],
     },
     env: {
       ASSETS: bindings.assets(),
